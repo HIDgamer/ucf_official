@@ -1,6 +1,5 @@
+import { type BooleanLike } from 'common/react';
 import { useState } from 'react';
-
-import { BooleanLike } from 'common/react';
 
 import { useBackend } from '../backend';
 import {
@@ -507,7 +506,10 @@ const StanceBar = () => {
   );
 };
 
-const SortHeader = (props: { column: string; label: string }) => {
+const SortHeader = (props: {
+  readonly column: string;
+  readonly label: string;
+}) => {
   const { act, data } = useBackend<Data>();
   const { sort_key, sort_desc } = data;
   const { column, label } = props;
@@ -1351,114 +1353,114 @@ const SpawnerTab = () => {
         <TemplateSection />
       </Stack.Item>
       <Stack.Item>
-    <Section
-      title="Spawn AI humans"
-      buttons={
-        <Button
-          icon="crosshairs"
-          color="good"
-          selected={!!armed_spawn}
-          disabled={!job}
-          onClick={() =>
-            act('arm_spawn', {
-              job,
-              role,
-              faction,
-              personality,
-              count,
-              range,
-              squad: squad ? 1 : 0,
-            })
+        <Section
+          title="Spawn AI humans"
+          buttons={
+            <Button
+              icon="crosshairs"
+              color="good"
+              selected={!!armed_spawn}
+              disabled={!job}
+              onClick={() =>
+                act('arm_spawn', {
+                  job,
+                  role,
+                  faction,
+                  personality,
+                  count,
+                  range,
+                  squad: squad ? 1 : 0,
+                })
+              }
+            >
+              Arm, then click a turf
+            </Button>
           }
         >
-          Arm, then click a turf
-        </Button>
-      }
-    >
-      <LabeledList>
-        <LabeledList.Item label="Equipment">
-          <Input
-            fluid
-            placeholder="Search the equipment presets"
-            value={search}
-            onChange={(_, value) => setSearch(value)}
-          />
-          <Box mt={1}>
-            {shown.map((entry) => (
-              <Button
-                key={entry}
-                compact
-                selected={entry === job}
-                onClick={() => setJob(entry)}
-              >
-                {entry}
-              </Button>
-            ))}
-          </Box>
-          <Box mt={1} color="label">
-            Chosen: {job || 'none'}
-          </Box>
-        </LabeledList.Item>
-        <LabeledList.Item label="Role kit">
-          <Dropdown
-            width="12rem"
-            placeholder="From equipment"
-            selected={role || null}
-            options={['', ...roles].map((entry) => ({
-              displayText: entry || 'From equipment',
-              value: entry,
-            }))}
-            onSelected={(value) => setRole(value)}
-          />
-        </LabeledList.Item>
-        <LabeledList.Item label="Faction">
-          <Dropdown
-            width="12rem"
-            placeholder="From equipment"
-            selected={faction || null}
-            options={['', ...factions].map((entry) => ({
-              displayText: entry || 'From equipment',
-              value: entry,
-            }))}
-            onSelected={(value) => setFaction(value)}
-          />
-        </LabeledList.Item>
-        <LabeledList.Item label="Nature">
-          <Dropdown
-            width="12rem"
-            selected={personality}
-            options={personalities.map((entry) => ({
-              displayText: entry.name,
-              value: entry.id,
-            }))}
-            onSelected={(value) => setPersonality(value)}
-          />
-        </LabeledList.Item>
-        <LabeledList.Item label="How many">
-          <NumberInput
-            value={count}
-            minValue={1}
-            maxValue={40}
-            step={1}
-            onChange={(value) => setCount(value)}
-          />
-        </LabeledList.Item>
-        <LabeledList.Item label="Spread (tiles)">
-          <NumberInput
-            value={range}
-            minValue={0}
-            maxValue={6}
-            step={1}
-            onChange={(value) => setRange(value)}
-          />
-        </LabeledList.Item>
-        <LabeledList.Item label="Squad">
-          <Button.Checkbox checked={squad} onClick={() => setSquad(!squad)}>
-            Put them in one squad
-          </Button.Checkbox>
-        </LabeledList.Item>
-      </LabeledList>
-    </Section>
+          <LabeledList>
+            <LabeledList.Item label="Equipment">
+              <Input
+                fluid
+                placeholder="Search the equipment presets"
+                value={search}
+                onChange={(_, value) => setSearch(value)}
+              />
+              <Box mt={1}>
+                {shown.map((entry) => (
+                  <Button
+                    key={entry}
+                    compact
+                    selected={entry === job}
+                    onClick={() => setJob(entry)}
+                  >
+                    {entry}
+                  </Button>
+                ))}
+              </Box>
+              <Box mt={1} color="label">
+                Chosen: {job || 'none'}
+              </Box>
+            </LabeledList.Item>
+            <LabeledList.Item label="Role kit">
+              <Dropdown
+                width="12rem"
+                placeholder="From equipment"
+                selected={role || null}
+                options={['', ...roles].map((entry) => ({
+                  displayText: entry || 'From equipment',
+                  value: entry,
+                }))}
+                onSelected={(value) => setRole(value)}
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Faction">
+              <Dropdown
+                width="12rem"
+                placeholder="From equipment"
+                selected={faction || null}
+                options={['', ...factions].map((entry) => ({
+                  displayText: entry || 'From equipment',
+                  value: entry,
+                }))}
+                onSelected={(value) => setFaction(value)}
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Nature">
+              <Dropdown
+                width="12rem"
+                selected={personality}
+                options={personalities.map((entry) => ({
+                  displayText: entry.name,
+                  value: entry.id,
+                }))}
+                onSelected={(value) => setPersonality(value)}
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="How many">
+              <NumberInput
+                value={count}
+                minValue={1}
+                maxValue={40}
+                step={1}
+                onChange={(value) => setCount(value)}
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Spread (tiles)">
+              <NumberInput
+                value={range}
+                minValue={0}
+                maxValue={6}
+                step={1}
+                onChange={(value) => setRange(value)}
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Squad">
+              <Button.Checkbox checked={squad} onClick={() => setSquad(!squad)}>
+                Put them in one squad
+              </Button.Checkbox>
+            </LabeledList.Item>
+          </LabeledList>
+        </Section>
       </Stack.Item>
     </Stack>
   );
