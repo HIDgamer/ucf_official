@@ -247,6 +247,10 @@ GLOBAL_VAR_INIT(focused_test, focused_test())
 		test_results = json_decode(file2text(file_name))
 	fdel(file_name)
 
+	// A long run outlasts the 10 minutes after which a round with no marines left ends itself, which shuts the server down mid run
+	if(stage == TEST_STAGE_GAME)
+		SSticker.roundend_check_paused = TRUE
+
 	for(var/unit_path in tests_to_run)
 		CHECK_TICK //We check tick first because the unit test we run last may be so expensive that checking tick will lock up this loop forever
 		RunUnitTest(unit_path, test_results)
