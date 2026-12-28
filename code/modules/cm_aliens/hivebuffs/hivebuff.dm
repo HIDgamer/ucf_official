@@ -427,7 +427,7 @@
 		for(var/x_offset in -1 to 1)
 			for(var/y_offset in -1 to 1)
 				var/turf/turf_to_check = locate(potential_turf.x + x_offset, potential_turf.y + y_offset, potential_turf.z)
-				if(turf_to_check.density)
+				if(!turf_to_check || turf_to_check.density)
 					failed = TRUE
 					break
 				if(!turf_to_check.is_weedable())

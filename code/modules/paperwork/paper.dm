@@ -779,6 +779,9 @@
 			name = "Synthesis of [C.name]"
 			icon_state = "paper_wy_partial_report"
 			txt += "[name] </H2></center>"
+			if(!G || !length(G.required_reagents))
+				info = "[txt]The reagent data for [C.name] is corrupted. Request a reprint or contact Weyland-Yutani.<BR>\n<BR>\n<HR> - <I>Weyland-Yutani</I>"
+				return
 			txt += "During experiment <I>[pick("C","Q","V","W","X","Y","Z")][rand(100,999)][pick("a","b","c")]</I> the theorized compound identified as [C.name], was successfully synthesized using the following formula:<BR>\n<BR>\n"
 			for(var/I in G.required_reagents)
 				var/datum/reagent/R = GLOB.chemical_reagents_list["[I]"]
