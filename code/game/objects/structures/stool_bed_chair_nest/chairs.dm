@@ -678,8 +678,6 @@
 	else
 		. = ..()
 
-
-
 /obj/structure/bed/chair/ob_chair
 	name = "seat"
 	desc = "A comfortable seat."

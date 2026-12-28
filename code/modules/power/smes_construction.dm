@@ -2,9 +2,6 @@
 // Each coil adds 250kW I/O and 5M capacity.
 // This is second version, now subtype of regular SMES.
 
-
-
-
 // SMES itself
 /obj/structure/machinery/power/smes/buildable
 	var/max_coils = 6 //30M capacity, 1.5MW input/output when fully upgraded /w default coils
@@ -155,8 +152,6 @@
 					explosion(src.loc,1,2,4,8)
 					// Not sure if this is necessary, but just in case the SMES *somehow* survived..
 					qdel(src)
-
-
 
 	// Gets powernet APCs and overloads lights or breaks the APC completely, depending on percentages.
 /obj/structure/machinery/power/smes/buildable/proc/apcs_overload(failure_chance, overload_chance)

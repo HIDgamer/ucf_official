@@ -2706,8 +2706,6 @@ Defined in conflicts.dm of the #defines folder.
 	melee_mod = 10
 	size_mod = 0
 
-
-
 /obj/item/attachable/stock/smg
 	name = "submachinegun stock"
 	desc = "A rare ARMAT stock distributed in small numbers to USCM forces. Compatible with the M39, this stock reduces recoil and improves accuracy, but at a reduction to handling and agility. Seemingly a bit more effective in a brawl"
@@ -3060,8 +3058,6 @@ Defined in conflicts.dm of the #defines folder.
 		var/datum/action/A = X
 		A.update_button_icon()
 	return 1
-
-
 
 //The requirement for an attachable being alt fire is AMMO CAPACITY > 0.
 /obj/item/attachable/attached_gun/grenade

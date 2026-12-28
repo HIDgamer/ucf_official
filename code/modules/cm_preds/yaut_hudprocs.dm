@@ -137,8 +137,6 @@
 	hunter_data.prey = null
 	prey.hud_set_hunter()
 
-
-
 /mob/living/carbon/human/proc/mark_honored()
 	if(is_mob_incapacitated())
 		to_chat(src, SPAN_DANGER("You're not able to do that right now."))
@@ -174,8 +172,6 @@
 	T.hunter_data.honored_reason = "[reason]' by '[src.real_name]"
 	T.hud_set_hunter()
 
-
-
 /mob/living/carbon/human/proc/unmark_honored()
 	if(is_mob_incapacitated())
 		to_chat(src, SPAN_DANGER("You're not able to do that right now."))
@@ -210,8 +206,6 @@
 		T.hud_set_hunter()
 	else
 		to_chat(src, SPAN_YAUTJABOLD("You cannot undo the actions of a living brother or sister!"))
-
-
 
 /mob/living/carbon/human/proc/mark_dishonored()
 	if(is_mob_incapacitated())
@@ -250,8 +244,6 @@
 	T.hunter_data.dishonored = TRUE
 	T.hunter_data.dishonored_reason = "[reason]' by '[src.real_name]"
 	T.hud_set_hunter()
-
-
 
 /mob/living/carbon/human/proc/unmark_dishonored()
 	if(is_mob_incapacitated())
@@ -292,8 +284,6 @@
 	else
 		to_chat(src, SPAN_YAUTJABOLD("You cannot undo the actions of a living brother or sister!"))
 
-
-
 /mob/living/carbon/human/proc/mark_gear()
 	if(is_mob_incapacitated())
 		to_chat(src, SPAN_DANGER("You're not able to do that right now."))
@@ -322,8 +312,6 @@
 	hunter_data.gear_targets += T
 	T.hunter_data.gear = TRUE
 	T.hud_set_hunter()
-
-
 
 /mob/living/carbon/human/proc/unmark_gear()
 	if(is_mob_incapacitated())
@@ -397,8 +385,6 @@
 	T.hunter_data.thralled_reason = reason
 	hunter_data.thrall = T
 	T.hud_set_hunter()
-
-
 
 /mob/living/carbon/human/proc/unmark_thralled()
 	if(is_mob_incapacitated())

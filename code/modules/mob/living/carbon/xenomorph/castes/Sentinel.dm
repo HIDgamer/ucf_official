@@ -117,8 +117,6 @@
 	human_target.Stun(2.5)
 	to_chat(human_target, SPAN_XENOHIGHDANGER("You fall over, paralyzed by the toxin!"))
 
-
-
 /datum/action/xeno_action/activable/slowing_spit/use_ability(atom/target)
 	var/mob/living/carbon/xenomorph/slowspit_user = owner
 	if(!slowspit_user.check_state())

@@ -414,8 +414,6 @@
 /// Syringes. END
 ////////////////////////////////////////////////////////////////////////////////
 
-
-
 /obj/item/reagent_container/syringe/inaprovaline
 	name = "\improper syringe (Inaprovaline)"
 	desc = "Contains inaprovaline - used to stabilize patients."

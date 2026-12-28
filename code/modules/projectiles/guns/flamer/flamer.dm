@@ -1,6 +1,4 @@
 
-
-
 //FLAMETHROWER
 
 /obj/item/weapon/gun/flamer

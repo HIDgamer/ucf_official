@@ -172,9 +172,6 @@
 	dat += "</div> <!-- /width-container -->"
 	dat += "</body >"
 
-
-
-
 	contents = dat
 
 /datum/prefab_document/provost/mp/appeal_form/proc/generate_appeal_ref()

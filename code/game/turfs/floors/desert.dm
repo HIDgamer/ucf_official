@@ -159,8 +159,6 @@
 	name = "desert"
 	icon_state = "desert_grass_transition_edge1"
 
-
-
 //Desert shore
 
 /turf/open/desert/desert_shore

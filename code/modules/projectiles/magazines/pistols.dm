@@ -364,8 +364,6 @@ It is a modified Beretta 93R, and can fire three-round burst or single fire. Whe
 	max_rounds = 50
 	gun_type = /obj/item/weapon/gun/pistol/auto9
 
-
-
 //-------------------------------------------------------
 //The first rule of monkey pistol is we don't talk about monkey pistol.
 /obj/item/ammo_magazine/pistol/chimp

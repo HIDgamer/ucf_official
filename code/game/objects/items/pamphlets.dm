@@ -298,8 +298,6 @@
 	desc = "This pamphlet was designed for Intelligence Officers operating on Earth to interact with the local populaces of the Latin American states, but only for IOs who managed to sleep through Dialects and Mannerisms Class."
 	trait = /datum/character_trait/language/spanish
 
-
-
 //Restricted languages, spawnable for events.
 
 /obj/item/pamphlet/language/yautja

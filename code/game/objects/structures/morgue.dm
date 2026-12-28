@@ -278,8 +278,6 @@
 	else
 		to_chat(user, SPAN_DANGER("Access denied."))
 
-
-
 /*
  * Sarcophagus
  */

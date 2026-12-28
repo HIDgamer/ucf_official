@@ -336,8 +336,6 @@ There are several things that need to be remembered:
 		overlays_standing[MEDICAL_LAYER] = standing_image
 		apply_overlay(MEDICAL_LAYER)
 
-
-
 /**Handles headshot images. These render above hair and below hats/helmets. Must be given a headshot_state or it just removes the overlay.
 Applied by gun suicide and high impact bullet executions, removed by rejuvenate, since such people are otherwise unrevivable.**/
 /mob/living/carbon/human/proc/update_headshot_overlay(headshot_state)
@@ -360,8 +358,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 	headshot.layer = -HEADSHOT_LAYER
 	overlays_standing[HEADSHOT_LAYER] = headshot
 	apply_overlay(HEADSHOT_LAYER)
-
-
 
 /* --------------------------------------- */
 //For legacy support.
@@ -392,9 +388,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 	update_targeted()
 	update_med_icon()
 	UpdateDamageIcon()
-
-
-
 
 /* --------------------------------------- */
 //vvvvvv UPDATE_INV PROCS vvvvvv
@@ -477,8 +470,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 		overlays_standing[GLASSES_LAYER] = I
 		apply_overlay(GLASSES_LAYER)
 
-
-
 /mob/living/carbon/human/update_inv_ears()
 	remove_overlay(EARS_LAYER)
 	if(wear_l_ear || wear_r_ear)
@@ -500,8 +491,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 
 		overlays_standing[EARS_LAYER] = standing_image
 		apply_overlay(EARS_LAYER)
-
-
 
 /mob/living/carbon/human/update_inv_shoes()
 	remove_overlay(SHOES_LAYER)
@@ -613,8 +602,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 	overlays_standing[BELT_LAYER] = I
 	apply_overlay(BELT_LAYER)
 
-
-
 /mob/living/carbon/human/update_inv_wear_suit()
 	remove_overlay(SUIT_LAYER)
 	remove_overlay(SUIT_SQUAD_LAYER)
@@ -667,8 +654,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 		update_inv_w_uniform()
 		update_inv_shoes()
 		update_inv_gloves()
-
-
 
 /mob/living/carbon/human/update_inv_pockets()
 	if(!(client && hud_used && hud_used.hud_shown && hud_used.ui_datum))
@@ -731,8 +716,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 	overlays_standing[HANDCUFF_LAYER] = I
 	apply_overlay(HANDCUFF_LAYER)
 
-
-
 /mob/living/carbon/human/update_inv_legcuffed()
 	remove_overlay(LEGCUFF_LAYER)
 	if(!legcuffed)
@@ -756,8 +739,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 	overlays_standing[R_HAND_LAYER] = I
 	apply_overlay(R_HAND_LAYER)
 
-
-
 /mob/living/carbon/human/update_inv_l_hand()
 	remove_overlay(L_HAND_LAYER)
 	if(!l_hand)
@@ -770,8 +751,6 @@ Applied by gun suicide and high impact bullet executions, removed by rejuvenate,
 	I.layer = -L_HAND_LAYER
 	overlays_standing[L_HAND_LAYER] = I
 	apply_overlay(L_HAND_LAYER)
-
-
 
 /mob/living/carbon/human/proc/update_tail_showing()
 	remove_overlay(TAIL_LAYER)

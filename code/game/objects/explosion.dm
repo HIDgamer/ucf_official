@@ -19,8 +19,6 @@
 		explosion_cause_data = create_cause_data("Explosion")
 	cell_explosion(epicenter, power, falloff, EXPLOSION_FALLOFF_SHAPE_LINEAR, null, explosion_cause_data)
 
-
-
 //A very crude linear approximatiaon of pythagoras theorem. (this is still used by chemsmoke)
 
 /proc/cheap_pythag(dx, dy)

@@ -130,8 +130,6 @@
 	new /obj/item/clothing/head/beret/eng(src)
 	return
 
-
-
 /obj/structure/closet/wardrobe/engineering_yellow
 	name = "engineering wardrobe"
 	icon_state = "yellow"

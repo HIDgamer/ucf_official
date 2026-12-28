@@ -254,8 +254,6 @@
 		step(src, turn(dir, 180)) //We want the hugger to bounce off if it hits a mob.
 		go_idle()
 
-
-
 /obj/item/clothing/mask/facehugger/proc/leap_at_nearest_target()
 	if(!isturf(loc))
 		return FALSE

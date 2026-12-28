@@ -47,9 +47,6 @@
 	treatment_fire = "kelotane"
 	treatment_tox = "anti_toxin"
 
-
-
-
 /obj/structure/machinery/bot/medbot/Initialize(mapload, ...)
 	. = ..()
 	src.icon_state = "medibot[src.on]"

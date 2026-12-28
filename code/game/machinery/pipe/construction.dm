@@ -591,8 +591,6 @@ Buildable meters
 
 // ensure that setterm() is called for a newly connected pipeline
 
-
-
 /obj/item/pipe_meter
 	name = "meter"
 	desc = "A meter that can be laid on pipes"

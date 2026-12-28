@@ -19,8 +19,6 @@
 
 	new/datum/static_lighting_object(src)
 
-
-
 // Returns a boolean whether the turf is on soft lighting.
 // Soft lighting being the threshold at which point the overlay considers
 // itself as too dark to allow sight and see_in_dark becomes useful.
@@ -44,8 +42,6 @@
 		overlays -= old_area.lighting_effect
 	if(new_area.lighting_effect)
 		overlays += new_area.lighting_effect
-
-
 
 /turf/proc/static_generate_missing_corners()
 	if (!lighting_corner_NE)

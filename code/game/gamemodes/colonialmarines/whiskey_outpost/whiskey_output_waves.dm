@@ -24,8 +24,6 @@
 	while(xenos_to_spawn-- > 0)
 		xeno_pool += pick(wave_data.wave_castes) // Adds the wave's xenos to the current pool
 
-
-
 /datum/game_mode/whiskey_outpost/attempt_to_join_as_xeno(mob/xeno_candidate, instant_join = 0)
 	var/list/available_xenos = list()
 	var/list/unique_xenos = list()
@@ -104,9 +102,6 @@
 			if(transfer_xeno(xeno_candidate, new_xeno))
 				return TRUE
 	to_chat(xeno_candidate, "JAS01: Something went wrong, tell a coder.")
-
-
-
 
 /datum/whiskey_outpost_wave
 	var/wave_number = 1

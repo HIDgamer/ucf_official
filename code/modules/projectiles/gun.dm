@@ -281,8 +281,6 @@
 	/// How many empty shell casings are in the gun?
 	var/list/spent_casings = list()
 
-
-
 /**
  * An assoc list where the keys are fire delay group string defines
  * and the keys are when the guns of the group can be fired again
@@ -543,8 +541,6 @@
 			var/obj/item/attachable/A = new path(src)
 			A.Attach(src)
 			update_attachable(A.slot)
-
-
 
 /obj/item/weapon/gun/emp_act(severity)
 	. = ..()

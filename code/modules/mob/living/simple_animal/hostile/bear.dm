@@ -98,8 +98,6 @@
 				walk(src, 0) //This stops the bear's walking
 				return
 
-
-
 /mob/living/simple_animal/hostile/bear/attackby(obj/item/O as obj, mob/user as mob)
 	if(stance != HOSTILE_STANCE_ATTACK && stance != HOSTILE_STANCE_ATTACKING)
 		stance = HOSTILE_STANCE_ALERT
@@ -143,28 +141,4 @@
 	else if(isliving(target_mob))
 		target_mob.apply_damage(damage, BRUTE)
 		return target_mob
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

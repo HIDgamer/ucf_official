@@ -850,8 +850,6 @@ It is a modified Beretta 93R, and can fire three-round burst or single fire. Whe
 	recoil = RECOIL_AMOUNT_TIER_5
 	recoil_unwielded = RECOIL_AMOUNT_TIER_3
 
-
-
 //-------------------------------------------------------
 //The first rule of monkey pistol is we don't talk about monkey pistol.
 

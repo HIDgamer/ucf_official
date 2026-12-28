@@ -1,7 +1,4 @@
 
-
-
-
 //Floorbot
 /obj/structure/machinery/bot/floorbot
 	name = "Floorbot"

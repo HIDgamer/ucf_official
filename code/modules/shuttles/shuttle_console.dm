@@ -351,9 +351,6 @@ GLOBAL_LIST_EMPTY(shuttle_controls)
 		return //unacidable shuttle consoles are also immune to explosions.
 	..()
 
-
-
-
 //Dropship control console
 
 /obj/structure/machinery/computer/shuttle_control/dropship1
@@ -507,8 +504,6 @@ GLOBAL_LIST_EMPTY(shuttle_controls)
 
 /obj/structure/machinery/computer/shuttle_control/ice_colony/elevator4
 	shuttle_tag = "Elevator 4"
-
-
 
 //Trijent transit control console
 

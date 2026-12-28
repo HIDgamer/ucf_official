@@ -171,8 +171,6 @@ Can look good elsewhere as well.*/
 	I.flick_overlay(A,25)
 	return speed*9*/
 
-
-
 /mob/living/proc/animation_attack_on(atom/A, pixel_offset = 8, obj/item/used_item)
 	SEND_SIGNAL(src, COMSIG_MOB_ANIMATING)
 

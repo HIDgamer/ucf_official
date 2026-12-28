@@ -10,8 +10,6 @@
 	///Gives our effect a random direction on init
 	var/randomdir = TRUE
 
-
-
 /obj/effect/temp_visual/Initialize(mapload)
 	. = ..()
 	if(randomdir)

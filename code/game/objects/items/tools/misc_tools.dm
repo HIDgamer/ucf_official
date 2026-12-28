@@ -1,8 +1,4 @@
 
-
-
-
-
 /////////////////////// Hand Labeler ////////////////////////////////
 
 
@@ -100,8 +96,6 @@
 		to_chat(user, SPAN_NOTICE("You set the text to '[str]'."))
 	else
 		to_chat(user, SPAN_NOTICE("You turn off \the [src]."))
-
-
 
 /*
 	Allow the user of the labeler to remove a label, if there is no text set

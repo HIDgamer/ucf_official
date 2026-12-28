@@ -3,7 +3,6 @@
 /area/shiva
 	name = "Shiva's Snowball"
 	icon = 'icons/turf/area_shiva.dmi'
-	//ambience = list('figuresomethingout.ogg')
 	icon_state = "shiva"
 	can_build_special = TRUE //T-Comms structure
 	powernet_name = "ground"
@@ -162,8 +161,6 @@
 	name = "Shiva's Snowball - South Research Alley"
 	icon_state = "junkyard2"
 	minimap_color = MINIMAP_AREA_RESEARCH
-
-
 
 //interior areas
 

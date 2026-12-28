@@ -866,8 +866,6 @@
 	pulledby.stop_pulling()
 	. = 1
 
-
-
 /mob/living/carbon/xenomorph/prepare_huds()
 	..()
 	//updating all the mob's hud images

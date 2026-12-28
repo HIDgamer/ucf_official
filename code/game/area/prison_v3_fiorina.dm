@@ -4,7 +4,6 @@
 /area/fiorina
 	name = "Fiorina Orbital Penitentiary - Science Annex"
 	icon = 'icons/turf/area_prison_v3_fiorina.dmi'
-	//ambience = list('figuresomethingout.ogg')
 	icon_state = "fiorina"
 	can_build_special = TRUE //T-Comms structure
 	temperature = T20C
@@ -63,8 +62,6 @@
 	name = "Fiorina - Cryogenic Research Labs"
 	icon_state = "tumor3"
 	minimap_color = MINIMAP_AREA_RESEARCH
-
-
 
 //LZ CODE
 /area/fiorina/lz

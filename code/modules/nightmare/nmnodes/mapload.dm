@@ -29,8 +29,6 @@
 		var/datum/nmtask/mapload/task = new("[name] @ [landmark]", path, landmark, keep)
 		context.add_task(task)
 
-
-
 /**
  * Inserts a map file among a set of variations in a folder
  * param: path: some/folder/, landmark

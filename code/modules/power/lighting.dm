@@ -9,8 +9,6 @@
 #define LIGHT_BROKEN 2
 #define LIGHT_BURNED 3
 
-
-
 /obj/structure/machinery/light_construct
 	name = "light fixture frame"
 	desc = "A light fixture under construction."
@@ -399,8 +397,6 @@
 			to_chat(user, "The [fitting] is burnt out.")
 		if(LIGHT_BROKEN)
 			to_chat(user, "The [fitting] has been smashed.")
-
-
 
 // attack with item - insert light (if right type), otherwise try to break the light
 

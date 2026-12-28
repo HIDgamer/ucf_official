@@ -326,8 +326,6 @@ directive is properly returned.
 	else
 		fingerprintshidden +=  "\[[time_stamp()]\]Real name: [M.real_name], Key: [M.key]"
 
-
-
 //put blood on stuff we touched
 /atom/proc/blood_touch(mob/living/carbon/human/M)
 	if(M.gloves)
@@ -336,9 +334,6 @@ directive is properly returned.
 			G.gloves_blood_amt--
 	else if(M.hands_blood_amt && add_blood(M.hands_blood_color))
 		M.hands_blood_amt--
-
-
-
 
 /atom/proc/transfer_fingerprints_to(atom/A)
 
@@ -350,9 +345,6 @@ directive is properly returned.
 
 	if(A.fingerprintshidden && fingerprintshidden)
 		A.fingerprintshidden |= fingerprintshidden.Copy()
-
-
-
 
 /atom/proc/add_vomit_floor(mob/living/carbon/M, toxvomit = 0)
 	return

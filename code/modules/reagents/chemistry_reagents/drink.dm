@@ -153,8 +153,6 @@
 	description = "Made in the modern day with proper pomegranate substitute. Who uses real fruit, anyways?"
 	color = "#FF004F" // rgb: 255, 0, 79
 
-
-
 //MILK//
 
 /datum/reagent/drink/milk
@@ -347,8 +345,6 @@
 	color = "#202800" // rgb: 32, 40, 0
 	adj_temp = 0
 
-
-
 //BEER//
 
 /datum/reagent/drink/wy_beer
@@ -356,8 +352,6 @@
 	id = "aspen"
 	description = "Pretty good when you get past the fact that it tastes like piss. Canned by the Weyland-Yutani Corporation."
 	color = "#ffcc66"
-
-
 
 //COFFEE/TEA//
 

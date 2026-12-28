@@ -17,8 +17,6 @@
 	new /obj/item/tank/air(src)
 	new /obj/item/clothing/mask/gas(src)
 
-
-
 /obj/structure/closet/secure_closet/RD
 	name = "Research Director's Locker"
 	req_access = list(ACCESS_CIVILIAN_LOGISTICS)

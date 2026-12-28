@@ -32,7 +32,6 @@ NOTE: there are two lists of areas in the end of this file: centcom and station 
 	base_muffle = AREA_MUTED
 
 /area/engine
-	//ambience = list('sound/ambience/ambisin1.ogg','sound/ambience/ambisin2.ogg','sound/ambience/ambisin3.ogg','sound/ambience/ambisin4.ogg')
 
 /area/admin
 	name = "\improper Admin room"

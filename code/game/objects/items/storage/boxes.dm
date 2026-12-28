@@ -21,8 +21,6 @@
  *  EDITED BY APOPHIS 09OCT2015 to prevent in-game abuse of boxes.
  */
 
-
-
 /obj/item/storage/box
 	name = "box"
 	desc = "It's just an ordinary box."
@@ -231,8 +229,6 @@
 	new /obj/item/implanter(src)
 	new /obj/item/implantpad(src)
 
-
-
 /obj/item/storage/box/rxglasses
 	name = "box of prescription glasses"
 	desc = "This box contains nerd glasses."
@@ -301,8 +297,6 @@
 	new /obj/item/reagent_container/food/condiment(src)
 	new /obj/item/reagent_container/food/condiment(src)
 	new /obj/item/reagent_container/food/condiment(src)
-
-
 
 /obj/item/storage/box/cups
 	name = "box of paper cups"

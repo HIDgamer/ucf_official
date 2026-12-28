@@ -354,11 +354,80 @@ GLOBAL_LIST_INIT(npc_command_orders, list(
 		return FALSE
 	if(!islist(params))
 		params = list()
+	if(handle_view_action(user, action, params) || handle_selection_action(user, action, params) || handle_unit_action(user, action, params) || handle_order_action(user, action, params) || handle_squad_action(user, action, params) || handle_population_action(user, action, params))
+		return TRUE
+	switch(action)
+		if("apply_personality")
+			apply_personality(user, params)
+			return TRUE
+		if("set_relation")
+			set_relation(user, params)
+			return TRUE
+		if("set_faction_roe")
+			set_faction_roe(user, params)
+			return TRUE
+		if("arm_spawn")
+			arm_spawn(user, params)
+			return TRUE
+		if("arm_template")
+			arm_template(user, params)
+			return TRUE
+		if("release_ai")
+			release_selected(user)
+			return TRUE
+		if("set_difficulty")
+			set_difficulty(user, params)
+			return TRUE
+		if("toggle_debug")
+			GLOB.ai_debug_pathing = !GLOB.ai_debug_pathing
+			message_admins("[key_name_admin(user)] [GLOB.ai_debug_pathing ? "enabled" : "disabled"] human AI debugging.")
+			refresh()
+			return TRUE
+		if("set_paused")
+			SShuman_ai.paused = !!params["paused"]
+			message_admins("[key_name_admin(user)] [SShuman_ai.paused ? "paused" : "resumed"] all human AI.")
+			refresh()
+			return TRUE
+	return FALSE
+
+/// What the panel shows: tab, filter, sorting, page and the inspected unit. TRUE if the action was one of these
+/datum/npc_command_console/proc/handle_view_action(mob/user, action, list/params)
 	switch(action)
 		if("set_tab")
+			var/admin = is_admin(user)
 			if(params["tab"] in (admin ? list("roster", "squads", "orders", "personality", "relations", "population", "spawner", "difficulty", "debug") : GLOB.npc_command_commander_tabs))
 				tab = params["tab"]
 			return TRUE
+		if("set_filter")
+			filter_text = copytext(sanitize("[params["text"]]"), 1, 40)
+			filter_faction = "[params["faction"]]"
+			filter_role = "[params["role"]]"
+			page = 1
+			refresh()
+			return TRUE
+		if("set_sort")
+			var/key = params["key"]
+			if(key in list("name", "faction", "role", "squad", "personality", "health", "ammo", "stress", "intent"))
+				if(sort_key == key)
+					sort_desc = !sort_desc
+				else
+					sort_key = key
+					sort_desc = FALSE
+				refresh()
+			return TRUE
+		if("set_page")
+			page = max(1, round(text2num(params["page"])))
+			refresh()
+			return TRUE
+		if("inspect")
+			var/mob/living/carbon/human/human = resolve_human(params["ref"])
+			inspect_ref = human ? WEAKREF(human) : null
+			refresh()
+			return TRUE
+
+/// Which units are selected. TRUE if the action was one of these
+/datum/npc_command_console/proc/handle_selection_action(mob/user, action, list/params)
+	switch(action)
 		if("toggle_select")
 			var/mob/living/carbon/human/human = resolve_human(params["ref"])
 			if(human)
@@ -393,31 +462,10 @@ GLOBAL_LIST_INIT(npc_command_orders, list(
 			toggle_marquee_mode(user)
 			refresh()
 			return TRUE
-		if("toggle_request_mode")
-			request_mode = !request_mode
-			refresh()
-			return TRUE
-		if("set_filter")
-			filter_text = copytext(sanitize("[params["text"]]"), 1, 40)
-			filter_faction = "[params["faction"]]"
-			filter_role = "[params["role"]]"
-			page = 1
-			refresh()
-			return TRUE
-		if("set_sort")
-			var/key = params["key"]
-			if(key in list("name", "faction", "role", "squad", "personality", "health", "ammo", "stress", "intent"))
-				if(sort_key == key)
-					sort_desc = !sort_desc
-				else
-					sort_key = key
-					sort_desc = FALSE
-				refresh()
-			return TRUE
-		if("set_page")
-			page = max(1, round(text2num(params["page"])))
-			refresh()
-			return TRUE
+
+/// Acting on the one unit of a roster row. TRUE if the action was one of these
+/datum/npc_command_console/proc/handle_unit_action(mob/user, action, list/params)
+	switch(action)
 		if("jump")
 			var/mob/living/carbon/human/human = resolve_human(params["ref"])
 			if(human && isobserver(user))
@@ -441,6 +489,10 @@ GLOBAL_LIST_INIT(npc_command_orders, list(
 				qdel(human)
 			refresh()
 			return TRUE
+
+/// Orders and the standing behaviour of the selection. TRUE if the action was one of these
+/datum/npc_command_console/proc/handle_order_action(mob/user, action, list/params)
+	switch(action)
 		if("order")
 			var/order_key = params["order"]
 			if(!(order_key in GLOB.npc_command_orders))
@@ -476,6 +528,10 @@ GLOBAL_LIST_INIT(npc_command_orders, list(
 		if("cancel_order_of")
 			var/mob/living/carbon/human/human = resolve_human(params["ref"])
 			human?.ai_brain.cancel_order("panel")
+			refresh()
+			return TRUE
+		if("toggle_request_mode")
+			request_mode = !request_mode
 			refresh()
 			return TRUE
 		if("set_roe")
@@ -518,6 +574,20 @@ GLOBAL_LIST_INIT(npc_command_orders, list(
 					squad.formation_locked = FALSE
 			refresh()
 			return TRUE
+		if("set_lights")
+			// Told to run dark, a unit keeps its lights off whatever the dark, otherwise it lights them when it needs to
+			var/dark = !!text2num(params["dark"])
+			var/told = 0
+			for(var/mob/living/carbon/human/human as anything in selection.get_selected())
+				human.ai_brain.lights_out = dark
+				told++
+			last_report = "lights: [told] told to [dark ? "run dark" : "use their lights"]"
+			refresh()
+			return TRUE
+
+/// Squads. TRUE if the action was one of these
+/datum/npc_command_console/proc/handle_squad_action(mob/user, action, list/params)
+	switch(action)
 		if("create_squad")
 			var/squad_name = copytext(sanitize("[params["name"]]"), 1, 30) || "Squad"
 			var/list/bodies = selection.get_selected()
@@ -548,37 +618,10 @@ GLOBAL_LIST_INIT(npc_command_orders, list(
 				human.ai_brain.squad?.elect_leader(human.ai_brain)
 			refresh()
 			return TRUE
-		if("set_lights")
-			// Told to run dark, a unit keeps its lights off whatever the dark, otherwise it lights them when it needs to
-			var/dark = !!text2num(params["dark"])
-			var/told = 0
-			for(var/mob/living/carbon/human/human as anything in selection.get_selected())
-				human.ai_brain.lights_out = dark
-				told++
-			last_report = "lights: [told] told to [dark ? "run dark" : "use their lights"]"
-			refresh()
-			return TRUE
-		if("apply_personality")
-			apply_personality(user, params)
-			return TRUE
-		if("set_relation")
-			set_relation(user, params)
-			return TRUE
-		if("set_faction_roe")
-			set_faction_roe(user, params)
-			return TRUE
-		if("arm_spawn")
-			arm_spawn(user, params)
-			return TRUE
-		if("arm_template")
-			arm_template(user, params)
-			return TRUE
-		if("release_ai")
-			release_selected(user)
-			return TRUE
-		if("set_difficulty")
-			set_difficulty(user, params)
-			return TRUE
+
+/// The population director and its hooks. TRUE if the action was one of these
+/datum/npc_command_console/proc/handle_population_action(mob/user, action, list/params)
+	switch(action)
 		if("set_population_enabled")
 			SShuman_ai_population.enabled = !!params["enabled"]
 			message_admins("[key_name_admin(user)] [SShuman_ai_population.enabled ? "enabled" : "disabled"] the AI human population director.")
@@ -621,22 +664,6 @@ GLOBAL_LIST_INIT(npc_command_orders, list(
 			SShuman_ai_population.recheck()
 			refresh()
 			return TRUE
-		if("toggle_debug")
-			GLOB.ai_debug_pathing = !GLOB.ai_debug_pathing
-			message_admins("[key_name_admin(user)] [GLOB.ai_debug_pathing ? "enabled" : "disabled"] human AI debugging.")
-			refresh()
-			return TRUE
-		if("set_paused")
-			SShuman_ai.paused = !!params["paused"]
-			message_admins("[key_name_admin(user)] [SShuman_ai.paused ? "paused" : "resumed"] all human AI.")
-			refresh()
-			return TRUE
-		if("inspect")
-			var/mob/living/carbon/human/human = resolve_human(params["ref"])
-			inspect_ref = human ? WEAKREF(human) : null
-			refresh()
-			return TRUE
-	return FALSE
 
 /datum/npc_command_console/proc/apply_personality(mob/user, list/params)
 	var/preset = params["preset"]

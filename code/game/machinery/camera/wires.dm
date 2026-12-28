@@ -131,8 +131,6 @@
 	t1 += "<p><a href='byond://?src=\ref[src];close2=1'>Close</a></p>\n"
 	show_browser(user, t1, "Camera Access Panel", "wires")
 
-
-
 /obj/structure/machinery/camera/Topic(href, href_list)
 	..()
 	if (in_range(src, usr) && istype(src.loc, /turf))

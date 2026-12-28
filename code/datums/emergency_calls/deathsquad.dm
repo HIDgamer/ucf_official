@@ -1,6 +1,4 @@
 
-
-
 //Weyland-Yutani Deathsquad - W-Y Deathsquad. Event only
 /datum/emergency_call/death
 	name = "Weyland Whiteout Operators (!DEATHSQUAD!)"

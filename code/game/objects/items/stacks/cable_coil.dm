@@ -272,8 +272,6 @@
 				new/obj/item/stack/cable_coil(C.loc, 2, C.color)
 				qdel(C)
 
-
-
 /obj/item/stack/cable_coil/cut
 	item_state = "coil2"
 	garbage = TRUE

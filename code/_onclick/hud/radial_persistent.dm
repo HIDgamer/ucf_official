@@ -18,8 +18,6 @@
 	. = ..()
 	icon_state = "radial_center"
 
-
-
 /datum/radial_menu/persistent
 	var/uniqueid
 	var/datum/callback/select_proc_callback

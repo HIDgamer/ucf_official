@@ -168,8 +168,6 @@
 			return /obj/structure/disposalpipe/tagger/partial
 	return
 
-
-
 // attackby item
 // wrench: (un)anchor
 // weldingtool: convert to real pipe

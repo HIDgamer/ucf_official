@@ -154,8 +154,6 @@
 		linked_console.selected_equipment = src
 		to_chat(user, SPAN_NOTICE("You select [src]."))
 
-
-
 /// Turret holder for dropship automated sentries
 /obj/structure/dropship_equipment/sentry_holder
 	equip_categories = list(DROPSHIP_WEAPON, DROPSHIP_CREW_WEAPON)
@@ -303,8 +301,6 @@
 		deployed_turret.linked_cam.network = list(CAMERA_NET_MORANA)
 	else if (linked_shuttle.id == DROPSHIP_DEVANA)
 		deployed_turret.linked_cam.network = list(CAMERA_NET_DEVANA)
-
-
 
 /obj/structure/dropship_equipment/sentry_holder/proc/undeploy_sentry()
 	if(!deployed_turret)
@@ -555,8 +551,6 @@
 	.["health_max"] = initial(health)
 	.["deployed"] = is_deployed
 
-
-
 /obj/structure/dropship_equipment/electronics/flare_launcher
 	name = "\improper AN/ALE-557 Flare Launcher"
 	icon_state = "flare_launcher"
@@ -678,8 +672,6 @@
 			. += ammo_info
 	else
 		. += "It's empty."
-
-
 
 /obj/structure/dropship_equipment/weapon/proc/deplete_ammo()
 	if(ammo_equipped)
@@ -868,8 +860,6 @@
 		icon_state = "launch_bay"
 
 //================= OTHER EQUIPMENT =================//
-
-
 
 /obj/structure/dropship_equipment/medevac_system
 	name = "\improper RMU-4M Medevac System"

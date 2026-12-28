@@ -450,8 +450,6 @@
 			if(!linked_storage.add_network_item(P)) // Prefer network to avoid recursion (create bottle, then consume from bottle)
 				linked_storage.add_local_item(P)
 
-
-
 /obj/structure/machinery/autodispenser/proc/cleanup()
 	SIGNAL_HANDLER
 	if(linked_storage)

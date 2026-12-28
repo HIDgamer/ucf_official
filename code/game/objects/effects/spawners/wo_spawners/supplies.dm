@@ -60,8 +60,6 @@
 		/obj/item/attachable/gyro,
 	)
 
-
-
 /obj/effect/landmark/wo_supplies/guns
 	icon_state = ""
 
@@ -160,8 +158,6 @@
 	icon_state = "medicalbelt"
 	stuff = list(/obj/item/storage/belt/medical/full)
 
-
-
 /obj/effect/landmark/wo_supplies/storage/belts/m41abelt
 	icon_state = "marinebelt"
 	icon = 'icons/obj/items/clothing/belts/belts_by_map/jungle.dmi'
@@ -192,15 +188,10 @@
 	amount = list(1,5)
 	stuff = list(/obj/item/storage/belt/gun/m39)
 
-
-
 /obj/effect/landmark/wo_supplies/storage/belts/lifesaver
 	icon_state = "medicbag"
 	icon = 'icons/obj/items/clothing/belts/belts_by_map/jungle.dmi'
 	stuff = list(/obj/item/storage/belt/medical/lifesaver/full)
-
-
-
 
 /obj/effect/landmark/wo_supplies/ammo
 	icon_state = ""
@@ -239,8 +230,6 @@
 /obj/effect/landmark/wo_supplies/ammo/box/smgmag
 	icon_state = "base_m39"
 	stuff = list(/obj/item/ammo_box/magazine/m39)
-
-
 
 /obj/effect/landmark/wo_supplies/ammo/box/rare
 	amount = list(0,1)

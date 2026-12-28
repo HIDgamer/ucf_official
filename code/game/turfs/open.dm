@@ -443,9 +443,6 @@
 	icon_state = "water"
 	can_bloody = FALSE
 
-
-
-
 //LV ground
 
 /turf/open/gm //Basic groundmap turf parent
@@ -981,8 +978,6 @@
 /turf/open/gm/empty/is_weedable()
 	return NOT_WEEDABLE
 
-
-
 //Nostromo turfs
 
 /turf/open/nostromowater
@@ -1011,8 +1006,6 @@
 
 /turf/open/ice/noweed/is_weedable() //used for new prison ice block xenos
 	return NOT_WEEDABLE
-
-
 
 // Colony tiles
 /turf/open/asphalt
@@ -1155,8 +1148,6 @@
 	if(bushes_spawn && prob(90))
 		new /obj/structure/flora/jungle/thickbush(src)
 
-
-
 /turf/open/jungle/proc/Spread(probability, prob_loss = 50)
 	if(probability <= 0)
 		return
@@ -1275,10 +1266,6 @@
 	icon_state = "water2"
 	icon_spawn_state = "water2"
 
-
-
-
-
 //SHUTTLE 'FLOORS'
 //not a child of turf/open/floor because shuttle floors are magic and don't behave like real floors.
 
@@ -1392,8 +1379,6 @@
 
 /turf/open/shuttle/dropship/can_surgery/medium_grey_single_wide_up_to_down
 	icon_state = "rasputin15"
-
-
 
 /turf/open/shuttle/predship
 	name = "ship floor"

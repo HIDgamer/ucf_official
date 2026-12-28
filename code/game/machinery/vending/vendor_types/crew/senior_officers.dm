@@ -325,8 +325,6 @@ GLOBAL_LIST_INIT(cm_vending_clothing_cmo, list(
 		/obj/item/storage/syringe_case,
 	)
 
-
-
 //------------ EXECUTIVE OFFFICER ---------------
 
 //------------WEAPON VENDOR---------------
@@ -487,8 +485,6 @@ GLOBAL_LIST_INIT(cm_vending_clothing_xo, list(
 		list("Webbing", 0, /obj/item/clothing/accessory/storage/webbing, MARINE_CAN_BUY_ACCESSORY, VENDOR_ITEM_REGULAR),
 		list("Shoulder Holster", 0, /obj/item/clothing/accessory/storage/holster, MARINE_CAN_BUY_ACCESSORY, VENDOR_ITEM_REGULAR),
 	))
-
-
 
 //------------ AUXILIARY SUPPORT OFFICER ---------------
 GLOBAL_LIST_INIT(cm_vending_clothing_auxiliary_officer, list(

@@ -2692,8 +2692,6 @@
 	if(istype(user))
 		user.update_inv_belt() //Makes sure the onmob updates.
 
-
-
 //ROYAL MARINES COMMNADO
 
 /obj/item/storage/belt/marine/rmc

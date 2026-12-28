@@ -46,9 +46,6 @@
 	new /obj/item/clipboard(src)
 	return
 
-
-
-
 //**********************Miner Lockers**************************/
 
 /obj/structure/closet/secure_closet/miner

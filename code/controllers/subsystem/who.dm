@@ -23,8 +23,6 @@ SUBSYSTEM_DEF(who)
 	if(length(SStgui.open_uis_by_src["[REF(staff_who)]"]))
 		staff_who.update_data()
 
-
-
 // WHO DATA
 /datum/player_list
 	var/tgui_name = "Who"

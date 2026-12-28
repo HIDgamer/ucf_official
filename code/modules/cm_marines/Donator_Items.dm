@@ -713,9 +713,6 @@
 	icon_state = "forwardslashn_u"
 	item_state = "forwardslashn_u"
 
-
-
-
 // HELMETS/HATS/BERETS COSMETICS  ////////////////////////////////////////////////
 /obj/item/clothing/head/helmet/marine/fluff/santahat //CKEY=tophatpenguin
 	name = "Santa's hat"

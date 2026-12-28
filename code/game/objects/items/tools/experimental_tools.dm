@@ -123,8 +123,6 @@
 	. = ..()
 	. += SPAN_NOTICE("It has [floor(pdcell.charge * 100 / pdcell.maxcharge)]% charge remaining.")
 
-
-
 /obj/item/clothing/suit/auto_cpr/proc/start_cpr()
 	if(doing_cpr)
 		return

@@ -83,8 +83,6 @@
 	name = "Circuit board (Station Alerts)"
 	build_path = /obj/structure/machinery/computer/station_alert
 
-
-
 /obj/item/circuitboard/computer/air_management
 	name = "Circuit board (Atmospheric Monitor)"
 	build_path = /obj/structure/machinery/computer/general_air_control
@@ -96,8 +94,6 @@
 /obj/item/circuitboard/computer/air_management/injector_control
 	name = "Circuit board (Injector Control)"
 	build_path = /obj/structure/machinery/computer/general_air_control/fuel_injection
-
-
 
 /obj/item/circuitboard/computer/atmos_alert
 	name = "Circuit board (Atmospheric Alert)"

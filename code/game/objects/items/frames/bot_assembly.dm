@@ -34,8 +34,6 @@
 			return
 		src.created_name = t
 
-
-
 //Floorbot assemblies
 /obj/item/frame/toolbox_tiles
 	desc = "It's a toolbox with tiles sticking out the top"
@@ -70,8 +68,6 @@
 
 		src.created_name = t
 
-
-
 /obj/item/frame/toolbox_tiles_sensor
 	desc = "It's a toolbox with tiles sticking out the top and a sensor attached"
 	name = "tiles, toolbox and sensor arrangement"
@@ -103,12 +99,6 @@
 			return
 
 		src.created_name = t
-
-
-
-
-
-
 
 /obj/item/frame/firstaid_arm_assembly
 	name = "first aid/robot arm assembly"

@@ -134,8 +134,6 @@
 	else
 		icon_state = initial(icon_state)
 
-
-
 /obj/structure/machinery/body_scanconsole/attack_remote(user as mob)
 	return src.attack_hand(user)
 

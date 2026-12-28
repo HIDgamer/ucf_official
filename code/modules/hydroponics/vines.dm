@@ -58,8 +58,6 @@
 		manual_unbuckle(user)
 		return
 
-
-
 /obj/effect/plantsegment/attack_hand(mob/user as mob)
 
 	if(user.a_intent == INTENT_HELP && seed && harvest)

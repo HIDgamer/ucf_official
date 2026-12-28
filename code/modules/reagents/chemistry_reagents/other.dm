@@ -39,8 +39,6 @@
 
 	T.add_blood(self.color)
 
-
-
 /datum/reagent/blood/yaut_blood
 	name = "Green Blood"
 	id = "greenblood"

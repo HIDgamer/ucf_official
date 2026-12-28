@@ -311,8 +311,6 @@
 	user_xeno.hive.stored_larva--
 	return
 
-
-
 /datum/action/xeno_action/onclick/manage_hive/proc/give_jelly_reward()
 	var/mob/living/carbon/xenomorph/queen/xeno = owner
 	var/plasma_cost_jelly = 500
@@ -793,8 +791,6 @@
 	to_chat(xeno, SPAN_XENOWARNING("You plant weeds at [turf_to_get]"))
 	apply_cooldown()
 	return ..()
-
-
 
 /datum/action/xeno_action/activable/expand_weeds/proc/reset_turf_cooldown(turf/T)
 	recently_built_turfs -= T

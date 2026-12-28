@@ -1,9 +1,4 @@
 
-
-
-
-
-
 /turf/open/space
 	icon = 'icons/turf/floors/space.dmi'
 	name = "\proper space"
@@ -154,9 +149,6 @@
 			else if (A.y >= (world.maxy - TRANSITIONEDGE - 1))
 				A.y = TRANSITIONEDGE + 1
 				A.x = rand(TRANSITIONEDGE + 2, world.maxx - TRANSITIONEDGE - 2)
-
-
-
 
 			spawn (0)
 				if ((A && A.loc))

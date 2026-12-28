@@ -43,8 +43,6 @@
 	else
 		I = null
 
-
-
 /obj/item/tool/shovel/get_examine_text(mob/user)
 	. = ..()
 	if(dirt_amt)
@@ -209,9 +207,6 @@
 	w_class = SIZE_LARGE
 	force = 5
 	throwforce = 3
-
-
-
 
 // Entrenching tool.
 /obj/item/tool/shovel/etool

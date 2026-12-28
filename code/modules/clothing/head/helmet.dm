@@ -1403,11 +1403,7 @@ GLOBAL_LIST_INIT(allowed_helmet_items, list(
 		to_chat(usr, SPAN_NOTICE("You untie \the [src]."))
 		icon_state = original_state
 
-
-
 	update_clothing_icon(src) //Update the on-mob icon.
-
-
 
 /obj/item/clothing/head/uppcap/ushanka/civi
 	name = "\improper UL8c UPP ushanka"

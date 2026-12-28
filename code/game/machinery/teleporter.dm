@@ -397,9 +397,6 @@
 	else
 		icon_state = "controller"
 
-
-
-
 /obj/effect/laser
 	name = "laser"
 	desc = "IT BURNS!!!"

@@ -111,8 +111,6 @@ Each var depends on others
 		C.toxic = src.toxic
 		C.update_icon()
 
-
-
 /obj/effect/blocker/toxic_water/Crossed(atom/A)
 	if(toxic == 0)
 		return

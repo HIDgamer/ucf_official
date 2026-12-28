@@ -41,8 +41,6 @@
 		heat_source = 0
 	add_fingerprint(user)
 
-
-
 /obj/item/weapon/energy/sword
 	name = "energy sword"
 	desc = "May the force be within you."

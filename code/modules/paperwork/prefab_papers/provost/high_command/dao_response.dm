@@ -137,7 +137,4 @@
 	dat += "</div> <!-- /width-container -->"
 	dat += "</body >"
 
-
-
-
 	contents = dat

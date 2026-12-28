@@ -690,8 +690,6 @@
 /obj/structure/platform/stone/hybrisa/rockdark/west
 	dir = WEST
 
-
-
 /obj/structure/platform_decoration/metal/hybrisa
 	icon_state = "hybrisa"
 
@@ -809,8 +807,6 @@
 	dir = EAST
 /obj/structure/platform_decoration/stone/hybrisa/rockdark/west
 	dir = WEST
-
-
 
 /obj/structure/platform/metal/stair_cut/hybrisa_metal_left
 	icon_state = "hybrisaplatform_stair"

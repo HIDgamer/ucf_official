@@ -100,7 +100,7 @@
 		query_number++
 		return pq
 	return null
-	
+
 /datum/db/connection/brsql_connection/get_adapter()
 	var/datum/db/adapter/brsql_adapter/adapter = new()
 	adapter.connection = src

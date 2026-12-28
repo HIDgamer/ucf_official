@@ -1,7 +1,4 @@
 
-
-
-
 // Generalized form of a Xenomorph shield for use with MOBA Xenos
 // Concept: acts as an HP 'cushion', and can define any backend behaviors it wants
 // They are all stored in a list on Xenos that gets iterated through whenever the Xeno

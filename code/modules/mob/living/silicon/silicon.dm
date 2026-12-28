@@ -122,8 +122,6 @@
 	src << browse(dat, "window=checklanguage")
 	return
 
-
-
 /mob/living/silicon/proc/toggle_sensor_mode()
 	if(!client)
 		return

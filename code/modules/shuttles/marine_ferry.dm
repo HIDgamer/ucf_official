@@ -642,8 +642,6 @@
 			for(var/obj/structure/machinery/door/airlock/multi_tile/almayer/dropshiprear/D in T)
 				D.unlock()
 
-
-
 /datum/shuttle/ferry/marine/proc/open_doors_crashed(list/L)
 
 	var/i //iterator

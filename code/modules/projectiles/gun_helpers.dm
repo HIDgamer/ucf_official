@@ -323,8 +323,6 @@ DEFINES in setup.dm, referenced here.
 	else
 		..()
 
-
-
 //----------------------------------------------------------
 				//  \\
 				// GENERIC HELPER PROCS  \\
@@ -499,8 +497,6 @@ DEFINES in setup.dm, referenced here.
 					//    \\
 					//    \\
 //----------------------------------------------------------
-
-
 
 /mob/living/carbon/human/proc/can_unholster_from_storage_slot(obj/item/storage/slot)
 	if(isnull(slot))

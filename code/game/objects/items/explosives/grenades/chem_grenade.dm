@@ -174,9 +174,6 @@
 	containers += B2
 	update_icon()
 
-
-
-
 /obj/item/explosive/grenade/custom/teargas
 	name = "\improper M66 teargas grenade"
 	desc = "Tear gas grenade used for nonlethal riot control. Please wear adequate gas protection."

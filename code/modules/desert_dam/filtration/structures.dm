@@ -118,8 +118,6 @@
 	name = "coagulation"
 	icon = 'icons/turf/floors/coagulation.dmi'
 
-
-
 /obj/structure/filtration
 	unslashable = TRUE
 	unacidable = TRUE

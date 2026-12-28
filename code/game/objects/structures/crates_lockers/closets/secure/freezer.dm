@@ -35,8 +35,6 @@
 /obj/structure/closet/secure_closet/freezer/kitchen/mining
 	req_access = list()
 
-
-
 /obj/structure/closet/secure_closet/freezer/meat
 	name = "Meat Fridge"
 
@@ -45,8 +43,6 @@
 	. = ..()
 	for(var/i = 0, i < 4, i++)
 		new /obj/item/reagent_container/food/snacks/meat/monkey(src)
-
-
 
 /obj/structure/closet/secure_closet/freezer/fridge
 	name = "Refrigerator"

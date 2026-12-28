@@ -223,8 +223,6 @@
 	var/mob/living/carbon/human/thrall = master.hunter_data.thrall
 	var/area/grounds = get_area(thrall)
 
-
-
 	if(master.stat == DEAD)
 		to_chat(master, SPAN_WARNING("Little too late for that now!"))
 		return

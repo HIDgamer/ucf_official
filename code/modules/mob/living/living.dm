@@ -7,8 +7,6 @@
 
 	recalculate_move_delay = TRUE
 
-
-
 /mob/living/Initialize()
 	. = ..()
 
@@ -92,10 +90,7 @@
 		temperature -= change
 		if(actual < desired)
 			temperature = desired
-// if(istype(src, /mob/living/carbon/human))
 	return temperature
-
-
 
 /mob/proc/get_contents()
 
@@ -133,8 +128,6 @@
 
 /mob/living/proc/get_limbzone_target()
 	return rand_zone(zone_selected)
-
-
 
 /mob/living/proc/UpdateDamageIcon()
 	return
@@ -218,8 +211,6 @@
 
 	if(back && (back.flags_item & ITEM_OVERRIDE_NORTHFACE))
 		update_inv_back()
-
-
 
 /mob/proc/resist_grab(moving_resist)
 	return //returning 1 means we successfully broke free
@@ -513,8 +504,6 @@
 				ADD_TRAIT(src, TRAIT_IMMOBILIZED, TRAIT_KNOCKEDOUT) //adding trait sources should come before removing to avoid unnecessary updates
 		if(DEAD)
 			SEND_SIGNAL(src, COMSIG_MOB_STAT_SET_ALIVE)
-//			remove_from_dead_mob_list()
-//			add_to_alive_mob_list()
 
 	switch(stat) //Current stat.
 		if(CONSCIOUS)
@@ -526,9 +515,6 @@
 				REMOVE_TRAIT(src, TRAIT_IMMOBILIZED, TRAIT_KNOCKEDOUT)
 		if(DEAD)
 			SEND_SIGNAL(src, COMSIG_MOB_STAT_SET_DEAD)
-//			REMOVE_TRAIT(src, TRAIT_CRITICAL_CONDITION, STAT_TRAIT)
-//			remove_from_alive_mob_list()
-//			add_to_dead_mob_list()
 	update_layer() // Force update layers so that lying down works as intended upon death. This is redundant otherwise. Replace this by trait signals
 
 /**
@@ -567,8 +553,6 @@
 	buckled = new_buckled
 	SEND_SIGNAL(src, COMSIG_LIVING_SET_BUCKLED, new_buckled)
 	if(buckled)
-//		if(!HAS_TRAIT(buckled, TRAIT_NO_IMMOBILIZE))
-//			ADD_TRAIT(src, TRAIT_IMMOBILIZED, BUCKLED_TRAIT)
 		ADD_TRAIT(src, TRAIT_IMMOBILIZED, BUCKLED_TRAIT)
 		switch(buckled.buckle_lying)
 			if(NO_BUCKLE_LYING) // The buckle doesn't force a lying angle.
@@ -584,15 +568,11 @@
 	else
 		remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_FLOORED), BUCKLED_TRAIT)
 		if(.) // We unbuckled from something.
-			//var/atom/movable/old_buckled = .
 			var/obj/old_buckled = . // /tg/ code has buckling defined on /atom/movable - consider refactoring this sometime
 			if(old_buckled.buckle_lying == 0 && (resting || HAS_TRAIT(src, TRAIT_FLOORED))) // The buckle forced us to stay up (like a chair)
 				set_lying_down() // We want to rest or are otherwise floored, so let's drop on the ground.
 
 /mob/living/proc/get_up(instant = FALSE) // arg ignored
-//	set waitfor = FALSE
-//	if(!instant && !do_after(src, 1 SECONDS, src, timed_action_flags = (IGNORE_USER_LOC_CHANGE|IGNORE_TARGET_LOC_CHANGE|IGNORE_HELD_ITEM), extra_checks = CALLBACK(src, TYPE_PROC_REF(/mob/living, rest_checks_callback)), interaction_key = DOAFTER_SOURCE_GETTING_UP))
-//		return
 	if(resting || body_position == STANDING_UP || HAS_TRAIT(src, TRAIT_FLOORED))
 		return
 	set_body_position(STANDING_UP)
@@ -604,13 +584,9 @@
 
 /// Proc to append behavior related to lying down.
 /mob/living/proc/on_lying_down(new_lying_angle)
-//	if(layer == initial(layer)) //to avoid things like hiding larvas.
-//		layer = LYING_MOB_LAYER //so mob lying always appear behind standing mobs
 	add_traits(list(/*TRAIT_UI_BLOCKED, TRAIT_PULL_BLOCKED,*/ TRAIT_UNDENSE), LYING_DOWN_TRAIT)
 	if(HAS_TRAIT(src, TRAIT_FLOORED) && !(dir & (NORTH|SOUTH)))
 		setDir(pick(NORTH, SOUTH)) // We are and look helpless.
-//	if(rotate_on_lying)
-//		body_position_pixel_y_offset = PIXEL_Y_OFFSET_LYING
 
 	// CM legacy canmove procs, replace this with signal procs probably
 	drop_l_hand()
@@ -658,11 +634,8 @@
 
 /// Proc to append behavior related to lying down.
 /mob/living/proc/on_standing_up()
-	//if(layer == LYING_MOB_LAYER)
-	//	layer = initial(layer)
 	remove_traits(list(/*TRAIT_UI_BLOCKED, TRAIT_PULL_BLOCKED,*/ TRAIT_UNDENSE), LYING_DOWN_TRAIT)
 	// Make sure it doesn't go out of the southern bounds of the tile when standing.
-	//body_position_pixel_y_offset = get_pixel_y_offset_standing(current_size)
 	// CM stuff below
 	remove_temp_pass_flags(PASS_MOB_THRU)
 	if(layer == LYING_DEAD_MOB_LAYER || layer == LYING_LIVING_MOB_LAYER)
@@ -681,7 +654,6 @@
 	if(body_position == STANDING_UP) //force them on the ground
 		set_body_position(LYING_DOWN)
 		set_lying_angle(pick(90, 270), on_movement = TRUE)
-//		on_fall()
 
 
 /// Proc to append behavior to the condition of being floored. Called when the condition ends.

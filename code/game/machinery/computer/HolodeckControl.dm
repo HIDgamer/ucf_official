@@ -42,15 +42,6 @@
 /turf/open/floor/holofloor/grass/make_plating()
 	return
 
-
-
-
-
-
-
-
-
-
 /obj/structure/surface/table/holotable
 	name = "table"
 	desc = "A square piece of metal standing on four metal legs. It can not move."

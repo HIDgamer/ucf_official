@@ -104,8 +104,6 @@
 		else
 			world.log << "UNKNOWN DIRECTION: [direction]"
 
-
-
 //Turns a direction into text
 /proc/dir2text(direction)
 	switch(direction)
@@ -146,8 +144,6 @@
 			return "NW"
 		if(10)
 			return "SW"
-
-
 
 //Turns text into proper directions
 /proc/text2dir(direction)

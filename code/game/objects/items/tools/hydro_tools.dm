@@ -51,8 +51,6 @@
 	toxicity = 8
 	pest_kill_str = 7
 
-
-
 /obj/item/tool/weedkiller
 	name = "bottle of weedkiller"
 	icon = 'icons/obj/items/chemistry.dmi'
@@ -74,9 +72,6 @@
 	toxicity = 8
 	weed_kill_str = 7
 
-
-
-
 /obj/item/tool/minihoe // -- Numbers
 	name = "mini hoe"
 	desc = "It's used for removing weeds or scratching your back."
@@ -94,9 +89,6 @@
 	w_class = SIZE_SMALL
 	matter = list("metal" = 50)
 	attack_verb = list("slashed", "sliced", "cut", "clawed")
-
-
-
 
 //Hatchets and things to kill kudzu
 /obj/item/tool/hatchet

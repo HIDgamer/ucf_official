@@ -277,8 +277,6 @@
 							i = j + 1
 							break
 
-
-
 					if (j == path.len - 1)
 						path = list()
 						path = path_new.Copy()

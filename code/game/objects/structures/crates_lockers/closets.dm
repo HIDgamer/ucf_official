@@ -314,8 +314,6 @@
 		step_towards(O, loc)
 		user.visible_message(SPAN_DANGER("[user] stuffs [O] into [src]!"))
 
-
-
 /obj/structure/closet/relaymove(mob/user)
 	if(!isturf(src.loc))
 		return

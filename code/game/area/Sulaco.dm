@@ -60,9 +60,6 @@
 	name = "\improper Alamo Landing Zone"
 	icon_state = "away1"
 
-
-
-
 /area/shuttle/drop2
 	//soundscape_playlist = list('sound/soundscape/drum1.ogg')
 	soundscape_interval = 30 //seconds

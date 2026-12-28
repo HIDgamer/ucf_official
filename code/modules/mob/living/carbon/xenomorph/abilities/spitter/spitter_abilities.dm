@@ -1,6 +1,4 @@
 
-
-
 /datum/action/xeno_action/activable/xeno_spit/spitter
 	name = "Spit Acid"
 	action_icon_state = "xeno_spit"

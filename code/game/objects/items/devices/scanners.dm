@@ -177,8 +177,6 @@ K9 SCANNER
 
 	matter = list("metal" = 30,"glass" = 20)
 
-
-
 /obj/item/device/analyzer/attack_self(mob/user as mob)
 	..()
 

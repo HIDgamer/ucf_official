@@ -197,8 +197,6 @@
 	else
 		junction = jun_1
 
-
-
 /turf/closed/wall/handle_icon_junction(junction)
 	icon_state = "[walltype][junction]"
 	junctiontype = junction

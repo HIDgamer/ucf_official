@@ -1289,8 +1289,6 @@
 
 		usr.client.cmd_admin_animalize(M)
 
-
-
 // Now isn't that much better? IT IS NOW A PROC, i.e. kinda like a big panel like unstable
 	else if(href_list["playerpanelextended"])
 		player_panel_extended()
@@ -2242,9 +2240,6 @@
 			continue
 		temp += J.title
 	return temp
-
-
-
 
 /datum/admins/proc/send_admin_fax(sending_faction, datum/fax/fax_message, obj/structure/machinery/faxmachine/origin_fax, sending_priority, mob/living/carbon/human/target_human, press_organization)
 	GLOB.fax_contents += fax_message // save a copy

@@ -55,8 +55,6 @@
 
 	..()
 
-
-
 	var/mob/living/carbon/human/H = target
 	var/obj/item/organ/brain/B = src
 	if(istype(B) && istype(H))

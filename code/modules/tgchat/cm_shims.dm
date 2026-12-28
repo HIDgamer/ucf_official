@@ -9,7 +9,7 @@
 
 /proc/to_chat_spaced(target, html, type, text,
 		avoid_highlighting = FALSE,
-		margin_top = 1, 
+		margin_top = 1,
 		margin_bottom = 1,
 		margin_left = 0
 )

@@ -308,8 +308,6 @@
 	if (destroyed_girder)
 		G.dismantle()
 
-
-
 // Devastated and Explode causes the wall to spawn a damaged girder
 // Walls no longer spawn a metal sheet when destroyed to reduce clutter and
 // improve visual readability.

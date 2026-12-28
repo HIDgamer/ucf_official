@@ -130,8 +130,6 @@
 	g_eyes = green
 	b_eyes = blue
 
-
-
 /datum/preferences/proc/randomize_skin_color()
 	var/red
 	var/green

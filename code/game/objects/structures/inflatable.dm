@@ -20,16 +20,12 @@
 		R.add_fingerprint(user)
 		qdel(src)
 
-
-
 /obj/item/inflatable/door
 	name = "inflatable door"
 	desc = "A folded membrane which rapidly expands into a simple door on activation."
 	icon = 'icons/obj/items/inflatable.dmi'
 	icon_state = "folded_door"
 	inflatable_type = /obj/structure/inflatable/door
-
-
 
 /obj/structure/inflatable
 	name = "inflatable wall"
@@ -262,11 +258,6 @@
 			var/obj/item/inflatable/door/R = new /obj/item/inflatable/door(loc)
 			src.transfer_fingerprints_to(R)
 			qdel(src)
-
-
-
-
-
 
 /obj/item/storage/briefcase/inflatable
 	name = "inflatable barrier box"

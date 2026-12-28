@@ -104,9 +104,6 @@ GLOBAL_LIST_INIT_TYPED(huds, /datum/mob_hud, alist(
 			if(target.clone)
 				user.client.images |= target.clone.hud_list[i]
 
-
-
-
 // MOB HUD TYPES //////////////////////////////////:
 
 
@@ -162,8 +159,6 @@ GLOBAL_LIST_INIT_TYPED(huds, /datum/mob_hud, alist(
 //infection status that appears on humans, viewed by xenos only and observers.
 /datum/mob_hud/xeno_infection
 	hud_icons = list(STATUS_HUD_XENO_INFECTION, STATUS_HUD_XENO_CULTIST)
-
-
 
 /datum/mob_hud/new_player
 	hud_icons = list(NEW_PLAYER_HUD)
@@ -299,8 +294,6 @@ GLOBAL_LIST_INIT_TYPED(huds, /datum/mob_hud, alist(
 		execute_hud = FALSE
 		var/datum/mob_hud/execute = GLOB.huds[MOB_HUD_EXECUTE]
 		execute.remove_hud_from(src, src)
-
-
 
 /mob/proc/refresh_huds(mob/source_mob)
 	var/mob/M = source_mob ? source_mob : src
@@ -720,8 +713,6 @@ GLOBAL_LIST_INIT_TYPED(huds, /datum/mob_hud, alist(
 
 	hud_list[HUNTER_CLAN] = holder
 
-
-
 /mob/proc/hud_set_hunter()
 	return
 
@@ -866,8 +857,6 @@ GLOBAL_DATUM_INIT(hud_icon_hudfocus, /image, image('icons/mob/hud/marine_hud.dmi
 	var/freeze_found = HAS_TRAIT(src, TRAIT_IMMOBILIZED) && body_position == STANDING_UP && !buckled // Eligible targets are unable to move but can stand and aren't buckled (eg nested) - This is to convey that they are temporarily unable to move
 	if (freeze_found)
 		freeze_holder.overlays += image('icons/mob/hud/hud.dmi', src, "xeno_freeze")
-
-
 
 /mob/proc/hud_set_new_player()
 	return

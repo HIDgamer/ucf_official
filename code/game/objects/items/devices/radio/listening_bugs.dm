@@ -271,8 +271,6 @@
 	name = "Listening Bug Encryption Key (B)"
 	channels = list(RADIO_CHANNEL_BUG_B = TRUE)
 
-
-
 ///An automatically active bug used to listen to things by a Fax Responder.
 /obj/item/device/radio/listening_bug/radio_linked/fax
 	name = "Comms Relay Device"

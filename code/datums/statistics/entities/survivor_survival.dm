@@ -21,7 +21,7 @@
 			continue
 
 		remaining_survivors++
-		
+
 	xeno_deaths = GLOB.total_dead_xenos
 
 /datum/entity/survivor_survival/post_creation()

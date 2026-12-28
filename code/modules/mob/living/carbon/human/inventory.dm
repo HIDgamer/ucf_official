@@ -182,9 +182,6 @@
 		s_store = null
 		update_inv_s_store()
 
-
-
-
 /mob/living/carbon/human/wear_mask_update(obj/item/I, equipping)
 	//equipping arg to differentiate when we equip/unequip a mask
 	if(!equipping && istype(I,/obj/item/clothing/mask/facehugger))
@@ -421,9 +418,6 @@
 	SEND_SIGNAL(src, COMSIG_HUMAN_EQUIPPED_ITEM, equipping_item, slot)
 	recalculate_move_delay = TRUE
 	return 1
-
-
-
 
 /mob/living/carbon/human/get_item_by_slot(slot_id)
 	switch(slot_id)

@@ -227,9 +227,6 @@
 			stack[++top] = endIndex
 	return M
 
-
-
-
 //Mergesort: Specifically for record datums in a list.
 /proc/sortRecord(list/datum/data/record/L, field = "name", order = 1)
 	if(isnull(L))

@@ -196,8 +196,6 @@
 	go_out()
 	update_icon()
 
-
-
 #ifdef OBJECTS_PROXY_SPEECH
 // Transfers speech to occupant
 /obj/structure/machinery/phonebox/hear_talk(mob/living/sourcemob, message, verb, language, italics)

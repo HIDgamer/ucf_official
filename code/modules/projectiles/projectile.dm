@@ -866,8 +866,6 @@
 /obj/item/clothing/mask/facehugger/get_projectile_hit_boolean(obj/projectile/P)
 	return src == P.original
 
-
-
 //mobs use get_projectile_hit_chance instead of get_projectile_hit_boolean
 
 /mob/living/proc/get_projectile_hit_chance(obj/projectile/P)
@@ -1175,8 +1173,6 @@
 
 	bullet_message(P) //Message us about the bullet, since damage was inflicted.
 
-
-
 	if(SEND_SIGNAL(src, COMSIG_XENO_BULLET_ACT, damage_result, ammo_flags, P) & COMPONENT_CANCEL_BULLET_ACT)
 		return
 
@@ -1248,9 +1244,6 @@
 		if(ammo_flags & AMMO_ACIDIC)
 			return //immune to acid spit
 	. = ..()
-
-
-
 
 //Hitting an object. These are too numerous so they're staying in their files.
 //Why are there special cases listed here? Oh well, whatever. ~N

@@ -13,8 +13,6 @@ An instance of it named s_info is found in the shuttle controller
 --------------------------------
 An object that just hold x, y, and z positions coordinates
 
-
-
 /proc/get_shuttle_turfs(turf/ref, shuttle) :
 --------------------------------
 ref: the reference turf, gotten from its respective landmark
@@ -25,8 +23,6 @@ Return: A list of coordinate datums indexed by turfs.
 Notes:
 The list size will vary dependind on which shuttle you used.
 See the documentation of /datum/shuttle_area_info for more.
-
-
 
 /proc/rotate_shuttle_turfs(list/L, deg = 0)
 --------------------------------
@@ -86,8 +82,6 @@ DOCUMENTATION ON HOW TO ADD A NEW SHUTTLE: Fourkhan, 6/7/19
 - Step six: add a shuttle console, this is code-by-copypaste for the most part.
 
 */
-
-
 
 /proc/get_shuttle_turfs(turf/ref, list/L)
 

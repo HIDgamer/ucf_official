@@ -14,9 +14,6 @@
 		to_chat(user, SPAN_NOTICE(" Results of analysis of [icon2html(icon, user)]"))
 		to_chat(user, SPAN_NOTICE(" Tank is empty!"))
 
-
-
-
 /obj/structure/machinery/portable_atmospherics/powered
 	var/power_rating
 	var/power_losses

@@ -19,8 +19,6 @@
 		return
 	Trigger(H)
 
-
-
 /* Tosses things in a certain direction */
 
 /obj/effect/step_trigger/thrower
@@ -80,8 +78,6 @@
 			step(AM, direction)
 			if(!facedir)
 				AM.setDir(predir)
-
-
 
 	affecting.Remove(AM)
 

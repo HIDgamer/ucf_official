@@ -109,8 +109,6 @@
 	///Should we add the name of our squad in front of their name? Ex: Alpha Hospital Corpsman
 	var/prepend_squad_name_to_assignment = TRUE
 
-
-
 /datum/squad/marine
 	name = "Root"
 	usable = TRUE
@@ -485,8 +483,6 @@
 				if(plus_name)
 					target_mob << sound('sound/effects/tech_notification.ogg')
 				to_chat(target_mob, "[SPAN_BLUE("<B>Overwatch:</b> [nametext][text]")]", type = MESSAGE_TYPE_RADIO)
-
-
 
 //Straight-up insert a marine into a squad.
 //This sets their ID, increments the total count, and so on. Everything else is done in job_controller.dm.

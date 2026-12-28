@@ -184,8 +184,6 @@
 	new_human.equip_to_slot_or_del(new /obj/item/explosive/plastic(new_human.back), WEAR_IN_R_STORE)
 	new_human.equip_to_slot_or_del(new /obj/item/explosive/plastic(new_human.back), WEAR_IN_R_STORE)
 
-
-
 /*****************************************************************************************************/
 
 /datum/equipment_preset/uscm_event/provost
@@ -207,7 +205,7 @@
 	role_comm_title = "PvE"
 	flags = EQUIPMENT_PRESET_EXTRA
 	minimap_icon = "pve"
-	
+
 	dress_under = list(/obj/item/clothing/under/marine/dress/blues)
 	dress_over = list(/obj/item/clothing/suit/storage/jacket/marine/dress/blues)
 	dress_hat = list(/obj/item/clothing/head/marine/dress_cover)
@@ -453,7 +451,4 @@
 	role_comm_title = PAY_SHORT_PVCM
 
 /*****************************************************************************************************/
-
-
-
 

@@ -125,8 +125,6 @@
 				update_icon()
 			return
 
-
-
 		if(istype(charging, /obj/item/clothing/suit/auto_cpr))
 			var/obj/item/clothing/suit/auto_cpr/A = charging
 			if(!A.pdcell.fully_charged())

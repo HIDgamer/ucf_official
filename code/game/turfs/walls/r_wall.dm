@@ -192,8 +192,6 @@
 
 	return
 
-
-
 /turf/closed/wall/r_wall/can_be_dissolved()
 	if(turf_flags & TURF_HULL)
 		return 0

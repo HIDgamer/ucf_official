@@ -475,8 +475,6 @@ GLOBAL_LIST_INIT(limb_types_by_name, list(
 			if(skillcheck(src, SKILL_FIREMAN, SKILL_FIREMAN_SKILLED))
 				return DURATION_MULTIPLIER_TIER_1
 
-
-
 /mob/proc/check_view_change(new_size, atom/source)
 	return new_size
 

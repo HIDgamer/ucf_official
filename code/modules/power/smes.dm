@@ -418,8 +418,6 @@
 		inputting = initial(inputting)
 		outputting = initial(outputting)
 
-
-
 /obj/structure/machinery/power/smes/magical
 	name = "magical power storage unit"
 	desc = "A high-capacity superconducting magnetic energy storage (SMES) unit. Magically produces power."

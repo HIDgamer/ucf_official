@@ -99,8 +99,6 @@
 	sheettype = "leather"
 	stack_id = "leather"
 
-
-
 //Step one - dehairing.
 
 /obj/item/stack/sheet/animalhide/attackby(obj/item/W, mob/user)

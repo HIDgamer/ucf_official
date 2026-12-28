@@ -24,8 +24,6 @@
 	src.on = src.area.lightswitch
 	updateicon()
 
-
-
 /obj/structure/machinery/light_switch/proc/updateicon()
 	if(stat & NOPOWER)
 		icon_state = "light-p"

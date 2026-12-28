@@ -1150,8 +1150,6 @@
 	initial_keys = list(/obj/item/device/encryptionkey/colony, /obj/item/device/encryptionkey/pmc/command, /obj/item/device/encryptionkey/commando)
 	misc_tracking = FALSE
 
-
-
 //UPP Headsets
 /obj/item/device/radio/headset/distress/UPP
 	name = "UPP headset"

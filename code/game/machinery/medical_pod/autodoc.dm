@@ -97,8 +97,6 @@
 		QDEL_NULL(connected)
 	. = ..()
 
-
-
 /obj/structure/machinery/medical_pod/autodoc/power_change(area/master_area = null)
 	..()
 	if(stat & NOPOWER)

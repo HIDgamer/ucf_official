@@ -316,8 +316,6 @@
 		apply_cooldown()
 		return TRUE
 
-
-
 // Destructive Acid
 /datum/action/xeno_action/activable/corrosive_acid/use_ability(atom/target)
 	var/mob/living/carbon/xenomorph/xeno = owner

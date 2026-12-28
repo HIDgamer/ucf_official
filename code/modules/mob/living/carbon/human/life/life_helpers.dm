@@ -90,8 +90,6 @@
 
 	return min(1, thermal_protection)
 
-
-
 //See proc/get_flags_heat_protection_flags(temperature) for the description of this proc.
 /mob/living/carbon/human/proc/get_flags_cold_protection_flags(temperature, deficit = 0)
 

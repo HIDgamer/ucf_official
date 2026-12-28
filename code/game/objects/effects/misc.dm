@@ -7,11 +7,6 @@
 	density = TRUE
 	anchored = FALSE
 
-
-
-
-
-
 /obj/effect/mark
 	var/mark = ""
 	icon = 'icons/old_stuff/mark.dmi'
@@ -50,9 +45,6 @@
 	name = "shut controller"
 	var/moving = null
 	var/list/parts = list(  )
-
-
-
 
 //Exhaust effect
 /obj/effect/engine_exhaust

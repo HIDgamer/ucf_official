@@ -176,7 +176,6 @@
 /area/bigred/ground/exterior
 	name = "\improper Underground"
 	icon_state = "blue-red"
-	//ambience = list('sound/ambience/ambiatm1.ogg')
 
 /area/bigred/ground/exterior/north
 	name = "\improper Northern Facility Exterior"

@@ -245,8 +245,6 @@ GLOBAL_LIST_INIT(strippable_human_items, create_strippable_list(list(
 	newtag.fallen_blood_types = list(tag.blood_type)
 	user.put_in_hands(newtag)
 
-
-
 /datum/strippable_item/mob_item_slot/belt
 	key = STRIPPABLE_ITEM_BELT
 	item_slot = SLOT_WAIST

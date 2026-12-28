@@ -5,8 +5,6 @@
 /mob/living/silicon/gib_animation()
 	new /obj/effect/overlay/temp/gib_animation(loc, src, "gibbed-r")
 
-
-
 /mob/living/silicon/spawn_dust_remains()
 	new /obj/effect/decal/remains/robot(loc)
 

@@ -61,8 +61,6 @@
 		to_chat(user, SPAN_WARNING("It's too cramped in here to deploy \a [src]."))
 		return TRUE
 
-
-
 //Arming
 /obj/item/explosive/mine/attack_self(mob/living/user)
 	if(!..())
@@ -217,8 +215,6 @@
 	triggered = TRUE
 	playsound(loc, 'sound/weapons/mine_tripped.ogg', 25, 1)
 	prime()
-
-
 
 //Note : May not be actual explosion depending on linked method
 /obj/item/explosive/mine/prime()

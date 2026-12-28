@@ -159,8 +159,6 @@
 	return internal_drop_backup_table(table_name) && internal_create_backup_table(table_name, old_fields) && internal_migrate_to_backup(table_name, old_fields) && \
 		internal_drop_table(table_name) && internal_create_table(table_name, field_types) && internal_migrate_table(table_name, old_fields) && internal_record_table_in_sys(type_name, table_name, field_types, id)
 
-
-
 /datum/db/adapter/native_adapter/proc/internal_create_table(table_name, field_types)
 	var/query = getquery_systable_maketable(table_name, field_types)
 	var/datum/db/query_response/sit_check = SSdatabase.create_query_sync(query)

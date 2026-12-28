@@ -39,8 +39,6 @@
 
 // EXECUTION CHAMBER might add that here need to ask first... will reskin if asked.
 
-
-
 // CIC ARMORY
 
 // 4 shotgun cabinet are in cic armory

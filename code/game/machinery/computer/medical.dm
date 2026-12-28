@@ -491,8 +491,6 @@
 					P.info += text("<BR><HR><font size = \"1\"><I>This report was printed by [] [].<BR>The [MAIN_SHIP_NAME],  []/[], []</I></font><BR>\n<span class=\"paper_field\"></span>",rank,authenticated,time2text(world.timeofday, "MM/DD"),GLOB.game_year,worldtime2text())
 					src.printing = null
 
-
-
 	src.add_fingerprint(usr)
 	src.updateUsrDialog()
 	return

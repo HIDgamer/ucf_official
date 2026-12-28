@@ -11,8 +11,6 @@
 			// Override the current limb status
 			E.droplimb(0, 0, cause)
 
-
-
 	GLOB.data_core.manifest_modify(real_name, WEAKREF(src), null, null, "*Deceased*")
 
 	if(is_a_synth)

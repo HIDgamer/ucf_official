@@ -58,8 +58,6 @@
 		mob.swap_hand()
 	return
 
-
-
 /client/verb/attack_self()
 	set hidden = TRUE
 	if(mob)
@@ -265,8 +263,6 @@
 		else
 			if(istype(turf,/turf/open/floor)) // No one else gets a chance.
 				continue
-
-
 
 		/*
 		if(istype(turf,/turf/open/floor) && (src.flags & NOGRAV))

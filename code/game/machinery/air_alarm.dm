@@ -1023,9 +1023,6 @@ table tr:first-child th:first-child { border: none;}
 	if (buildstage < 1)
 		. += "The circuit is missing."
 
-
-
-
 /obj/structure/machinery/alarm/monitor
 	apply_danger_level = 0
 	breach_detection = 0

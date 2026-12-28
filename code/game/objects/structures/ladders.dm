@@ -147,8 +147,6 @@
 		if (istype(up) && up.cam && !up.cam.can_use()) //Camera doesn't work or is gone
 			user.unset_interaction()
 
-
-
 /obj/structure/ladder/on_set_interaction(mob/user)
 	if (is_watching == 1)
 		if (istype(down) && down.cam && down.cam.can_use()) //Camera works
@@ -160,8 +158,6 @@
 			return
 
 	user.unset_interaction() //No usable cam, we stop interacting right away
-
-
 
 /obj/structure/ladder/on_unset_interaction(mob/user)
 	..()

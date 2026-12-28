@@ -1,6 +1,4 @@
 
-
-
 /// Dropship weaponry ammunition
 /obj/structure/ship_ammo
 	icon = 'icons/obj/structures/props/dropship/dropship_ammo.dmi'

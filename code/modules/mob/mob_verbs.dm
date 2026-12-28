@@ -214,8 +214,6 @@
 	set hidden = TRUE
 	set_face_dir(WEST)
 
-
-
 /mob/verb/stop_pulling()
 
 	set name = "Stop Pulling"

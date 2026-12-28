@@ -21,8 +21,6 @@
 	var/isopen = FALSE
 	var/isUV = FALSE
 
-
-
 /obj/structure/machinery/suit_storage_unit/Initialize()
 	. = ..()
 	if(starting_suit_type)
@@ -160,22 +158,15 @@
 
 	add_fingerprint(usr)
 
-
-
-
 /obj/structure/machinery/suit_storage_unit/proc/dispense_helmet()
 	if(inserted_helmet)
 		inserted_helmet.forceMove(loc)
 		inserted_helmet = null
 
-
-
 /obj/structure/machinery/suit_storage_unit/proc/dispense_suit()
 	if(inserted_suit)
 		inserted_suit.forceMove(loc)
 		inserted_suit = null
-
-
 
 /obj/structure/machinery/suit_storage_unit/proc/dispense_mask()
 	if(inserted_mask)
@@ -238,9 +229,6 @@
 	update_icon()
 	updateUsrDialog()
 
-
-
-
 /obj/structure/machinery/suit_storage_unit/attackby(obj/item/I, mob/living/user)
 
 	if(!(stat & NOPOWER))
@@ -294,8 +282,6 @@
 					update_icon()
 					updateUsrDialog()
 				return
-
-
 
 /obj/structure/machinery/suit_storage_unit/attack_remote(mob/user as mob)
 	return attack_hand(user)

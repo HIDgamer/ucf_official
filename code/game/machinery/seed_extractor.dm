@@ -29,8 +29,6 @@
 	else
 		extract(object, user)
 
-
-
 /obj/structure/machinery/seed_extractor/proc/extract(obj/item/object as obj, mob/user as mob)
 	// Fruits and vegetables.
 	if(istype(object, /obj/item/reagent_container/food/snacks/grown) || istype(object, /obj/item/grown))

@@ -52,9 +52,6 @@ GLOBAL_LIST_INIT(snow_recipes, list(
 	else
 		. = ..()
 
-
-
-
 /obj/item/stack/snow/afterattack(atom/target, mob/user, proximity)
 	if(!proximity)
 		return

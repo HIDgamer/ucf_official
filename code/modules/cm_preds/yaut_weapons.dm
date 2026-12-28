@@ -1129,8 +1129,6 @@
 	verbs -= /obj/item/weapon/gun/verb/use_toggle_burst
 	verbs -= /obj/item/weapon/gun/verb/empty_mag
 
-
-
 /obj/item/weapon/gun/energy/yautja/plasmapistol/Destroy()
 	. = ..()
 	STOP_PROCESSING(SSobj, src)
@@ -1142,8 +1140,6 @@
 		if(charge_time == 39)
 			if(ismob(loc))
 				to_chat(loc, SPAN_NOTICE("[src] hums as it achieves maximum charge."))
-
-
 
 /obj/item/weapon/gun/energy/yautja/plasmapistol/set_gun_config_values()
 	..()

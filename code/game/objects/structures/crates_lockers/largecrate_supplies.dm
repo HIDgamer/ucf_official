@@ -139,8 +139,6 @@
 	desc = "A supply crate containing two boxed M56D mounted smartguns."
 	supplies = list(/obj/item/storage/box/m56d_hmg = 2)
 
-
-
 /obj/structure/largecrate/supply/ammo
 	name = "ammunition case"
 	icon_state = "case"
@@ -194,8 +192,6 @@
 	name = "\improper M56D ammunition drum case (x6)"
 	desc = "An ammunition case containing six M56D ammunition drums."
 	supplies = list(/obj/item/ammo_magazine/m56d = 6)
-
-
 
 /obj/structure/largecrate/supply/explosives
 	name = "explosives supply crate"

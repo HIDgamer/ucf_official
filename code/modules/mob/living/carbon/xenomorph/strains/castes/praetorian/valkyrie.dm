@@ -138,8 +138,6 @@
 	if (!action_cooldown_check())
 		return
 
-
-
 	if (!behavior.use_internal_fury_ability(rage_cost) || !check_and_use_plasma_owner())
 		return
 
@@ -195,8 +193,6 @@
 	raging_valkyrie.recalculate_armor()
 	UnregisterSignal(raging_valkyrie, list(COMSIG_XENO_PRE_APPLY_ARMOURED_DAMAGE, COMSIG_XENO_PRE_CALCULATE_ARMOURED_DAMAGE_PROJECTILE))
 	to_chat(raging_valkyrie, SPAN_XENOHIGHDANGER("We feel ourselves calm down."))
-
-
 
 /datum/action/xeno_action/activable/valkyrie_rage/proc/remove_target_speed()
 	var/mob/living/carbon/xenomorph/target_xeno = focus_rage.resolve()
@@ -410,9 +406,6 @@
 	extinguisher_tail.visible_message(SPAN_XENODANGER("[extinguisher_tail] pours acid all over [target] using its tail."), SPAN_XENOHIGHDANGER("We use our tail to pour acid over [target]"))
 	xeno_attack_delay(extinguisher_tail)
 	return ..()
-
-
-
 
 /datum/action/xeno_action/activable/prae_retrieve/use_ability(atom/A)
 	var/mob/living/carbon/xenomorph/valkyrie = owner

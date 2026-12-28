@@ -1,7 +1,5 @@
 // Hybrisa props
 
-
-
 /obj/structure/prop/hybrisa
 	icon = 'icons/obj/structures/props/vehicles/small_truck_red.dmi'
 	icon_state = "pimp"

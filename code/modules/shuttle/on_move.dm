@@ -98,8 +98,6 @@ All ShuttleMove procs go here
 
 /turf/proc/lateShuttleMove(turf/oldT)
 
-
-
 //=====================================================================//
 
 // Called on every atom in shuttle turf contents before anything has been moved

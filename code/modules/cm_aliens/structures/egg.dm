@@ -460,8 +460,6 @@ SPECIAL EGG USED WHEN WEEDS LOST
 /obj/effect/alien/egg/carrier_egg/orphan
 	huggers_can_spawn = TRUE
 
-
-
 /obj/effect/alien/egg/carrier_egg/orphan/Initialize(mapload, hivenumber, weed_strength_required)
 	src.weed_strength_required = weed_strength_required
 

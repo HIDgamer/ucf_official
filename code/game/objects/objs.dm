@@ -184,8 +184,6 @@
 			overlays += image(E.icon_path, icon_state = E.obj_icon_state_path)
 	return
 
-
-
 /obj/item/proc/updateSelfDialog()
 	var/mob/M = loc
 	if(istype(M) && M.client && M.interactee == src)

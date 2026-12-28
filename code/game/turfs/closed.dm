@@ -409,8 +409,6 @@
 /turf/closed/shuttle/elevator/button/arrivals
 	icon_state = "wall_button_arrivals"
 
-
-
 // Transit Shuttle
 /turf/closed/shuttle/transit
 	icon = 'icons/turf/shuttle.dmi'

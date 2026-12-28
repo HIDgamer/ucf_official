@@ -276,17 +276,12 @@
 	walltype = WALL_SULACO
 	turf_flags = TURF_HULL
 
-
-
-
 /turf/closed/wall/indestructible
 	name = "wall"
 	icon = 'icons/turf/walls/walls.dmi'
 	icon_state = "riveted"
 	opacity = TRUE
 	turf_flags = TURF_HULL
-
-
 
 /turf/closed/wall/indestructible/bulkhead
 	name = "bulkhead"
@@ -304,9 +299,6 @@
 /turf/closed/wall/indestructible/invisible
 	icon_state = "invisible"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-
-
-
 
 // Mineral Walls
 
@@ -635,8 +627,6 @@
 	walltype = WALL_SOLARIS_ROCK
 	turf_flags = TURF_HULL
 	baseturfs = /turf/open/mars_cave/mars_cave_2
-
-
 
 //GREYBOX DEVELOPMENT WALLS
 

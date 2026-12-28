@@ -187,8 +187,6 @@
 	var/list/conveyors // the list of converyors that are controlled by this switch
 	anchored = TRUE
 
-
-
 /obj/structure/machinery/conveyor_switch/Initialize(mapload, ...)
 	. = ..()
 	update()

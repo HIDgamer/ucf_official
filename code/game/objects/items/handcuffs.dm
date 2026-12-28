@@ -195,10 +195,6 @@
 				carbon_mob.handcuffed = new /obj/item/restraint/handcuffs(carbon_mob)
 				carbon_mob.handcuff_update()
 
-
-
-
-
 /obj/item/xeno_restraints
 	name = "xeno restraints"
 	desc = "Use this to hold xenomorphic creatures safely."

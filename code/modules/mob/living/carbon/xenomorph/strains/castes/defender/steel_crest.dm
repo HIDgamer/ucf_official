@@ -21,8 +21,6 @@
 		defender.ability_speed_modifier += 2.5
 	defender.recalculate_stats()
 
-
-
 // Steel crest override
 /datum/action/xeno_action/activable/fortify/steel_crest/apply_modifiers(mob/living/carbon/xenomorph/xeno, fortify_state)
 	if(fortify_state)

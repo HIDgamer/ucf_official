@@ -46,8 +46,6 @@
 	setDir(SOUTH)
 	apply_transform(turn(transform, rand(70,130)))
 
-
-
 /obj/item/limb/arm/l_arm
 	name = "left arm"
 	icon_state = "l_arm"

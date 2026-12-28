@@ -64,9 +64,6 @@
 
 	show_browser(usr, dat, "Your [category_text] Record", "ownrecords", "size=480x480")
 
-
-
-
 //Disclaimer - Below is the worst DM code I have ever written.
 //It is written as proof of concept and needs heavy refinement.
 //Contributions and suggestions are welcome.

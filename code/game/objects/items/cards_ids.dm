@@ -6,8 +6,6 @@
  * FINGERPRINT CARD
  */
 
-
-
 /*
  * DATA CARDS - Used for the teleporter
  */
@@ -407,8 +405,6 @@
 		H.update_inv_head() //Don't do a full update yet
 		H.update_inv_wear_suit()
 	..()
-
-
 
 /obj/item/card/id/dogtag
 	name = "dog tags"

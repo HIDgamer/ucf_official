@@ -1,7 +1,4 @@
 
-
-
-
 //Floors
 
 /turf/open/floor/plating
@@ -350,8 +347,6 @@
 /turf/open/floor/plating/ironsand/Initialize(mapload, ...)
 	. = ..()
 	icon_state = "ironsand[rand(1,15)]"
-
-
 
 /turf/open/floor/plating/catwalk
 	icon = 'icons/turf/floors/catwalks.dmi'
@@ -2271,16 +2266,7 @@
 /turf/open/floor/almayer_hull/outerhull_dir/northwest
 	dir = NORTHWEST
 
-
-
-
-
-
 //////////////////////////////////////////////////////////////////////
-
-
-
-
 
 /turf/open/floor/airless
 	icon_state = "floor"
@@ -2431,10 +2417,6 @@
 /turf/open/floor/engine/mars/exterior
 	name = "floor"
 	icon_state = "ironsand1"
-
-
-
-
 
 /turf/open/floor/bluegrid
 	icon = 'icons/turf/floors/floors.dmi'

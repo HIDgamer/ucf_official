@@ -171,9 +171,6 @@ GLOBAL_LIST(ob_type_fuel_requirements)
 
 	flick("OBC_chambering",src)
 
-
-
-
 	playsound(loc, 'sound/machines/hydraulics_2.ogg', 40, 1)
 
 	ob_cannon_busy = TRUE

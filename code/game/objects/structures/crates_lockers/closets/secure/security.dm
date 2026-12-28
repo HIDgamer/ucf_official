@@ -105,8 +105,6 @@
 	new /obj/item/clothing/under/marine/veteran/UPP/pap(src)
 	new /obj/item/storage/belt/gun/type47/SOF_belt/t73(src)
 
-
-
 /obj/structure/closet/secure_closet/security/cargo/Initialize()
 	. = ..()
 	new /obj/item/clothing/accessory/armband/cargo(src)

@@ -145,8 +145,6 @@
 	if(body_position == LYING_DOWN && direction)
 		severity *= EXPLOSION_PRONE_MULTIPLIER
 
-
-
 	var/b_loss = 0
 	var/f_loss = 0
 
@@ -290,8 +288,6 @@
 				if(L in O.implants)
 					return TRUE
 	return FALSE
-
-
 
 /**
  * Handles any storage containers that the human is looking inside when auto-observed.
@@ -1374,8 +1370,6 @@
 				flavor_text += "\n\n"
 	return ..()
 
-
-
 /mob/living/carbon/human/proc/vomit_on_floor()
 	if(stat)
 		return
@@ -1390,8 +1384,6 @@
 	if(shoes && !override_noslip) // && (shoes.flags_inventory & NOSLIPPING)) // no more slipping if you have shoes on. -spookydonut
 		return FALSE
 	. = ..()
-
-
 
 //very similar to xeno's queen_locator() but this is for locating squad leader.
 /mob/living/carbon/human/proc/locate_squad_leader(tracker_setting = TRACKER_SL)
@@ -1467,9 +1459,6 @@
 	else
 		hud_used.locate_leader.setDir(Get_Compass_Dir(src, tracking_atom))
 		hud_used.locate_leader.icon_state = "trackon[tracking_suffix]"
-
-
-
 
 /mob/proc/update_sight()
 	sync_lighting_plane_alpha()

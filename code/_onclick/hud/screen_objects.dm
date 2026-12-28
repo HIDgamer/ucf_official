@@ -457,8 +457,6 @@
 	else
 		icon_state = "pull0"
 
-
-
 /atom/movable/screen/squad_leader_locator
 	name = "beacon tracker"
 	icon = 'icons/mob/hud/human_midnight.dmi'

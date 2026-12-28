@@ -2,8 +2,6 @@
 *    Backend for CORSAT (and potential other, future teleporters)
 */
 
-
-
 // Teleporter landmarks
 // How these work:
 // Loaded into lists by location_id when the landmark SS calls them

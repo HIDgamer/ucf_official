@@ -75,8 +75,6 @@
 // END OF SCRIPTING
 // START OF SCRIPT HELPERS
 
-
-
 // END OF SCRIPT HELPERS
 
 /datum/tutorial/ss13/basic/init_mob()

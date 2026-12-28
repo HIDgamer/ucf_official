@@ -273,9 +273,6 @@ to destroy them and players will be able to make replacements.
 		/obj/item/stock_parts/micro_laser/high = 2,
 	)
 
-
-
-
 /obj/item/circuitboard/machine/batteryrack
 	name = "Circuit board (Battery rack PSU)"
 	build_path = /obj/structure/machinery/power/smes/batteryrack
@@ -290,8 +287,6 @@ to destroy them and players will be able to make replacements.
 	build_path = /obj/structure/machinery/power/smes/batteryrack/makeshift
 	frame_desc = "Requires 3 power cells."
 	req_components = list(/obj/item/cell = 3)
-
-
 
 	//Board
 /obj/item/circuitboard/machine/smes

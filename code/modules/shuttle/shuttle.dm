@@ -257,9 +257,6 @@
 		var/area/place = get_area(src)
 		area_type = place?.type // We might be created in nullspace
 
-// if(mapload)
-// for(var/turf/T in return_turfs())
-// T.flags_1 |= NO_RUINS_1
 
 	#ifdef DOCKING_PORT_HIGHLIGHT
 	highlight("#f00")
@@ -735,9 +732,7 @@
 		var/turf/oldT = old_turfs[i]
 		if(!oldT || !istype(oldT.loc, area_type))
 			continue
-// var/area/old_area = oldT.loc
 		underlying_area.contents += oldT
-		//oldT.change_area(old_area, underlying_area) //lighting
 		oldT.empty(FALSE)
 
 		// Here we locate the bottomost shuttle boundary and remove all turfs above it
@@ -754,7 +749,6 @@
 	for(var/turf/turf as anything in return_turfs())
 		for(var/mob/living/mob in turf.GetAllContents())
 			// Ghostize them and put them in nullspace stasis (for stat & possession checks)
-			//mob.notransform = TRUE
 			var/mob/dead/observer/obs = mob.ghostize(FALSE)
 			if(obs)
 				obs.timeofdeath = world.time
@@ -827,9 +821,6 @@
 			on_prearrival()
 			var/error = initiate_docking(destination, preferred_direction)
 			if(error && error & (DOCKING_NULL_DESTINATION | DOCKING_NULL_SOURCE))
-				//var/msg = "A mobile dock in transit exited initiate_docking() with an error. This is most likely a mapping problem: Error: [error],  ([src]) ([previous][ADMIN_JMP(previous)] -> [destination][ADMIN_JMP(destination)])"
-				//WARNING(msg)
-				//message_admins(msg)
 				set_mode(SHUTTLE_IDLE)
 				return
 			else if(error)
@@ -869,28 +860,8 @@
 			if(tl <= SHUTTLE_RIPPLE_TIME)
 				create_ripples(destination, tl)
 
-	//var/obj/docking_port/stationary/S0 = get_docked()
-	//if(istype(S0, /obj/docking_port/stationary/transit) && timeLeft(1) <= PARALLAX_LOOP_TIME)
-		//for(var/place in shuttle_areas)
-			//var/area/shuttle/shuttle_area = place
-			//if(shuttle_area.parallax_movedir)
-			// parallax_slowdown()
 
 /obj/docking_port/mobile/proc/parallax_slowdown()
-	//for(var/place in shuttle_areas)
-	// var/area/shuttle/shuttle_area = place
-	// shuttle_area.parallax_movedir = FALSE
-	//if(assigned_transit && assigned_transit.assigned_area)
-	// assigned_transit.assigned_area.parallax_movedir = FALSE
-// var/list/L0 = return_ordered_turfs(x, y, z, dir)
-// for (var/thing in L0)
-// var/turf/T = thing
-// if(!T || !istype(T.loc, area_type))
-// continue
-// for (var/thing2 in T)
-// var/atom/movable/AM = thing2
-// if (length(AM.client_mobs_in_contents))
-// AM.update_parallax_contents()
 
 /obj/docking_port/mobile/proc/check_transit_zone()
 	if(assigned_transit)
@@ -1039,11 +1010,6 @@
 
 /obj/docking_port/mobile/proc/count_engines()
 	. = 0
-// for(var/thing in shuttle_areas)
-// var/area/shuttle/areaInstance = thing
-// for(var/obj/structure/shuttle/engine/E in areaInstance.contents)
-// if(!QDELETED(E))
-// . += E.engine_power
 
 // Double initial engines to get to 0.5 minimum
 // Lose all initial engines to get to 2

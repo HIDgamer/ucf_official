@@ -14,8 +14,6 @@
 	default_ammo = /datum/ammo/bullet/machinegun
 	gun_type = null
 
-
-
 // Now we need a box for this.
 /obj/item/storage/box/m56d_hmg
 	name = "\improper M56D crate"
@@ -438,8 +436,6 @@
 		return
 
 	return ..()
-
-
 
 // The actual Machinegun itself, going to borrow some stuff from current sentry code to make sure it functions. Also because they're similiar.
 /obj/structure/machinery/m56d_hmg

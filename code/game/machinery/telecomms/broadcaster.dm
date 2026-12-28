@@ -207,8 +207,6 @@
 			else
 				heard_garbled += R
 
-
-
 	/* ###### Begin formatting and sending the message ###### */
 	if (length(heard_masked) || length(heard_normal) || length(heard_voice) || length(heard_garbled) || length(heard_gibberish))
 

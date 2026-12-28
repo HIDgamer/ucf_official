@@ -290,16 +290,12 @@
 	START_PROCESSING(SSobj, src)
 	START_PROCESSING(SSobj, connected)
 
-
-
 /obj/structure/machinery/medical_pod/sleeper/go_out()
 	. = ..()
 	if(filtering)
 		toggle_filter()
 	STOP_PROCESSING(SSobj, src)
 	STOP_PROCESSING(SSobj, connected)
-
-
 
 /obj/structure/machinery/medical_pod/sleeper/proc/connect_sleeper_console()
 	if(connected)

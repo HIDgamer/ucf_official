@@ -15,8 +15,6 @@
 			GLOB.supply_controller.supply_elevator = get_turf(src)
 	return INITIALIZE_HINT_QDEL
 
-
-
 /datum/shuttle/ferry/supply
 	iselevator = 1
 	location = 1

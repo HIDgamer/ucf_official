@@ -202,8 +202,6 @@
 /obj/item/ammo_magazine/flamer_tank/large/empty
 	flamer_chem = null
 
-
-
 // This is the green flamer fuel for the pyro.
 /obj/item/ammo_magazine/flamer_tank/large/B
 	name = "M240 large incinerator tank (B)"

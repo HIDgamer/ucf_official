@@ -405,8 +405,6 @@
 	else //real item in hand, not a grab
 		thrown_thing = I
 
-
-
 	//actually throw it!
 	if(thrown_thing)
 

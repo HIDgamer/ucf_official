@@ -98,8 +98,6 @@
 
 	return
 
-
-
 /obj/item/tool/screwdriver/attack(mob/living/carbon/M as mob, mob/living/carbon/user as mob)
 	if(!istype(M))
 		return ..()
@@ -787,8 +785,6 @@ Welding backpack
 	if(reagents.handle_volatiles())
 		qdel(src)
 	return
-
-
 
 /obj/item/tool/weldpack/minitank
 	name = "ES-11 fuel canister"

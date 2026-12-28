@@ -167,8 +167,6 @@
 	name = "Ban Xeno Name"
 	permissions_required = R_BAN
 
-
-
 /datum/player_action/xeno_name_ban/act(client/user, mob/target, list/params)
 	if(!target.client)
 		return

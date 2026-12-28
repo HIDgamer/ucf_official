@@ -153,8 +153,6 @@
 		list("Black Webbing", 10, /obj/item/clothing/accessory/storage/webbing/black, null, VENDOR_ITEM_REGULAR),
 	)
 
-
-
 //*****************************************************************************************************/
 
 /datum/equipment_preset/clf/engineer

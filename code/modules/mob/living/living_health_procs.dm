@@ -533,8 +533,6 @@
 /mob/living/proc/restore_all_organs()
 	return
 
-
-
 /mob/living/proc/revive(keep_viruses)
 	rejuvenate()
 

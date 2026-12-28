@@ -179,8 +179,6 @@
 	spawn_rebel_weapon(new_human)
 	spawn_rebel_weapon(new_human,1)
 
-
-
 /datum/equipment_preset/upp/soldier/dressed/cia
 	name = "CIA Spy (UPP Soldier)"
 	skills = /datum/skills/cia

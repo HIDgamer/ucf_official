@@ -288,8 +288,6 @@
 	new_human.equip_to_slot_or_del(new /obj/item/device/radio/headset/distress/forecon(new_human), WEAR_L_EAR)
 	GLOB.character_traits[/datum/character_trait/skills/spotter].apply_trait(new_human)
 
-
-
 	..()
 	add_forecon_weapon_pistol(new_human)
 	spawn_random_headgear(new_human)

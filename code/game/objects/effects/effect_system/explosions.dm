@@ -60,11 +60,6 @@
 		if(dmglevel<4)
 			holder.ex_act(dmglevel)
 
-
-
-
-
-
 // EXPLOSION PARTICLES EFFECT
 
 
@@ -101,8 +96,6 @@
 				sleep(1)
 				step(expl,direct)
 
-
-
 //EXPLOSION EFFECT
 
 /obj/effect/particle_effect/explosion
@@ -118,8 +111,6 @@
 /obj/effect/particle_effect/explosion/New()
 	..()
 	QDEL_IN(src, 10)
-
-
 
 //explosion system
 

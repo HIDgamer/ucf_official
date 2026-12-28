@@ -336,8 +336,6 @@
 		/obj/item/weapon/gun/pistol/heavy = /obj/item/ammo_magazine/pistol/heavy
 		)
 
-
-
 /obj/effect/spawner/random/gun/spawn_item()
 	var/gunpath = pick(guns)
 	var/ammopath

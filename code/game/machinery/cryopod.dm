@@ -315,8 +315,6 @@ GLOBAL_LIST_INIT(frozen_items, list(SQUAD_MARINE_1 = list(), SQUAD_MARINE_2 = li
 					MS.stored_item.moveToNullspace()
 					MS.stored_item = null
 
-
-
 			for(var/TT in deleteempty)
 				if(istype(W, TT))
 					if(length(W.contents) == 0)

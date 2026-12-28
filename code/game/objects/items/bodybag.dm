@@ -184,8 +184,6 @@
 		usr.put_in_hands(I)
 		qdel(src)
 
-
-
 /obj/structure/closet/bodybag/Move(NewLoc, direct)
 	if (roller_buckled && roller_buckled.loc != NewLoc) //not updating position
 		if (!roller_buckled.anchored)
@@ -201,8 +199,6 @@
 		roller_buckled.unbuckle()
 	. = ..()
 
-
-
 /obj/structure/closet/bodybag/update_icon()
 	if(!opened)
 		icon_state = icon_closed
@@ -211,8 +207,6 @@
 			break
 	else
 		icon_state = icon_opened
-
-
 
 /obj/structure/closet/bodybag/cryobag
 	name = "stasis bag"
@@ -327,8 +321,6 @@
 				else
 					. += "<span class = 'deptradio'><a href='byond://?src=\ref[src];scanreport=1'>Scan from [R.fields["last_scan_time"]]</a></span>\n"
 				break
-
-
 
 	switch(used)
 		if(0 to 600) . += "It looks new."

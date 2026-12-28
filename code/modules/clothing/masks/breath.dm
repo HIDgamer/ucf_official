@@ -118,8 +118,6 @@
 
 	update_clothing_icon(src) //Update the on-mob icon.
 
-
-
 /obj/item/clothing/mask/rebreather/scarf/green
 	name = "Green Balaclava"
 	icon_state = "balaclava_green"

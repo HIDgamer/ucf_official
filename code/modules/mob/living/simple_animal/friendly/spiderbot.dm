@@ -68,8 +68,6 @@
 			to_chat(user, SPAN_DANGER("[O] does not seem to fit."))
 			return
 
-
-
 		user.drop_inv_item_to_loc(O, src)
 		to_chat(user, SPAN_NOTICE(" You install [O] in [src]!"))
 		mmi = O

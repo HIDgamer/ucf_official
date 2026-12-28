@@ -12,9 +12,6 @@ ZIPPO
 CIGARETTE PACKETS ARE IN FANCY.DM
 */
 
-
-
-
 /*
 	candle, match, lighter
 */

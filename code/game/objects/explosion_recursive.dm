@@ -94,8 +94,6 @@ explosion resistance exactly as much as their health
 			explosion_damage()
 			QDEL_IN(src, 20)
 
-
-
 //direction is the direction that the spread took to come to this tile. So it is pointing in the main blast direction - meaning where this tile should spread most of it's force.
 /turf/proc/explosion_spread(obj/effect/explosion/Controller, power, direction)
 

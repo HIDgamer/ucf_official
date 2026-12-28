@@ -105,8 +105,6 @@
 // END OF SCRIPTING
 // START OF SCRIPT HELPERS
 
-
-
 // END OF SCRIPT HELPERS
 
 /datum/tutorial/ss13/intents/init_mob()

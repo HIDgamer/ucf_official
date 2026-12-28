@@ -52,8 +52,6 @@
 
 	return
 
-
-
 /obj/item/implanter/loyalty
 	name = "implanter-loyalty"
 

@@ -181,8 +181,6 @@
 	possible_transfer_amounts = null
 	volume = 600
 
-
-
 //this is a big copypasta clusterfuck, but it's still better than it used to be!
 /obj/item/reagent_container/spray/chemsprayer/Spray_at(atom/A as mob|obj)
 	var/Sprays[3]

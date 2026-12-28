@@ -440,8 +440,6 @@ GLOBAL_LIST(trait_name_map)
 			var/val = GLOB.traits_by_type[key][tname]
 			.[val] = tname
 
-
-
 //trait SOURCES
 /// Example trait source
 // #define TRAIT_SOURCE_Y "t_s_y"

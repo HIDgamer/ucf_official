@@ -114,7 +114,3 @@
 	desc = ""
 	drill_verb = "drilling"
 
-
-
-
-

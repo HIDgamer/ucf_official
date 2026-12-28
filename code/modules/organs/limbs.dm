@@ -155,8 +155,6 @@
 	W.damage += damage
 	W.time_inflicted = world.time
 
-
-
 /*
 			DAMAGE PROCS
 */

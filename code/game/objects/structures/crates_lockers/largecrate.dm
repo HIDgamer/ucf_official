@@ -662,10 +662,6 @@ GLOBAL_LIST_INIT(rbarrel_color_list, list(COLOR_SILVER,
 	new /obj/item/ammo_magazine/shotgun(src)
 	new /obj/item/ammo_magazine/shotgun/buckshot(src)
 
-
-
-
-
 /obj/structure/largecrate/hunter_games_armors
 	name = "armors crate"
 

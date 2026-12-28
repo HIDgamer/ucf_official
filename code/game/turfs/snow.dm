@@ -1,6 +1,4 @@
 
-
-
 //FLOORS-----------------------------------//
 //Snow Floor
 /turf/open/snow
@@ -33,8 +31,6 @@
 		L.pixel_y += rand(-5,5)
 		L.set_light(2)
 		playsound(user, 'sound/weapons/Genhit.ogg', 25, 1)
-
-
 
 //Update icon and sides on start, but skip nearby check for turfs.
 /turf/open/snow/Initialize(mapload, ...)

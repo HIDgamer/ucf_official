@@ -138,8 +138,6 @@
 				O.heal_damage(-amount, 0, O.status & (LIMB_ROBOT|LIMB_SYNTHSKIN))
 			break
 
-
-
 /mob/living/carbon/human/proc/adjustFireLossByPart(amount, organ_name, obj/damage_source = null)
 	if(amount > 0)
 		var/burn_mod = get_burn_mod()
@@ -155,8 +153,6 @@
 				//if you don't want to heal robot limbs, they you will have to check that yourself before using this proc.
 				O.heal_damage(0, -amount, O.status & (LIMB_ROBOT|LIMB_SYNTHSKIN))
 			break
-
-
 
 /mob/living/carbon/human/getCloneLoss()
 	if(species && species.flags & (IS_SYNTHETIC|NO_CLONE_LOSS))
@@ -356,11 +352,7 @@ In most cases it makes more sense to use apply_damage() instead! And make sure t
 	updatehealth()
 	UpdateDamageIcon()
 
-
-
 ////////////////////////////////////////////
-
-
 
 /*
 This function restores all limbs.
@@ -375,8 +367,6 @@ This function restores all limbs.
 		if(!internal_organs_by_name[organ_slot])
 			var/datum/internal_organ/IO = new internal_organ_type(src)
 			internal_organs_by_name[organ_slot] = IO
-
-
 
 /mob/living/carbon/human/proc/HealDamage(zone, brute, burn)
 	var/obj/limb/E = get_limb(zone)

@@ -346,8 +346,6 @@
 
 	setDir(turn(dir, 90))
 
-
-
 /obj/structure/window/verb/revrotate()
 	set name = "Rotate Window Clockwise"
 	set category = "Object"
@@ -360,8 +358,6 @@
 		return 0
 
 	setDir(turn(dir, 270))
-
-
 
 //This proc is used to update the icons of nearby windows.
 /obj/structure/window/proc/update_nearby_icons()
@@ -431,8 +427,6 @@
 	health = 300
 	reinf = 1
 
-
-
 /obj/structure/window/reinforced/tinted
 	name = "tinted window"
 	desc = "A tinted glass window. It looks rather strong and opaque. Might take a few good hits to shatter it."
@@ -495,8 +489,6 @@
 	icon_state = "window0"
 	basestate = "window"
 	legacy_full = TRUE
-
-
 
 //Framed windows
 

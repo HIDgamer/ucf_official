@@ -4,7 +4,6 @@
 /area/kutjevo
 	name = "Kutjevo Refinery"
 	icon = 'icons/turf/area_kutjevo.dmi'
-	//ambience = list('figuresomethingout.ogg')
 	icon_state = "kutjevo"
 	can_build_special = TRUE //T-Comms structure
 	powernet_name = "ground"

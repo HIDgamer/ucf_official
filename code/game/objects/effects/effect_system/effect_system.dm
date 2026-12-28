@@ -140,8 +140,6 @@ would spawn and follow the beaker, even if it is carried or thrown.
 					qdel(sparks)
 				total_sparks--
 
-
-
 /////////////////////////////////////////////
 //////// Attach an Ion trail to any object, that spawns when it moves (like for the jetpack)
 /// just pass in the object to attach it to in set_up
@@ -195,9 +193,6 @@ would spawn and follow the beaker, even if it is carried or thrown.
 /datum/effect_system/ion_trail_follow/proc/stop()
 	processing = FALSE
 	on = FALSE
-
-
-
 
 /////////////////////////////////////////////
 //////// Attach a steam trail to an object (eg. a reacting beaker) that will follow it

@@ -52,8 +52,6 @@
 
 	var/list/uniform_sets = null
 
-
-
 /datum/equipment_preset/New()
 	uniform_sets = list(
 		UNIFORM_VEND_UTILITY_UNIFORM = utility_under,

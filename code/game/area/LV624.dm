@@ -18,17 +18,14 @@
 /area/lv624/ground/jungle/south_east_jungle
 	name ="\improper Southeast Jungle"
 	icon_state = "southeast"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/south_central_jungle
 	name ="\improper Southern Central Jungle"
 	icon_state = "south"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/south_west_jungle
 	name ="\improper Southwest Jungle"
 	icon_state = "southwest"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/south_west_jungle/ceiling
 	ceiling = CEILING_GLASS
@@ -36,7 +33,6 @@
 /area/lv624/ground/jungle/west_jungle
 	name ="\improper Western Jungle"
 	icon_state = "west"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 	linked_lz = DROPSHIP_LZ2
 
 /area/lv624/ground/jungle/west_jungle/ceiling
@@ -45,50 +41,41 @@
 /area/lv624/ground/jungle/east_jungle
 	name ="\improper Eastern Jungle"
 	icon_state = "east"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/north_west_jungle
 	name ="\improper Northwest Jungle"
 	icon_state = "northwest"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/north_jungle
 	name ="\improper Northern Jungle"
 	icon_state = "north"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/north_east_jungle
 	name ="\improper Northeast Jungle"
 	icon_state = "northeast"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/central_jungle
 	name ="\improper Central Jungle"
 	icon_state = "central"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/jungle/west_central_jungle
 	name ="\improper West Central Jungle"
 	icon_state = "west"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 	linked_lz = DROPSHIP_LZ2
 
 /area/lv624/ground/jungle/east_central_jungle
 	name ="\improper East Central Jungle"
 	icon_state = "east"
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 
 
 //The Barrens
 /area/lv624/ground/barrens
 	name = "\improper Barrens"
 	icon_state = "yellow"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/west_barrens
 	name = "\improper Western Barrens"
 	icon_state = "west"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/west_barrens/ceiling
 	ceiling = CEILING_GLASS
@@ -96,7 +83,6 @@
 /area/lv624/ground/barrens/east_barrens
 	name = "\improper Eastern Barrens"
 	icon_state = "east"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/east_barrens/ceiling
 	ceiling = CEILING_GLASS
@@ -104,12 +90,10 @@
 /area/lv624/ground/barrens/containers
 	name = "\improper Containers"
 	icon_state = "blue-red"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/north_east_barrens
 	name = "\improper North Eastern Barrens"
 	icon_state = "northeast"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/north_east_barrens/ceiling
 	ceiling = CEILING_GLASS
@@ -117,41 +101,33 @@
 /area/lv624/ground/barrens/south_west_barrens
 	name = "\improper South Western Barrens"
 	icon_state = "southwest"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/central_barrens
 	name = "\improper Central Barrens"
 	icon_state = "away1"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/south_eastern_barrens
 	name = "\improper South Eastern Barrens"
 	icon_state = "southeast"
-// ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/barrens/south_eastern_jungle_barrens
 	name = "\improper South East Jungle Barrens"
 	icon_state = "southeast"
-// ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambisin4.ogg')
 
 /area/lv624/ground/river
 	name = "\improper River"
 	icon_state = "blueold"
-// ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/river/west_river
 	name = "\improper Western River"
 	icon_state = "blueold"
-// ambience = list('sound/ambience/jungle_amb1.ogg')
 /area/lv624/ground/river/central_river
 	name = "\improper Central River"
 	icon_state = "purple"
-// ambience = list('sound/ambience/jungle_amb1.ogg')
 
 /area/lv624/ground/river/east_river
 	name = "\improper Eastern River"
 	icon_state = "bluenew"
-// ambience = list('sound/ambience/jungle_amb1.ogg')
 
 
 //Colony Areas
@@ -216,14 +192,10 @@
 	ceiling = CEILING_NONE
 	linked_lz = DROPSHIP_LZ2
 
-// ambience = list('sound/ambience/jungle_amb1.ogg')
-
-
 //The Caves
 /area/lv624/ground/caves //Does not actually exist
 	name ="\improper Caves"
 	icon_state = "cave"
-	//ambience = list('sound/ambience/ambimine.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen12.ogg','sound/ambience/ambisin4.ogg')
 	ambience_exterior = AMBIENCE_CAVE
 	soundscape_playlist = SCAPE_PL_CAVE
 	soundscape_interval = 25
@@ -357,7 +329,6 @@
 /area/lv624/lazarus/chapel
 	name = "\improper Chapel"
 	icon_state = "chapel"
-	//ambience = list('sound/ambience/ambicha1.ogg','sound/ambience/ambicha2.ogg','sound/ambience/ambicha3.ogg','sound/ambience/ambicha4.ogg')
 
 /area/lv624/lazarus/toilet
 	name = "\improper Dormitory Toilet"

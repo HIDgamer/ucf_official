@@ -129,8 +129,6 @@
 	if(movable_parent.light_on)
 		turn_on()
 
-
-
 /datum/component/overlay_lighting/UnregisterFromParent()
 	overlay_lighting_flags &= ~LIGHTING_ATTACHED
 	set_parent_attached_to(null)

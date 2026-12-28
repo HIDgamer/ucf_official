@@ -95,10 +95,6 @@
 	else if(mybag)
 		mybag.attackby(I, user)
 
-
-
-
-
 /obj/structure/janitorialcart/attack_hand(mob/user)
 	user.set_interaction(src)
 	var/dat

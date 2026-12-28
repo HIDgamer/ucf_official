@@ -31,8 +31,6 @@
 	if((env_temperature > (T0C + 50)) || (env_temperature < (T0C + 10)))
 		handle_temperature_damage(env_temperature)
 
-
-
 /mob/living/brain/proc/handle_temperature_damage(exposed_temperature)
 	if(status_flags & GODMODE)
 		return
@@ -44,8 +42,6 @@
 	else
 		var/discomfort = min( abs(exposed_temperature - bodytemperature)/100, 1.0)
 		apply_damage(5.0*discomfort, BURN)
-
-
 
 /mob/living/brain/proc/handle_chemicals_in_body(delta_time)
 

@@ -720,8 +720,6 @@
 		parrot_hear(message)
 	..(message,verb,language,alt_name,italics,speaker)
 
-
-
 /mob/living/simple_animal/parrot/hear_radio(message, verb="says", datum/language/language=null, part_a, part_b, mob/speaker = null, hard_to_hear = 0, command, vname, no_paygrade)
 	if(prob(50))
 		parrot_hear("[pick(available_channels)] [message]")

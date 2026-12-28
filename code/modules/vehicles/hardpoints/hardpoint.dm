@@ -55,8 +55,6 @@
 	/// Sounds to play when the module activated/fired.
 	var/list/activation_sounds
 
-
-
 	//------INTERACTION VARS----------
 
 	/// Which seat can use this module.

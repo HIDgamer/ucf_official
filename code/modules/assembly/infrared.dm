@@ -173,8 +173,6 @@
 	setDir(turn(dir, 90))
 	return
 
-
-
 //***************************IBeam*********************************/
 
 /obj/effect/beam/i_beam

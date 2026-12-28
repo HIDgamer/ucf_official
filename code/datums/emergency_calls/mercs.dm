@@ -1,6 +1,4 @@
 
-
-
 //Randomly-equipped mercenaries. May be friendly or hostile to the USCM, hostile to xenos.
 /datum/emergency_call/mercs
 	name = "Freelancers (Squad)"

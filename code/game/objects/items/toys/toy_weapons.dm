@@ -4,8 +4,6 @@
  * Toy swords
 */
 
-
-
 /*
  * Toy gun: Why isnt this an /obj/item/weapon/gun?
  */

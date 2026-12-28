@@ -167,8 +167,6 @@ Contains most of the procs that are called when a mob is attacked by something
 		return TRUE
 	return FALSE
 
-
-
 //Returns 1 if the attack hit, 0 if it missed.
 /mob/living/carbon/human/proc/attacked_by(obj/item/I, mob/living/user)
 	if(!I || !user)

@@ -161,7 +161,6 @@
 	name = "Sector Comms Relay"
 	icon_state = "red"
 	ambience_exterior = AMBIENCE_JUNGLE
-	//ambience = list('sound/ambience/jungle_amb1.ogg')
 	base_lighting_alpha = 185
 
 //Simulation area

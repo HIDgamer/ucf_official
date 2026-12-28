@@ -55,8 +55,6 @@
 	item_state = "ggloves"
 	siemens_coefficient = 0.9
 
-
-
 /obj/item/clothing/gloves/boxing
 	name = "boxing gloves"
 	desc = "Because you really needed another excuse to punch your crewmates."

@@ -102,8 +102,6 @@ SUBSYSTEM_DEF(weather)
 		if(map_holder.should_start_event())
 			setup_weather_event(map_holder.get_new_event())
 
-
-
 /// Startup of an arbitrary weather event if none is running. Returns TRUE if successful.
 /datum/controller/subsystem/weather/proc/setup_weather_event(event_typepath)
 	. = FALSE

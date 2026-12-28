@@ -24,8 +24,6 @@
 		return GLOB.cm_vending_clothing_doctor
 	return ..()
 
-
-
 //------------ DOCTOR ---------------
 GLOBAL_LIST_INIT(cm_vending_clothing_doctor, list(
 

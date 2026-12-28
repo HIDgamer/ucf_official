@@ -104,7 +104,7 @@
 		xeno.speed_modifier += temp_movespeed_amount
 		xeno.recalculate_speed()
 		temp_movespeed_messaged = FALSE
-	
+
 /datum/action/xeno_action/activable/boiler_trap/use_ability(atom/affected_atom)
 	var/mob/living/carbon/xenomorph/xeno = owner
 

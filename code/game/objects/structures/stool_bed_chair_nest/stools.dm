@@ -6,8 +6,6 @@
 	can_buckle = FALSE
 	foldabletype = /obj/item/stool
 
-
-
 /obj/item/stool
 	name = "stool"
 	desc = "Uh-hoh, the bar is heating up."

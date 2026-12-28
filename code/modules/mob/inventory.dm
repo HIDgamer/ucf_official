@@ -431,10 +431,6 @@
 			qdel(W)
 	return equipped
 
-
-
-
-
 // The mob is trying to strip an item from someone
 /mob/proc/stripPanelUnequip(obj/item/I, mob/M)
 	return

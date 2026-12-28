@@ -471,8 +471,6 @@
 /obj/structure/machinery/smartfridge/proc/is_in_network()
 	return networked && is_mainship_level(z)
 
-
-
 //********************
 //* Smartfridge types
 //*********************/

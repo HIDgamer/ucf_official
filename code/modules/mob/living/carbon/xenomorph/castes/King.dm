@@ -145,8 +145,6 @@
 	apply_cooldown()
 	..()
 
-
-
 /*
 	DOOM ABILITY
 	King channels for a while shrieks which turns off all lights in the vicinity and applies a mild daze

@@ -80,13 +80,6 @@
 		return
 	. = ..()
 
-
-
-
-
-
-
-
 /obj/item/tool/wet_sign
 	name = "wet floor sign"
 	desc = "Caution! Wet Floor!"
@@ -119,9 +112,6 @@
 	attack_verb = list("warned", "cautioned", "smashed")
 	flags_equip_slot = SLOT_HEAD
 	flags_inv_hide = HIDEEARS|HIDETOPHAIR
-
-
-
 
 /obj/item/tool/soap
 	name = "soap"

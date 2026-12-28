@@ -3,7 +3,7 @@
 	desc = "Wide area EMP grenade."
 	icon_state = "emp"
 	item_state = "emp"
-	
+
 
 /obj/item/explosive/grenade/empgrenade/prime()
 	..()

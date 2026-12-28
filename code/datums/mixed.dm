@@ -28,7 +28,5 @@
 	name = "text"
 	var/data = null
 
-
-
 /datum/debug
 	var/list/debuglist

@@ -155,8 +155,6 @@
 		usr.unset_interaction()
 	return
 
-
-
 /obj/structure/machinery/space_heater/process()
 	if(on)
 		if(isturf(loc) && cell && cell.charge)

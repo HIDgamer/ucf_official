@@ -21,8 +21,6 @@ Stay alive, and Godspeed, commander!"}
 	if(H?.loc)
 		marine_announcement("All forces, Ground Commander [H.real_name] is in command!")
 
-
-
 //*************************************
 //----------------SYNTHETIC-------------
 //*************************************/

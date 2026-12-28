@@ -315,8 +315,6 @@
 	if(burning)
 		. += SPAN_DANGER("It's on fire and might explode!")
 
-
-
 /obj/item/ammo_box/rounds/is_loaded()
 	return bullet_amount
 

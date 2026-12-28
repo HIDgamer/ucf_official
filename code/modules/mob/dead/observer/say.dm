@@ -17,9 +17,6 @@
 
 	. = src.say_dead(message)
 
-
-
-
 /mob/dead/observer/hear_say(message, verb = "says", datum/language/language = null, alt_name = "", italics = 0, mob/speaker = null, sound/speech_sound, sound_vol)
 	if(!client)
 		return

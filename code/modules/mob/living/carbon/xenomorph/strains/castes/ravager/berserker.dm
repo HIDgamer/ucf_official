@@ -142,9 +142,6 @@
 
 	return original_damage
 
-
-
-
 /datum/action/xeno_action/onclick/apprehend/use_ability(atom/affected_atom)
 	var/mob/living/carbon/xenomorph/xeno = owner
 

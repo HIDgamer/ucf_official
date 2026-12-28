@@ -150,9 +150,6 @@
 		else
 			F.reagents.add_reagent("water", 1, safety = 1)
 
-
-
-
 // wall formed by metal foams
 // dense and opaque, but easy to break
 

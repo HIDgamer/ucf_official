@@ -32,9 +32,6 @@ Gunshots/explosions/opening doors/less rare audio (done)
 			new hallucination_type(src)
 	handling_hal = 0
 
-
-
-
 /*obj/structure/machinery/proc/mockpanel(list/buttons,start_txt,end_txt,list/mid_txts)
 
 	if(!mocktxt)

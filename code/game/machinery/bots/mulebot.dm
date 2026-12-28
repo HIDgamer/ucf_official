@@ -115,8 +115,6 @@
 		wire_order += text2num(order)
 		orders -= order
 
-
-
 // attack by item
 // screwdriver: open/close hatch
 // cell: insert it
@@ -277,9 +275,6 @@
 
 	return t
 
-
-
-
 /obj/structure/machinery/bot/mulebot/Topic(href, href_list)
 	if(..())
 		return
@@ -422,16 +417,12 @@
 				else
 					to_chat(usr, SPAN_NOTICE(" You need a multitool!"))
 
-
-
 		updateDialog()
 		//src.updateUsrDialog()
 	else
 		close_browser(usr, "mulebot")
 		usr.unset_interaction()
 	return
-
-
 
 // returns true if the bot has power
 /obj/structure/machinery/bot/mulebot/proc/has_power()
@@ -613,8 +604,6 @@
 							B.setDir(newdir)
 						bloodiness--
 
-
-
 					var/moved = step_towards(src, next) // attempt to move
 					if(cell)
 						cell.use(1)
@@ -633,8 +622,6 @@
 							mode = 2
 
 					else // failed to move
-
-
 
 						blockcount++
 						mode = 4
@@ -885,8 +872,6 @@
 
 	if(!frequency)
 		return
-
-
 
 	var/datum/signal/signal = new()
 	signal.source = src

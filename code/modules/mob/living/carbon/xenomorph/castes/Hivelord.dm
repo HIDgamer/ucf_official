@@ -123,8 +123,6 @@
 	to_chat(bound_xeno, SPAN_WARNING("We feel dizzy as the world slows down."))
 	bound_xeno.recalculate_move_delay = TRUE
 
-
-
 /datum/action/xeno_action/active_toggle/toggle_speed/enable_toggle()
 	. = ..()
 	update_weedwalking()
