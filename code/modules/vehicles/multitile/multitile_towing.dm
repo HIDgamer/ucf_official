@@ -382,7 +382,7 @@
 		if(towed_mob != victim)
 			return FALSE
 		break_tow()
-		visible_message(SPAN_NOTICE("[victim] is cut loose from 	he [src]."))
+		visible_message(SPAN_NOTICE("[victim] is cut loose from \the [src]."))
 		return TRUE
 	var/obj/vehicle/multitile/trailer = towing
 	if(!trailer)

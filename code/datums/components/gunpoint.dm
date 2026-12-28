@@ -40,8 +40,7 @@
 	var/mob/living/carbon/human/shooter = parent
 	triggers = shooter.gunpoint_triggers
 	RegisterSignal(target, COMSIG_MOB_FIRED_GUN, PROC_REF(target_acted))
-	if(triggers & GUNPOINT_TRIGGER_MOVE)
-		RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(target_moved))
+	RegisterSignal(target, COMSIG_MOVABLE_MOVED, PROC_REF(target_moved))
 	if(triggers & GUNPOINT_TRIGGER_ITEMS)
 		RegisterSignal(target, list(COMSIG_MOB_ITEM_ATTACK_SELF, COMSIG_MOB_PICKUP_ITEM, COMSIG_MOB_ATTEMPTING_EQUIP, COMSIG_MOB_SWAPPED_HAND), PROC_REF(target_acted))
 	if(triggers & GUNPOINT_TRIGGER_COMMS)
@@ -103,17 +102,21 @@
 
 /datum/component/gunpoint/proc/target_moved(datum/source, turf/oldloc, direction, forced)
 	SIGNAL_HANDLER
-	if(forced)
+	// A step only sets the gun off when the shooter asked for that, otherwise it can still carry the target out of reach
+	if(forced || !(triggers & GUNPOINT_TRIGGER_MOVE))
+		check_deescalate()
 		return
 	INVOKE_ASYNC(src, PROC_REF(fire_shot), TRUE)
 
 /datum/component/gunpoint/proc/target_acted(datum/source, ...)
 	SIGNAL_HANDLER
+	if(check_deescalate())
+		return
 	INVOKE_ASYNC(src, PROC_REF(fire_shot), TRUE)
 
 /datum/component/gunpoint/proc/target_spoke(datum/source, ...)
 	SIGNAL_HANDLER
-	if(!target.speaking_over_radio)
+	if(!target.speaking_over_radio || check_deescalate())
 		return
 	INVOKE_ASYNC(src, PROC_REF(fire_shot), TRUE)
 
@@ -121,8 +124,11 @@
 /datum/component/gunpoint/proc/fire_shot(dump = FALSE)
 	if(point_of_no_return || QDELETED(src))
 		return
-	point_of_no_return = TRUE
 	var/mob/living/carbon/human/shooter = parent
+	if(shooter.is_mob_incapacitated())
+		cancel()
+		return
+	point_of_no_return = TRUE
 	var/obj/item/weapon/gun/shooting_gun = weapon
 	var/mob/living/carbon/human/victim = target
 	var/rounds = 1
@@ -169,7 +175,7 @@
 		sleep(max(shooting_gun.get_fire_delay(), 1))
 		if(QDELETED(shooter) || QDELETED(shooting_gun) || QDELETED(victim) || victim.stat == DEAD)
 			return
-		if(shooter.stat != CONSCIOUS || shooter.get_active_hand() != shooting_gun || !shooting_gun.current_mag?.current_rounds)
+		if(shooter.is_mob_incapacitated() || shooter.get_active_hand() != shooting_gun || !shooting_gun.current_mag?.current_rounds)
 			return
 		shooting_gun.Fire(victim, shooter, null, TRUE)
 
