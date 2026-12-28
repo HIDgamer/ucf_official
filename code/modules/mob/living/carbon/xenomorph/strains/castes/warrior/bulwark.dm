@@ -193,6 +193,11 @@
 		on_cooldown_end()
 		return
 
+	if(!HAS_TRAIT(xeno_player, TRAIT_ABILITY_ENCLOSED_PLATES) && distance > 1)
+		launch_with_dash_smoke(get_step_towards(carbon_target, xeno_player), 2, SPEED_SLOW, xeno_player)
+		if(!xeno_player.Adjacent(carbon_target))
+			return
+
 	carbon_target.last_damage_data = create_cause_data(xeno_player.caste_type, xeno_player)
 	var/facing = get_dir(xeno_player, carbon_target)
 

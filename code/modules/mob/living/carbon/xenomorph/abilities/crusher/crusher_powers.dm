@@ -109,10 +109,11 @@
 
 	playsound(xeno, 'sound/effects/bang.ogg', 25)
 	xeno.visible_message(SPAN_XENODANGER("[xeno] smashes into the ground!"), SPAN_XENODANGER("We smash into the ground!"))
-	xeno.create_stomp()
+	var/list/stomp_area = orange(distance, xeno)
+	show_radial_telegraph(get_turf(xeno), stomp_area, distance, /obj/effect/xenomorph/xeno_telegraph/attack/brown/stomp, 0.35 SECONDS, "#D79600")
+	scatter_smoke_plumes(stomp_area)
 
-
-	for (var/mob/living/carbon/targets in orange(distance, xeno))
+	for (var/mob/living/carbon/targets in stomp_area)
 
 		if (targets.stat == DEAD || xeno.can_not_harm(targets))
 			continue
@@ -298,7 +299,7 @@
 	var/target = get_step(get_step(Xeno, target_dir), target_dir)
 	var/list/collision_callbacks = list(/mob/living/carbon/human = CALLBACK(src, PROC_REF(handle_mob_collision)))
 	var/list/end_throw_callbacks = list(CALLBACK(src, PROC_REF(on_end_throw), start_charging))
-	Xeno.throw_atom(target, target_dist, SPEED_FAST, launch_type = LOW_LAUNCH, pass_flags = PASS_CRUSHER_CHARGE, end_throw_callbacks = end_throw_callbacks, collision_callbacks = collision_callbacks)
+	launch_with_dash_smoke(target, target_dist, SPEED_FAST, launch_type = LOW_LAUNCH, pass_flags = PASS_CRUSHER_CHARGE, end_throw_callbacks = end_throw_callbacks, collision_callbacks = collision_callbacks)
 
 	apply_cooldown()
 	return ..()

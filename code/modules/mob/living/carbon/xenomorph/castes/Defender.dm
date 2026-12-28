@@ -172,6 +172,11 @@
 		on_cooldown_end()
 		return
 
+	if(!fendy.crest_defense && distance > 1)
+		launch_with_dash_smoke(get_step_towards(carbone, fendy), 3, SPEED_SLOW, fendy)
+		if(!fendy.Adjacent(carbone))
+			return
+
 	carbone.last_damage_data = create_cause_data(fendy.caste_type, fendy)
 	fendy.visible_message(SPAN_XENOWARNING("[fendy] rams [carbone] with its armored crest!"),
 	SPAN_XENOWARNING("We ram [carbone] with our armored crest!"))

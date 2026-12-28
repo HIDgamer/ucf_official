@@ -161,7 +161,6 @@
 	xeno.emote("tail")
 
 	var/accumulative_health = 0
-	var/list/telegraph_atom_list = list()
 
 	var/empower_targets
 	for(var/mob/living/mob in mobs_in_range)
@@ -174,7 +173,8 @@
 
 		empower_targets++
 		accumulative_health += shield_per_human
-		telegraph_atom_list += new /obj/effect/xenomorph/xeno_telegraph/red(mob.loc, 1 SECONDS)
+		var/obj/effect/xenomorph/xeno_telegraph/attack/empower/mark = new(mob, 1 SECONDS)
+		mark.show_on_target(mob)
 		shake_camera(mob, 2, 1)
 
 	accumulative_health += main_empower_base_shield
@@ -239,6 +239,20 @@
 		return FALSE
 
 // Supplemental behavior for our charge
+/datum/action/xeno_action/activable/pounce/charge/register_launch_effects(mob/living/carbon/xenomorph/xeno)
+	var/datum/behavior_delegate/ravager_base/behavior = xeno.behavior_delegate
+	if(!istype(behavior) || behavior.empower_targets < behavior.super_empower_threshold)
+		return ..()
+	RegisterSignal(xeno, COMSIG_MOVABLE_MOVED, PROC_REF(show_charge_trail))
+
+/datum/action/xeno_action/activable/pounce/charge/proc/show_charge_trail(mob/living/carbon/xenomorph/xeno, atom/old_loc)
+	SIGNAL_HANDLER
+	if(!isturf(old_loc) || old_loc == xeno.loc || !xeno.launch_metadata)
+		return
+	if(!xeno.launch_metadata.dist)
+		new /obj/effect/overlay/temp/xeno_dash_smoke/large(old_loc)
+	new /obj/effect/overlay/afterimage(old_loc, xeno)
+
 /datum/action/xeno_action/activable/pounce/charge/additional_effects(mob/living/living)
 
 	var/mob/living/carbon/human/human = living
@@ -278,7 +292,7 @@
 	var/facing = Get_Compass_Dir(ravager_user, target_atom)
 	var/turf/turf = ravager_user.loc
 	var/turf/temp = ravager_user.loc
-	var/list/telegraph_atom_list = list()
+	var/telegraph_type = should_sslow ? /obj/effect/xenomorph/xeno_telegraph/attack/scissor_cut/empowered : /obj/effect/xenomorph/xeno_telegraph/attack/scissor_cut
 
 	for (var/step in 0 to 3)
 		temp = get_step(turf, facing)
@@ -312,7 +326,7 @@
 
 		turf = temp
 		target_turfs += turf
-		telegraph_atom_list += new /obj/effect/xenomorph/xeno_telegraph/red(turf, 0.25 SECONDS)
+		new telegraph_type(turf, 0.45 SECONDS)
 
 	// Extract our 'optimal' turf, if it exists
 	if (length(target_turfs) >= 2)
