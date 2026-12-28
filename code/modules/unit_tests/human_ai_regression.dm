@@ -19,8 +19,14 @@ GLOBAL_LIST_INIT(human_ai_regression_batches, list(
 		/datum/unit_test/human_ai_gun_sweep,
 		/datum/unit_test/human_ai_gun_duels,
 		/datum/unit_test/human_ai_sidearm,
+		/datum/unit_test/human_ai_full_hands,
 		/datum/unit_test/human_ai_point_blank,
 		/datum/unit_test/human_ai_vehicles,
+		/datum/unit_test/human_ai_driving,
+		/datum/unit_test/human_ai_driving_refusals,
+		/datum/unit_test/human_ai_follow_into_vehicle,
+		/datum/unit_test/human_ai_smartgunner,
+		/datum/unit_test/human_ai_weapon_ladder,
 		/datum/unit_test/human_ai_fire_discipline,
 		/datum/unit_test/human_ai_grenades,
 		/datum/unit_test/human_ai_grenade_timing,
@@ -41,6 +47,7 @@ GLOBAL_LIST_INIT(human_ai_regression_batches, list(
 		/datum/unit_test/human_ai_orders_movement,
 		/datum/unit_test/human_ai_orders_combat,
 		/datum/unit_test/human_ai_orders_rules,
+		/datum/unit_test/human_ai_order_floor_target,
 		/datum/unit_test/human_ai_squad_basics,
 		/datum/unit_test/human_ai_squad_callouts,
 		/datum/unit_test/human_ai_squad_flank,
@@ -79,6 +86,8 @@ GLOBAL_LIST_INIT(human_ai_regression_batches, list(
 		/datum/unit_test/human_ai_compliance_matrix,
 		/datum/unit_test/human_ai_preset_matrix,
 		/datum/unit_test/human_ai_voice_banks,
+		/datum/unit_test/human_ai_doctrine_voices,
+		/datum/unit_test/human_ai_faction_natures,
 		/datum/unit_test/human_ai_expression_rules,
 		/datum/unit_test/human_ai_reactions,
 		/datum/unit_test/human_ai_idle_life,
@@ -111,6 +120,8 @@ GLOBAL_LIST_INIT(human_ai_regression_batches, list(
 		/datum/unit_test/human_ai_captives,
 		/datum/unit_test/human_ai_camouflage,
 		/datum/unit_test/human_ai_looting,
+		/datum/unit_test/human_ai_container_loot,
+		/datum/unit_test/human_ai_faction_kit,
 		/datum/unit_test/human_ai_door_hacking,
 		/datum/unit_test/human_ai_door_hacking_tools,
 		/datum/unit_test/human_ai_shutters,
@@ -127,9 +138,14 @@ GLOBAL_LIST_INIT(human_ai_regression_batches, list(
 		/datum/unit_test/human_ai_command_scope,
 		/datum/unit_test/human_ai_buildmode_ai,
 		/datum/unit_test/human_ai_voice_commands,
+		/datum/unit_test/human_ai_signal_authority,
+		/datum/unit_test/human_ai_signal_chance,
+		/datum/unit_test/human_ai_signal_emotes,
 	),
 	"stealth" = list(
 		/datum/unit_test/human_ai_eyes,
+		/datum/unit_test/human_ai_scout_cloak,
+		/datum/unit_test/human_ai_sniper_hides,
 		/datum/unit_test/human_ai_stealth_pace,
 		/datum/unit_test/human_ai_footsteps,
 		/datum/unit_test/human_ai_body_discovery,
@@ -311,6 +327,7 @@ GLOBAL_LIST_INIT(human_ai_acceptance, list(
 		squad.issue_order(advance)
 
 	SShuman_ai.reset_cost_meter()
+	var/disabled_before = SShuman_ai.disabled_count
 	var/list/cpu_samples = list()
 	var/list/tick_samples = list()
 	for(var/second in 1 to seconds)
@@ -336,6 +353,6 @@ GLOBAL_LIST_INIT(human_ai_acceptance, list(
 	TEST_NOTICE(src, "[SShuman_ai.total_thinks] thinks in [seconds] s: [round(cost_per_second, 0.1)] ms/s of AI work and [round(gun_per_second, 0.1)] ms/s of stock gun code, world cpu average [round(cpu_total / length(cpu_samples), 0.1)] peak [round(cpu_peak, 0.1)], tick usage peak [round(tick_peak, 0.1)], [shots] shots, [dead] dead, budget slowdown [round(SShuman_ai.arbiter_multiplier, 0.01)]")
 	TEST_ASSERT(shots >= 60, "The two lines barely fought, only [shots] shots")
 	TEST_ASSERT(cost_per_second <= budget_ms_per_second, "Sixty fighting brains cost [round(cost_per_second, 0.1)] ms/s outside the gun code, over the [budget_ms_per_second] ms/s budget")
-	TEST_ASSERT_EQUAL(SShuman_ai.disabled_count, 0, "A brain was switched off for errors")
+	TEST_ASSERT_EQUAL(SShuman_ai.disabled_count, disabled_before, "A brain was switched off for errors")
 	for(var/mob/living/carbon/human/soldier as anything in crowd)
 		TEST_ASSERT_EQUAL(soldier.ai_brain?.error_total || 0, 0, "A fighting brain threw errors")

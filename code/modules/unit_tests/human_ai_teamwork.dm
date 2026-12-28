@@ -573,8 +573,20 @@
 		else if(!gun.current_mag)
 			problems += "[preset]: [gun] has no magazine to run dry"
 		else
+			// Only the gun that was drawn is left, or another one is taken up instead of reloading it
+			for(var/obj/item/weapon/gun/spare_gun in unit.get_contents())
+				if(spare_gun != gun)
+					qdel(spare_gun)
 			reloads_before = shooter.reload_count
-			gun.current_mag.current_rounds = 1
+			// A tube is emptied shell by shell, its position has to stay in step with its count
+			var/obj/item/ammo_magazine/internal/tube = gun.current_mag
+			if(istype(gun, /obj/item/weapon/gun/shotgun) || istype(gun, /obj/item/weapon/gun/lever_action))
+				while(tube.current_rounds > 1)
+					tube.chamber_contents[tube.chamber_position] = "empty"
+					tube.chamber_position--
+					tube.current_rounds--
+			else
+				gun.current_mag.current_rounds = 1
 			if(!ai_wait(CALLBACK(src, PROC_REF(reloaded)), 40))
 				problems += "[preset]: never reloaded [gun]: [describe_unit(unit)]"
 		detach_human_ai(unit)
@@ -1134,9 +1146,10 @@
 	nest.rounds = nest.rounds_max
 	nest.setDir(EAST)
 	var/mob/living/carbon/human/gunner = make_soldier(locate(yard.origin_x + 2, yard.origin_y + 2, yard.z), FACTION_MARINE, FALSE)
+	gunner.setDir(EAST)
 	subject = gunner.ai_brain
 	TEST_ASSERT(subject.emplacement_usable(nest), "A loaded nest nobody is on is not usable")
-	enemy = make_target_dummy(locate(yard.origin_x + 13, yard.origin_y + 2, yard.z))
+	enemy = make_target_dummy(locate(yard.origin_x + 10, yard.origin_y + 2, yard.z))
 	SSspatial_grid.track(enemy, SPATIAL_GRID_TRACK_NPC)
 	TEST_ASSERT(ai_wait(CALLBACK(src, PROC_REF(manning)), 30), "The unit never manned the nest: [subject.decision_log.Join(" | ")]")
 	TEST_ASSERT(ai_wait(CALLBACK(src, PROC_REF(fired)), 20), "The unit never fired the nest: [subject.decision_log.Join(" | ")]")

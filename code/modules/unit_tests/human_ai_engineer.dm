@@ -103,6 +103,8 @@
 	TEST_ASSERT(ai_wait(CALLBACK(src, PROC_REF(wall_gone), wall_turf), 20), "The charge did not bring the wall down, it is still [wall_turf.type]")
 	TEST_ASSERT_EQUAL(builder.error_total, 0, "The sapper's brain threw errors")
 	detach_human_ai(sapper)
+	// The wall falls while the blast is still spreading, which would reach into the arena of the next test
+	sleep(3 SECONDS)
 
 /datum/unit_test/human_ai_engineer/proc/wall_gone(turf/spot)
 	return !spot.density

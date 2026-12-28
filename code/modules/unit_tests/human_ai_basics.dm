@@ -1,5 +1,11 @@
 /// An AI rifleman walks to a waypoint, shoots a dummy xeno, ignores a neutral human and lets go of a dead target
 /datum/unit_test/human_ai_basics
+	var/area/lit_room
+	var/old_lighting_alpha
+
+/datum/unit_test/human_ai_basics/Destroy()
+	lit_room?.set_base_lighting(COLOR_WHITE, old_lighting_alpha)
+	return ..()
 
 /datum/unit_test/human_ai_basics/proc/arm(mob/living/carbon/human/human)
 	var/obj/item/weapon/gun/rifle/m41a/rifle = allocate(/obj/item/weapon/gun/rifle/m41a, human)
@@ -29,6 +35,11 @@
 	return QDELETED(brain) || (!brain.get_target() && brain.intent == HAI_INTENT_IDLE)
 
 /datum/unit_test/human_ai_basics/Run()
+	// The test room is unlit, which hides anything more than a couple of tiles away from the units
+	lit_room = get_area(run_loc_floor_bottom_left)
+	old_lighting_alpha = lit_room.base_lighting_alpha
+	lit_room.set_base_lighting(COLOR_WHITE, 255)
+
 	var/mob/living/carbon/human/walker = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	TEST_ASSERT(attach_human_ai(walker), "The walker did not take a brain")
 	walker.ai_brain.keep_awake = TRUE
@@ -37,6 +48,9 @@
 	sleep(1 SECONDS)
 	TEST_ASSERT(isnull(walker.ai_brain.waypoint), "The waypoint was not cleared on arrival")
 	detach_human_ai(walker)
+	// Its body would stand where the dummy goes later, and nobody shoots into a friend
+	allocated -= walker
+	qdel(walker)
 
 	var/mob/living/carbon/human/neutral = allocate(/mob/living/carbon/human, locate(run_loc_floor_bottom_left.x + 3, run_loc_floor_bottom_left.y + 3, run_loc_floor_bottom_left.z))
 	neutral.faction = "test_faction"
@@ -49,6 +63,8 @@
 	TEST_ASSERT(isnull(guard.ai_brain.get_target()), "The guard picked a neutral human as a target")
 	TEST_ASSERT(guard.ai_brain.intent == HAI_INTENT_IDLE, "The guard left idle with nothing hostile in view")
 	detach_human_ai(guard)
+	allocated -= guard
+	qdel(guard)
 	allocated -= neutral
 	qdel(neutral)
 

@@ -180,8 +180,9 @@
 	saved_profile = director.profile
 	saved_enabled = director.enabled
 	var/datum/npc_population_profile/profile = director.find_profile()
-	TEST_ASSERT_NOTNULL(profile, "The loaded map has no population profile")
-	TEST_ASSERT_EQUAL(profile.map_name, "LV-624", "The test world is not LV-624, the live check needs it")
+	if(profile?.map_name != "LV-624")
+		TEST_NOTICE(src, "Not LV-624, the live population check runs on that map only")
+		return
 	director.profile = profile
 	director.enabled = TRUE
 	director.reset_groups()
@@ -242,6 +243,8 @@
 	var/datum/npc_population_profile/saved_profile
 	var/saved_enabled
 	var/list/saved_hooks = list()
+	var/area/made_brig
+	var/list/brig_floors = list()
 
 /datum/unit_test/human_ai_population_hooks/Destroy()
 	var/datum/controller/subsystem/human_ai_population/director = SShuman_ai_population
@@ -250,11 +253,33 @@
 	director.enabled = saved_enabled
 	director.round_over_done = FALSE
 	SShuman_ai.paused = FALSE
+	remove_brig()
 	for(var/hook_id in saved_hooks)
 		var/datum/npc_population_hook/hook = GLOB.npc_population_hooks[hook_id]
 		hook.set_enabled(saved_hooks[hook_id])
 		hook.forced = FALSE
 	return ..()
+
+/// Stands in a small brig lobby on a map whose ship has none
+/datum/unit_test/human_ai_population_hooks/proc/make_brig()
+	var/list/rows = list("########", "#......#", "#......#", "#......#", "########")
+	var/datum/human_ai_arena/field = new(rows, run_loc_floor_bottom_left)
+	made_brig = new /area/almayer/shipboard/brig/lobby
+	brig_floors = field.floors.Copy()
+	for(var/turf/floor as anything in brig_floors)
+		made_brig.contents += floor
+
+/datum/unit_test/human_ai_population_hooks/proc/remove_brig()
+	if(!made_brig)
+		return
+	var/area/test_room = get_area(run_loc_floor_bottom_left)
+	for(var/turf/floor as anything in brig_floors)
+		test_room.contents += floor
+	GLOB.areas_by_type -= made_brig.type
+	made_brig = null
+	var/datum/npc_population_hook/police = GLOB.npc_population_hooks["ship_security"]
+	for(var/datum/npc_population_group/group as anything in police.groups)
+		group.zone_turfs = null
 
 /datum/unit_test/human_ai_population_hooks/Run()
 	var/datum/controller/subsystem/human_ai_population/director = SShuman_ai_population
@@ -298,7 +323,9 @@
 		hive.allies[FACTION_CLF] = allied_before
 
 	var/datum/npc_population_hook/police = GLOB.npc_population_hooks["ship_security"]
-	TEST_ASSERT(police.suits_round(), "The test world has no ship brig")
+	if(!police.suits_round())
+		make_brig()
+	TEST_ASSERT(police.suits_round(), "The hook does not see the brig")
 	var/mob/living/carbon/human/admin = allocate(/mob/living/carbon/human)
 	var/datum/npc_command_console/console = new(admin)
 	console.access_override = TRUE

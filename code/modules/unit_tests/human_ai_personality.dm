@@ -245,6 +245,8 @@
 	stranger.setDir(WEST)
 	SSspatial_grid.track(stranger, SPATIAL_GRID_TRACK_NPC)
 	watcher = guard.ai_brain
+	// The guard stays put: a walk to a post of its own choosing takes it beside or behind the stranger and resets the ladder
+	watcher.next_post_search = world.time + 10 MINUTES
 	var/started = world.time
 	var/elapsed = 99999
 	for(var/waited in 1 to 4 * 40)

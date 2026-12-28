@@ -342,6 +342,25 @@
 	TEST_ASSERT(dummy.health < dummy.maxHealth, "The pistol shots never hurt the dummy, health [dummy.health] of [dummy.maxHealth] and was [start_health] of [start_max] to begin with")
 	TEST_ASSERT_EQUAL(brain.error_total, 0, "The brain threw errors")
 
+/// A gun in each hand does not keep the one in the pack from being drawn
+/datum/unit_test/human_ai_full_hands
+
+/datum/unit_test/human_ai_full_hands/Run()
+	var/mob/living/carbon/human/shooter = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	human_ai_test_skills(shooter)
+	var/obj/item/storage/backpack/pack = new(shooter)
+	shooter.put_in_back(pack)
+	var/obj/item/weapon/gun/pistol/m4a3/pistol = new(pack)
+	var/obj/item/weapon/gun/smg/nailgun/dry = new(shooter, TRUE)
+	var/obj/item/weapon/gun/shotgun/pump/other = new(shooter)
+	shooter.put_in_hands(dry)
+	shooter.put_in_hands(other)
+	var/datum/human_ai_brain/brain = new(shooter)
+	TEST_ASSERT(brain.switch_to(pistol), "The pistol could not be drawn with a gun in each hand")
+	TEST_ASSERT_EQUAL(shooter.get_active_hand(), pistol, "The pistol is not in hand")
+	TEST_ASSERT_EQUAL(shooter.get_inactive_hand(), other, "The loaded gun was let go of instead of the dry one")
+	qdel(brain)
+
 /// Fire mode, aim error and reaction time follow the range, the stress and the movement of the shooter
 /datum/unit_test/human_ai_fire_discipline
 

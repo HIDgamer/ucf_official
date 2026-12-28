@@ -189,6 +189,9 @@
 	var/mob/living/carbon/human/soldier = make_soldier(start, FACTION_MARINE, TRUE, "friendly")
 	brain = soldier.ai_brain
 	reset()
+	// Kept from walking off to a post and turning its back before it has seen anything
+	brain.next_post_search = world.time + 10 MINUTES
+	soldier.setDir(EAST)
 	var/mob/living/carbon/xenomorph/drone/dummy = make_target_dummy(locate(start.x + 8, start.y, start.z))
 	// The first contact of a fight is a call for backup that gives the direction and names the area
 	TEST_ASSERT(ai_wait(CALLBACK(src, PROC_REF(said), HAI_EXPR_BACKUP), 8), "The soldier never called for backup on first contact, log [SShuman_ai.talk_log.len]")
