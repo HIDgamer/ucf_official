@@ -641,14 +641,6 @@
 	new /obj/item/reagent_container/spray/pepper(src)
 	new /obj/item/device/clue_scanner(src)
 
-/obj/item/storage/belt/security/MP/full/blueshield/fill_preset_inventory()
-	new /obj/item/explosive/grenade/flashbang(src)
-	new /obj/item/explosive/grenade/flashbang(src)
-	new /obj/item/reagent_container/spray/pepper(src)
-	new /obj/item/restraint/handcuffs(src)
-	new /obj/item/device/flash(src)
-	new /obj/item/weapon/baton(src)
-
 /obj/item/storage/belt/security/MP/full/synth/fill_preset_inventory()
 	new /obj/item/explosive/grenade/flashbang(src)
 	new /obj/item/device/flash(src)
@@ -2086,24 +2078,6 @@
 
 /obj/item/storage/belt/gun/mateba/full/fill_preset_inventory()
 	handle_item_insertion(new /obj/item/weapon/gun/revolver/mateba())
-	new /obj/item/ammo_magazine/revolver/mateba/highimpact(src)
-	new /obj/item/ammo_magazine/revolver/mateba/highimpact(src)
-	new /obj/item/ammo_magazine/revolver/mateba/highimpact(src)
-	new /obj/item/ammo_magazine/revolver/mateba/highimpact/ap(src)
-	new /obj/item/ammo_magazine/revolver/mateba/highimpact/ap(src)
-
-/**
- * SLOT_SUIT_STORE (equipment.dm) lets an item be worn in the suit-storage slot (WEAR_J_STORE)
- * "regardless of suit" - the base rig only supports WEAR_WAIST. Scoped to this one subtype rather
- * than the shared base item so every other Mateba rig in the game keeps its normal waist-only
- * behavior; only used by the special_characters.dm commander preset, worn under the trench coat's
- * suit slot instead of at the waist.
- */
-/obj/item/storage/belt/gun/mateba/chrismmar
-	flags_equip_slot = SLOT_WAIST|SLOT_SUIT_STORE
-
-/obj/item/storage/belt/gun/mateba/chrismmar/fill_preset_inventory()
-	handle_item_insertion(new /obj/item/weapon/gun/revolver/mateba/engraved())
 	new /obj/item/ammo_magazine/revolver/mateba/highimpact(src)
 	new /obj/item/ammo_magazine/revolver/mateba/highimpact(src)
 	new /obj/item/ammo_magazine/revolver/mateba/highimpact(src)

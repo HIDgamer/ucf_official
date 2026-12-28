@@ -66,7 +66,7 @@ GLOBAL_LIST_INIT(cm_vending_gear_commanding_officer, list(
 	name = "\improper ColMarTech Commanding Officer Weapon Rack"
 	desc = "An automated weapons rack for the Commanding Officer. It features a robust selection of weaponry meant only for the USCM's top officers."
 	req_access = list(ACCESS_MARINE_SENIOR)
-	vendor_role = list(JOB_CO, JOB_WO_CO, "Commander C++")
+	vendor_role = list(JOB_CO, JOB_WO_CO)
 	icon_state = "guns"
 	use_snowflake_points = TRUE
 
@@ -147,13 +147,10 @@ GLOBAL_LIST_INIT(cm_vending_clothing_commanding_officer, list(
 	name = "\improper ColMarTech Commanding Officer Equipment Rack"
 	desc = "An automated equipment vendor for the Commanding Officer. Contains a prime selection of equipment for only the USCM's top officers."
 	req_access = list(ACCESS_MARINE_SENIOR)
-	vendor_role = list(JOB_CO, JOB_WO_CO, "Commander C++")
+	vendor_role = list(JOB_CO, JOB_WO_CO)
 
 /obj/structure/machinery/cm_vending/clothing/commanding_officer/get_listed_products(mob/user)
-	var/static/list/all_products
-	if(!all_products)
-		all_products = GLOB.cm_vending_clothing_commanding_officer + GLOB.cm_vending_clothing_bastion_co
-	return all_products
+	return GLOB.cm_vending_clothing_commanding_officer
 
 /obj/effect/essentials_set/commanding_officer
 	spawned_gear_list = list(
