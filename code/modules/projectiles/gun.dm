@@ -216,6 +216,8 @@
 	var/flags_gun_features = GUN_AUTO_EJECTOR|GUN_CAN_POINTBLANK|GUN_AUTO_EJECT_CASINGS
 	///Only guns of the same category can be fired together while dualwielding.
 	var/gun_category
+	/// Set while the weapon rides on the back or in suit storage, its rail flashlight shines dimmer there
+	var/rail_light_stowed = FALSE
 
 	///the default gun icon_state. change to reskin the gun
 	var/base_gun_icon
@@ -568,12 +570,21 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 		LAZYSET(user.fire_delay_next_fire, src, world.time + delay_left)
 
 	if(slot in list(WEAR_L_HAND, WEAR_R_HAND))
+		dim_rail_light(FALSE)
 		set_gun_user(user)
 		if(HAS_TRAIT_FROM_ONLY(src, TRAIT_GUN_LIGHT_FORCE_DEACTIVATED, WEAKREF(user)))
 			force_light(on = TRUE)
 			REMOVE_TRAIT(src, TRAIT_GUN_LIGHT_FORCE_DEACTIVATED, WEAKREF(user))
 	else
 		set_gun_user(null)
+		// A slung weapon keeps lighting the way, anything else that is put away goes dark
+		if(slot == WEAR_J_STORE || slot == WEAR_BACK)
+			dim_rail_light(TRUE)
+			if(HAS_TRAIT_FROM_ONLY(src, TRAIT_GUN_LIGHT_FORCE_DEACTIVATED, WEAKREF(user)))
+				force_light(on = TRUE)
+				REMOVE_TRAIT(src, TRAIT_GUN_LIGHT_FORCE_DEACTIVATED, WEAKREF(user))
+			return ..()
+		dim_rail_light(FALSE)
 		// we force the light off and turn it back on again when the gun is equipped. Otherwise bad things happen.
 		if(light_sources())
 			force_light(on = FALSE)
@@ -581,7 +592,24 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 
 	return ..()
 
+/// Lowers or restores the light a rail flashlight adds, depending on whether the weapon is slung
+/obj/item/weapon/gun/proc/dim_rail_light(weapon_stowed)
+	if(rail_light_stowed == weapon_stowed)
+		return
+	rail_light_stowed = weapon_stowed
+	for(var/slot_name in attachments)
+		var/obj/item/attachable/flashlight/flashlight = attachments[slot_name]
+		if(!istype(flashlight) || !flashlight.dim_light || !flashlight.light_on)
+			continue
+		var/range_change = flashlight.light_mod * (1 - DIMMED_RAIL_LIGHT_MULT)
+		if(weapon_stowed)
+			range_change = -range_change
+		set_light_range(light_range + range_change)
+		set_light_power(light_power + range_change * 0.5)
+		return
+
 /obj/item/weapon/gun/dropped(mob/user)
+	dim_rail_light(FALSE)
 	. = ..()
 
 	var/delay_left = (last_fired + fire_delay + additional_fire_group_delay) - world.time
@@ -2181,6 +2209,13 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 /obj/item/weapon/gun/proc/get_gun_user()
 	return gun_user
 
+/// Knocks a pipe loose over a covered floor tile close to the shot
+/obj/item/weapon/gun/proc/drop_overhead_pipe(turf/shot_turf, mob/shooter)
+	for(var/turf/open/floor/landing_turf in shuffle(RANGE_TURFS(4, shot_turf)))
+		var/area/landing_area = get_area(landing_turf)
+		if(landing_area.ceiling >= CEILING_METAL)
+			return new /obj/effect/falling_pipe(landing_turf, shooter)
+
 /obj/item/weapon/gun/proc/fire_into_air(mob/user)
 	if(!user || !isturf(user.loc) || !current_mag || !current_mag.current_rounds)
 		return
@@ -2218,6 +2253,10 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 
 	if(gun_area.ceiling <= CEILING_GLASS)
 		gun_turf.ceiling_debris()
+
+	// A round into a ship's overhead can bring some of the plumbing down
+	if(is_mainship_level(gun_turf.z) && gun_area.ceiling >= CEILING_METAL && prob(WARNING_SHOT_PIPE_CHANCE))
+		drop_overhead_pipe(gun_turf, user)
 
 	user.visible_message(SPAN_HIGHDANGER(uppertext("[user] FIRES THEIR [name] INTO THE AIR!")),
 	SPAN_HIGHDANGER(uppertext("YOU FIRE YOUR [name] INTO THE AIR!")))

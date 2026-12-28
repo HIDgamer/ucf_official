@@ -43,6 +43,8 @@
 	var/falloff_shape = EXPLOSION_FALLOFF_SHAPE_LINEAR
 	// How much power does the explosion gain (or lose) by bouncing off walls?
 	var/reflection_power_multiplier = 0.4
+	/// Set when a body took the blast, it then dies out much faster
+	var/smothered = FALSE
 
 	//Diagonal cells have a small delay when branching off from a non-diagonal cell. This helps the explosion look circular
 	var/delay = 0
@@ -178,6 +180,8 @@
 			dir_falloff = 0
 
 		var/new_power = power - (power_falloff * dir_falloff)
+		if(smothered)
+			new_power -= power_falloff * EXPLOSION_SMOTHER_FALLOFF_MULTIPLIER
 
 		// Explosion is too weak to continue
 		if(new_power <= 0)
@@ -197,6 +201,7 @@
 			E.power_falloff = new_falloff
 			E.falloff_shape = falloff_shape
 			E.explosion_cause_data = explosion_cause_data
+			E.smothered = smothered
 
 			// Set the direction the explosion is traveling in
 			E.direction = dir
@@ -238,6 +243,12 @@ as having entered the turf.
 // I'll admit most of the code from here on out is basically just copypasta from DOREC
 
 // Spawns a cellular automaton of an explosion
+/// The mob lying over the grenade to shield everyone else: prone, awake and on disarm intent
+/proc/get_grenade_smotherer(turf/epicenter)
+	for(var/mob/living/blocker in epicenter)
+		if(blocker.resting && blocker.stat == CONSCIOUS && blocker.a_intent == INTENT_DISARM && blocker.mob_size != MOB_SIZE_XENO_VERY_SMALL)
+			return blocker
+
 /proc/cell_explosion(turf/epicenter, power, falloff, falloff_shape = EXPLOSION_FALLOFF_SHAPE_LINEAR, direction, datum/cause_data/explosion_cause_data)
 	if(!istype(epicenter))
 		epicenter = get_turf(epicenter)
@@ -254,6 +265,15 @@ as having entered the turf.
 			explosion_cause_data = create_cause_data("Explosion")
 
 	falloff = max(falloff, power/100)
+
+	var/smothered = FALSE
+	var/obj/item/explosive/grenade/grenade = explosion_cause_data.resolve_cause()
+	if(istype(grenade) && !istype(grenade, /obj/item/explosive/grenade/high_explosive/airburst) && power < EXPLOSION_SMOTHER_MAX_POWER)
+		var/mob/living/blocker = get_grenade_smotherer(epicenter)
+		if(blocker)
+			smothered = TRUE
+			epicenter.visible_message(SPAN_HIGHDANGER("<b>[blocker]</b> throws [blocker.p_them()]self onto the grenade to shield [blocker.p_their()] fellows!"), null, 7)
+			blocker.take_overall_damage(power * EXPLOSION_SMOTHER_DAMAGE_MULTIPLIER)
 
 	var/obj/causing_obj = explosion_cause_data?.resolve_cause()
 	var/mob/causing_mob = explosion_cause_data?.resolve_mob()
@@ -278,6 +298,7 @@ as having entered the turf.
 	E.falloff_shape = falloff_shape
 	E.direction = direction
 	E.explosion_cause_data = explosion_cause_data
+	E.smothered = smothered
 
 	var/explosion_range = ceil(power / falloff)
 	var/small = power < EXPLOSION_THRESHOLD_LOW

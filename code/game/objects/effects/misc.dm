@@ -121,3 +121,45 @@
 /obj/effect/gib_particles/proc/stop_spawning()
 	blood.particles.count = 0
 	gib_splatter.particles.count = 0
+
+/// A length of pipe shot loose from the overhead, it hurts whoever it lands on
+/obj/effect/falling_pipe
+	name = "falling pipe"
+	icon = 'icons/obj/pipes/pipe_item.dmi'
+	icon_state = "simple"
+	dir = EAST
+	layer = ABOVE_FLY_LAYER
+	pixel_z = 192
+	var/fall_duration = 1 SECONDS
+
+/obj/effect/falling_pipe/Initialize(mapload, mob/shooter)
+	. = ..()
+	visible_message(SPAN_HIGHDANGER("A pipe breaks loose from the overhead!"))
+	animate(src, pixel_z = 0, time = fall_duration, easing = QUAD_EASING|EASE_IN)
+	addtimer(CALLBACK(src, PROC_REF(land), shooter), fall_duration)
+
+/obj/effect/falling_pipe/proc/land(mob/shooter)
+	var/turf/landing_turf = get_turf(src)
+	if(!isfloorturf(landing_turf))
+		qdel(src)
+		return
+
+	var/obj/item/pipe/fallen_pipe = new(landing_turf, 0, dir)
+	fallen_pipe.name = "fallen pipe"
+	fallen_pipe.desc = "A section of overhead piping with a rather large bullet hole in it."
+	playsound(landing_turf, 'sound/effects/slam_rare_1.ogg', 100, FALSE)
+	for(var/mob/living/carbon/human/victim in landing_turf)
+		if(!victim.get_limb("head"))
+			continue
+		victim.visible_message(SPAN_HIGHDANGER("CLANG! The pipe comes down on [victim]'s head!"),
+			SPAN_HIGHDANGER("CLANG! A pipe comes down on your head!"))
+		victim.emote("scream")
+		victim.apply_damage(35, BRUTE, "head", used_weapon = fallen_pipe, firer = shooter)
+		victim.EyeBlur(10)
+		victim.Stun(3)
+		victim.KnockDown(3)
+		qdel(src)
+		return
+
+	visible_message(SPAN_HIGHDANGER("CLANG! The pipe crashes onto the deck."))
+	qdel(src)

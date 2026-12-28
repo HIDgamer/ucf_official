@@ -20,6 +20,11 @@
 	var/mob/living/mob_lying_on_turf
 	var/atom/source = epicenter
 
+	// Whoever is smothering the grenade catches its fragments too
+	var/obj/item/explosive/grenade/grenade = cause_data?.resolve_cause()
+	if(istype(grenade) && !istype(grenade, /obj/item/explosive/grenade/high_explosive/airburst) && get_grenade_smotherer(epicenter))
+		return
+
 	for(var/mob/living/M in epicenter) //find a mob at the epicenter. Non-prone mobs take priority
 		if(M.density && !mob_standing_on_turf)
 			mob_standing_on_turf = M

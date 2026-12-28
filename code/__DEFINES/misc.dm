@@ -35,6 +35,13 @@
 
 #define EXPLOSION_MAX_POWER 5000
 
+/// A grenade at or above this power is too strong for a body to smother
+#define EXPLOSION_SMOTHER_MAX_POWER 150
+/// How many extra times the falloff a smothered blast loses per tile
+#define EXPLOSION_SMOTHER_FALLOFF_MULTIPLIER 3
+/// Extra damage taken by whoever smothers the blast, as a multiple of its power
+#define EXPLOSION_SMOTHER_DAMAGE_MULTIPLIER 2
+
 //area flags
 
 /// used to make mobs skip bioscans

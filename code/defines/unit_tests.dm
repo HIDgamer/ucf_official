@@ -91,6 +91,7 @@
 #include "..\modules\unit_tests\create_and_destroy.dm"
 #include "..\modules\unit_tests\duplicate_sprite_accessories.dm"
 #include "..\modules\unit_tests\emissive_blockers.dm"
+#include "..\modules\unit_tests\grenade_smother.dm"
 #include "..\modules\unit_tests\gunpoint.dm"
 #include "..\modules\unit_tests\gym_machines.dm"
 #include "..\modules\unit_tests\human_ai_aid.dm"

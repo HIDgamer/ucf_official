@@ -511,6 +511,15 @@
 	if((MODE_HAS_MODIFIER(/datum/gamemode_modifier/disable_attacking_corpses) && L.stat == DEAD) || (L in permutated))
 		return FALSE
 
+	// A lesser drone cannot body-block a rocket meant for something else, it is punched through and the rocket flies on
+	if(istype(L, /mob/living/carbon/xenomorph/lesser_drone) && original != L && istype(shot_from, /obj/item/weapon/gun/launcher/rocket))
+		if(L.stat != DEAD)
+			L.visible_message(SPAN_XENOHIGHDANGER("[L] is punched clean through by [src]!"),
+				SPAN_XENOHIGHDANGER("You are punched clean through by [src]!"), null, 4, CHAT_TYPE_TAKING_HIT)
+			permutated |= L
+			L.gib(create_cause_data(ammo.name, firer))
+		return FALSE
+
 	if(isxeno(L))
 		var/mob/living/carbon/xenomorph/xeno = L
 		var/directional_chance = xeno.get_reflection_chance(src)

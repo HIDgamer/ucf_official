@@ -47,6 +47,12 @@
 
 
 /// Projectile is shrpanel which allow it to skip some collisions
+/// Percent chance for a warning shot aboard the ship to bring a pipe down
+#define WARNING_SHOT_PIPE_CHANCE 1
+
+/// How much of its light a rail flashlight keeps while the weapon is slung
+#define DIMMED_RAIL_LIGHT_MULT 0.85
+
 #define PROJECTILE_SHRAPNEL  (1<<0)
 /// Apply additional effects upon hitting clicked target
 #define PROJECTILE_BULLSEYE  (1<<1)
