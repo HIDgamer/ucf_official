@@ -40,7 +40,7 @@
 
 /datum/asset/directory/send(client, uncommon, send_only_temp = FALSE)
 	if(!client)
-		log_debug("Warning! Tried to send nanoui data with a null client! (asset_list_items.dm line 76)")
+		log_debug("Warning! Tried to send directory assets with a null client!")
 		return
 
 	if(!islist(uncommon))
@@ -55,36 +55,6 @@
 
 	for (var/asset_name in common)
 		.[asset_name] = SSassets.transport.get_asset_url(asset_name)
-
-/datum/asset/directory/nanoui
-	common_dirs = list(
-		"nano/css/",
-		"nano/images/",
-		"nano/js/",
-		"nano/js/uiscripts/",
-	)
-	uncommon_dirs = list(
-		"nano/templates/",
-	)
-
-/datum/asset/simple/nanoui_images
-	keep_local_name = TRUE
-
-	var/list/common_dirs = list(
-		"nano/images/",
-	)
-
-/datum/asset/simple/nanoui_images/register()
-	// Crawl the directories to find files.
-	for(var/path in common_dirs)
-		var/list/filenames = flist(path)
-		for(var/filename in filenames)
-			if(copytext(filename, length(filename)) == "/") // Ignore directories.
-				continue
-			if(!fexists(path + filename))
-				continue
-			assets[filename] = fcopy_rsc(path + filename)
-	..()
 
 /datum/asset/simple/dynamic_icons
 	keep_local_name = TRUE

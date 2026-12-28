@@ -88,7 +88,6 @@ COPY librust_g.so .
 COPY config config
 COPY map_config map_config
 COPY strings strings
-COPY nano nano
 COPY maps maps
 COPY html html
 COPY sound sound
