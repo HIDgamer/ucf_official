@@ -1,8 +1,22 @@
+/// How far the round the gun fires next travels, which for some ammunition is less than the gun is good for
+/datum/human_ai_brain/proc/ammo_reach(obj/item/weapon/gun/gun)
+	var/datum/ammo/next = gun.in_chamber?.ammo
+	if(!next && istype(gun.current_mag, /obj/item/ammo_magazine/internal))
+		var/obj/item/ammo_magazine/internal/tube = gun.current_mag
+		if(tube.chamber_position > 0 && tube.chamber_position <= length(tube.chamber_contents))
+			next = GLOB.ammo_list[tube.chamber_contents[tube.chamber_position]]
+	if(!next)
+		next = gun.current_mag?.default_ammo || gun.ammo
+	if(ispath(next))
+		next = GLOB.ammo_list[next]
+	return next?.max_range || INFINITY
+
 /// Furthest the brain wants to be from a target while shooting
 /datum/human_ai_brain/proc/preferred_range(obj/item/weapon/gun/gun)
 	var/datum/human_ai_gun_appraisal/appraisal = get_human_ai_gun_appraisal(gun)
 	var/range = appraisal.ideal_range + round(personality.scaled("aggression", 1.5, -1.5))
-	return clamp(range, max(2, appraisal.min_range), appraisal.max_range)
+	var/furthest = appraisal.area_effect ? appraisal.max_range : min(appraisal.max_range, ammo_reach(gun))
+	return clamp(range, max(2, appraisal.min_range), furthest)
 
 /// Where the brain stops closing in: the edge of its range for the very cautious, the comfortable range for the rest
 /datum/human_ai_brain/proc/engage_range(obj/item/weapon/gun/gun)
@@ -16,7 +30,10 @@
 
 /// Furthest the brain will shoot from at all
 /datum/human_ai_brain/proc/shooting_range(obj/item/weapon/gun/gun)
-	return get_human_ai_gun_appraisal(gun).max_range + 1
+	var/datum/human_ai_gun_appraisal/appraisal = get_human_ai_gun_appraisal(gun)
+	if(appraisal.area_effect)
+		return appraisal.max_range + 1
+	return min(appraisal.max_range + 1, ammo_reach(gun))
 
 /// False when someone who is not an enemy stands in the way
 /datum/human_ai_brain/proc/has_clear_line(atom/target)

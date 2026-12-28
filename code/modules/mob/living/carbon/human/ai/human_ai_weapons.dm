@@ -78,8 +78,12 @@
 	else if(other == body.get_active_hand())
 		return TRUE
 	else
-		if(current && current == body.get_active_hand() && body.get_inactive_hand())
-			return FALSE
+		// With both hands full no third gun can be drawn: a dry one in hand is let go of, otherwise whatever the other hand holds
+		var/obj/item/off_hand = body.get_inactive_hand()
+		if(body.get_active_hand() && off_hand)
+			var/in_the_way = (current && current == body.get_active_hand() && gun_is_dry(current)) ? current : off_hand
+			if(!clear_hand(in_the_way))
+				return FALSE
 		take_out_of_holder(other)
 		if(!body.put_in_hands(other, FALSE))
 			other.forceMove(body.loc)

@@ -240,9 +240,10 @@
 		reload_item_ref = source ? WEAKREF(source) : null
 	if(!source)
 		return FALSE
-	var/before = gun.current_mag.current_rounds
+	// The chamber counts: the first shell into an empty shotgun goes straight there
+	var/before = gun_rounds(gun)
 	gun.reload(body, source)
-	if(gun.current_mag.current_rounds <= before)
+	if(gun_rounds(gun) <= before)
 		return FALSE
 	reload_rounds_loaded++
 	return TRUE
