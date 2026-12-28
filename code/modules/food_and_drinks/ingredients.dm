@@ -52,6 +52,7 @@ GLOBAL_LIST_INIT(crafting_aliases, list(
 /// Condiment containers that keep their own label
 /obj/item/reagent_container/food/condiment/bastion
 	icon = 'icons/obj/food/containers.dmi'
+	icon_state = "condi_empty"
 	var/fill_reagent
 	var/fill_amount = 50
 

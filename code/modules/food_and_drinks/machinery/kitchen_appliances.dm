@@ -344,9 +344,8 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 	return ..()
 
 /obj/structure/machinery/bastion_microwave/update_icon()
-	icon_state = ""
+	icon_state = open ? "back_open" : (operating ? "back_on" : "back_off")
 	overlays.Cut()
-	overlays += image(icon, src, open ? "back_open" : (operating ? "back_on" : "back_off"))
 	if(!open)
 		overlays += image(icon, src, operating ? "door_on" : "door_off")
 	overlays += image(icon, src, open ? "mwo" : (operating ? "mw1" : "mw"))

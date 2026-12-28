@@ -983,11 +983,11 @@ Turf Definitions From Instances
 #############################################################################*/
 
 /turf/open/floor/almayer/plate/hangar_1
-	icon_state = "hangar_1"
+	icon_state = "plate"
 	name = "Hangar Airlock One"
 
 /turf/open/floor/almayer/plate/hangar_2
-	icon_state = "hangar_2"
+	icon_state = "plate"
 	name = "Hangar Airlock Two"
 
 /turf/open/floor/hangar_airlock/inner/frame5

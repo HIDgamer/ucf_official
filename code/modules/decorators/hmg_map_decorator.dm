@@ -12,7 +12,6 @@
 		/obj/structure/machinery/m56d_hmg/mg_turret,
 		/obj/structure/machinery/m56d_hmg/mg_turret/dropship,
 		/obj/structure/machinery/m56d_hmg/auto,
-		/obj/structure/machinery/m56d_hmg/auto/t37,
 		/obj/structure/machinery/m56d_post,
 		/obj/item/device/m56d_gun,
 		/obj/item/device/m56d_gun/mounted,

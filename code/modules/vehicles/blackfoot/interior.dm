@@ -41,7 +41,6 @@
 
 /obj/structure/machinery/door_control/blackfoot_rear_door
 	var/obj/vehicle/multitile/blackfoot/linked_blackfoot
-	icon_state = "blackfoot"
 
 /obj/structure/machinery/door_control/blackfoot_rear_door/attack_hand(mob/user)
 	linked_blackfoot.toggle_rear_door()
