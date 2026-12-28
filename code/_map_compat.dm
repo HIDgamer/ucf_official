@@ -137,7 +137,6 @@
 // Items — misc
 /obj/item/desk_bell/corp_liaison
 /obj/item/device/flashlight/flare/on
-/obj/item/device/motion_sensor/wy
 /obj/item/folded_tent/mess
 /obj/item/lore_book/punch_out
 /obj/item/map/galaxy
