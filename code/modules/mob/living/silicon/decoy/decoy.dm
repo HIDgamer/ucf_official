@@ -22,6 +22,8 @@
 	ai_headset = new(src)
 	GLOB.ai_mob_list += src
 	real_name = MAIN_AI_SYSTEM
+	faction = FACTION_MARINE
+	faction_group = FACTION_LIST_MARINE
 	ADD_TRAIT(src, TRAIT_IMMOBILIZED, TRAIT_SOURCE_INHERENT)
 
 /mob/living/silicon/decoy/ship_ai/Destroy()

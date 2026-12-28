@@ -19,6 +19,7 @@
 	initialize_pain()
 	initialize_stamina()
 	GLOB.living_mob_list += src
+	SSspatial_grid?.track(src, SPATIAL_GRID_TRACK_LIVING)
 
 /mob/living/Destroy()
 	GLOB.living_mob_list -= src

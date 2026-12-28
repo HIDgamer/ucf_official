@@ -3,6 +3,7 @@
 	var/list/mob/clients = list()
 	var/list/mob/npcs = list()
 	var/list/mob/ai_humans = list()
+	var/list/mob/living_mobs = list()
 
 SUBSYSTEM_DEF(spatial_grid)
 	name = "Spatial Grid"
@@ -21,6 +22,9 @@ SUBSYSTEM_DEF(spatial_grid)
 	grid_rows = SPATIAL_GRID_CELL_INDEX(world.maxy)
 	for(var/z in 1 to world.maxz)
 		create_z_grid(z)
+	// Mobs made while the map loaded were filed before the grid had its size
+	for(var/mob/tracked_mob as anything in tracked)
+		refresh_cell(tracked_mob)
 	return SS_INIT_SUCCESS
 
 /datum/controller/subsystem/spatial_grid/stat_entry(msg)
@@ -108,6 +112,7 @@ SUBSYSTEM_DEF(spatial_grid)
 	cell.clients -= tracked_mob
 	cell.npcs -= tracked_mob
 	cell.ai_humans -= tracked_mob
+	cell.living_mobs -= tracked_mob
 	tracked_mob.spatial_grid_cell = null
 
 /// Files the mob under the cell it is standing in now, mobs inside containers use the container's turf
@@ -125,6 +130,8 @@ SUBSYSTEM_DEF(spatial_grid)
 		cell.npcs += tracked_mob
 	if(tracked_mob.spatial_grid_flags & SPATIAL_GRID_TRACK_HUMAN_AI)
 		cell.ai_humans += tracked_mob
+	if(tracked_mob.spatial_grid_flags & SPATIAL_GRID_TRACK_LIVING)
+		cell.living_mobs += tracked_mob
 	tracked_mob.spatial_grid_cell = cell
 
 /// AI humans standing within radius tiles of the turf, found through the cells so the radius is rounded up to whole cells
@@ -181,7 +188,8 @@ SUBSYSTEM_DEF(spatial_grid)
 /**
  * Tracked mobs standing inside the shape on a z level.
  * Returns clients, or mobs with SPATIAL_GRID_SCAN_MOBS. AI hostiles are only returned,
- * as mobs, with SPATIAL_GRID_INCLUDE_NPC_HOSTILES. limit stops the search after that many results.
+ * as mobs, with SPATIAL_GRID_INCLUDE_NPC_HOSTILES. SPATIAL_GRID_ALL_LIVING returns every living mob
+ * instead, players, AI and animals alike. limit stops the search after that many results.
  */
 /datum/controller/subsystem/spatial_grid/proc/players_in_range(datum/shape/range, z_level, flags = 0, limit = 0)
 	var/list/found = list()
@@ -197,10 +205,23 @@ SUBSYSTEM_DEF(spatial_grid)
 	var/exclude_observers = flags & SPATIAL_GRID_EXCLUDE_OBSERVER
 	var/scan_mobs = flags & SPATIAL_GRID_SCAN_MOBS
 	var/include_npcs = flags & SPATIAL_GRID_INCLUDE_NPC_HOSTILES
+	var/all_living = flags & SPATIAL_GRID_ALL_LIVING
 
 	for(var/row in min_row to max_row)
 		for(var/col in min_col to max_col)
 			var/datum/spatial_grid_cell/cell = cells[(row - 1) * grid_cols + col]
+			if(all_living)
+				for(var/mob/living_mob as anything in cell.living_mobs)
+					// A body with no player that is stowed inside something is not out in the open
+					if(QDELETED(living_mob) || living_mob.stat == DEAD || (!living_mob.client && !isturf(living_mob.loc)))
+						continue
+					var/turf/standing_on = get_turf(living_mob)
+					if(!standing_on || standing_on.z != z_level || !range.contains_xy(standing_on.x, standing_on.y))
+						continue
+					found += living_mob
+					if(limit && length(found) >= limit)
+						return found
+				continue
 			for(var/mob/player_mob as anything in cell.clients)
 				if(!player_mob.client || (exclude_observers && isobserver(player_mob)))
 					continue

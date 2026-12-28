@@ -93,7 +93,7 @@ GLOBAL_LIST_EMPTY(sentry_turret_list)
 
 	if(!range_bounds)
 		set_range()
-	targets = SSspatial_grid.players_in_range(range_bounds, z, SPATIAL_GRID_SCAN_MOBS | SPATIAL_GRID_EXCLUDE_OBSERVER | SPATIAL_GRID_INCLUDE_NPC_HOSTILES)
+	targets = SSspatial_grid.players_in_range(range_bounds, z, SPATIAL_GRID_ALL_LIVING)
 	if(!targets)
 		return FALSE
 
