@@ -300,12 +300,16 @@ DEFINES in setup.dm, referenced here.
 		if(src != user.r_hand && src != user.l_hand)
 			to_chat(user, SPAN_WARNING("[src] must be in your hand to do that."))
 			return
-		if(flags_gun_features & GUN_INTERNAL_MAG)
-			to_chat(user, SPAN_WARNING("Can't do tactical reloads with [src]."))
-			return
 		//no tactical reload for the untrained.
 		if(user.skills.get_skill_level(SKILL_FIREARMS) == 0)
 			to_chat(user, SPAN_WARNING("You don't know how to do tactical reloads."))
+			return
+		if(flags_gun_features & GUN_INTERNAL_MAG)
+			// Shotguns and revolvers take their rounds one after another, nothing else with a built in magazine can
+			if(!istype(src, /obj/item/weapon/gun/shotgun) && !istype(src, /obj/item/weapon/gun/revolver))
+				to_chat(user, SPAN_WARNING("Can't do tactical reloads with [src]."))
+				return
+			unconventional_reload(user, magazine)
 			return
 		if(istype(src, magazine.gun_type) || (magazine.type in src.accepted_ammo))
 			if(current_mag)
@@ -329,6 +333,33 @@ DEFINES in setup.dm, referenced here.
 				//  \\
 				//  \\
 //----------------------------------------------------------
+
+/// Keeps feeding rounds into a built in magazine until it is full, the ammo runs out or the user is interrupted
+/obj/item/weapon/gun/proc/unconventional_reload(mob/user, obj/item/ammo_magazine/magazine)
+	if(magazine.loc != user && !istype(magazine.loc, /obj/item/storage))
+		to_chat(user, SPAN_WARNING("[magazine] must be carried to do that."))
+		return
+	if(magazine.caliber != caliber)
+		to_chat(user, SPAN_WARNING("This doesn't match [src]'s caliber!"))
+		return
+	if(!current_mag || current_mag.current_rounds >= current_mag.max_rounds)
+		to_chat(user, SPAN_WARNING("[src] can't take any more rounds!"))
+		return
+
+	to_chat(user, SPAN_NOTICE("You start loading [src] round by round."))
+	var/old_ammo_loc = magazine.loc
+	while(!QDELETED(magazine) && magazine.current_rounds > 0 && current_mag && current_mag.current_rounds < current_mag.max_rounds)
+		if(!do_after(user, 0.5 SECONDS, INTERRUPT_ALL, BUSY_ICON_FRIENDLY))
+			to_chat(user, SPAN_WARNING("Your reload was interrupted!"))
+			return
+		if(QDELETED(magazine) || magazine.loc != old_ammo_loc || !current_mag || !(user.r_hand == src || user.l_hand == src))
+			return
+		var/rounds_before = current_mag.current_rounds
+		reload(user, magazine)
+		// reload() refused, for example a closed cylinder, and would go on refusing
+		if(!current_mag || current_mag.current_rounds <= rounds_before)
+			return
+	to_chat(user, SPAN_NOTICE("You finish reloading."))
 
 /obj/item/weapon/proc/unique_action(mob/user) //moved this up a path to make macroing for other weapons easier -spookydonut
 	return
