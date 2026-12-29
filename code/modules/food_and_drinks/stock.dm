@@ -1,48 +1,48 @@
 /// Containers of ingredients the older condiments do not cover
-/obj/item/reagent_container/food/condiment/bastion/cocoa
+/obj/item/reagent_container/food/condiment/galley/cocoa
 	name = "cocoa powder"
 	desc = "A tin of cocoa powder."
 	icon_state = "condi_chocolate"
 	fill_reagent = "coco"
 
-/obj/item/reagent_container/food/condiment/bastion/chili_powder
+/obj/item/reagent_container/food/condiment/galley/chili_powder
 	name = "chili powder"
 	desc = "Ground hot peppers, use sparingly."
 	icon_state = "generic_condiment"
 	fill_reagent = "capsaicin"
 	fill_amount = 30
 
-/obj/item/reagent_container/food/condiment/bastion/berry_juice
+/obj/item/reagent_container/food/condiment/galley/berry_juice
 	name = "berry juice"
 	desc = "A carton of berry juice."
 	icon_state = "generic_condiment"
 	fill_reagent = "berryjuice"
 
-/obj/item/reagent_container/food/condiment/bastion/apple_juice
+/obj/item/reagent_container/food/condiment/galley/apple_juice
 	name = "apple juice"
 	desc = "A carton of apple juice."
 	icon_state = "generic_condiment"
 	fill_reagent = "applejuice"
 
-/obj/item/reagent_container/food/condiment/bastion/lemon_juice
+/obj/item/reagent_container/food/condiment/galley/lemon_juice
 	name = "lemon juice"
 	desc = "A bottle of lemon juice."
 	icon_state = "generic_condiment"
 	fill_reagent = "lemonjuice"
 
-/obj/item/reagent_container/food/condiment/bastion/pineapple_juice
+/obj/item/reagent_container/food/condiment/galley/pineapple_juice
 	name = "pineapple juice"
 	desc = "A carton of pineapple juice."
 	icon_state = "generic_condiment"
 	fill_reagent = "pineapplejuice"
 
-/obj/item/reagent_container/food/condiment/bastion/grape_juice
+/obj/item/reagent_container/food/condiment/galley/grape_juice
 	name = "grape juice"
 	desc = "A carton of grape juice."
 	icon_state = "generic_condiment"
 	fill_reagent = "grapejuice"
 
-/obj/item/reagent_container/food/condiment/bastion/blue_cherry_jelly
+/obj/item/reagent_container/food/condiment/galley/blue_cherry_jelly
 	name = "blue cherry jelly"
 	desc = "Blue and tasty, though not quite natural."
 	icon_state = "cherryjelly"

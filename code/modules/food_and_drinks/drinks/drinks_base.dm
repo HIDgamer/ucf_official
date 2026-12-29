@@ -1,5 +1,5 @@
-/// Bastion cans, bottles, mugs and glasses, filled from a list of reagent ids
-/obj/item/reagent_container/food/drinks/bastion
+/// Cans, bottles, mugs and glasses, filled from a list of reagent ids
+/obj/item/reagent_container/food/drinks/galley
 	name = "drink container"
 	desc = "A container for drinks."
 	icon = 'icons/obj/drinks/drinks.dmi'
@@ -9,12 +9,12 @@
 	possible_transfer_amounts = list(5, 10, 25)
 	var/list/fill_reagents
 
-/obj/item/reagent_container/food/drinks/bastion/Initialize()
+/obj/item/reagent_container/food/drinks/galley/Initialize()
 	. = ..()
 	for(var/reagent_id in fill_reagents)
 		reagents.add_reagent(reagent_id, fill_reagents[reagent_id])
 
-/obj/item/reagent_container/food/drinks/bastion/can
+/obj/item/reagent_container/food/drinks/galley/can
 	name = "soda can"
 	desc = "A can of soda."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -22,7 +22,7 @@
 	volume = 30
 	w_class = SIZE_SMALL
 
-/obj/item/reagent_container/food/drinks/bastion/bottle
+/obj/item/reagent_container/food/drinks/galley/bottle
 	name = "glass bottle"
 	desc = "This blank bottle is unyieldingly anonymous, offering no clues to its contents."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -32,7 +32,7 @@
 	possible_transfer_amounts = list(5, 10, 25, 50)
 	w_class = SIZE_MEDIUM
 
-/obj/item/reagent_container/food/drinks/bastion/mug
+/obj/item/reagent_container/food/drinks/galley/mug
 	name = "mug"
 	desc = "A mug."
 	icon = 'icons/obj/drinks/coffee.dmi'

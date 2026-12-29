@@ -1,7 +1,7 @@
 /// Lightning bolt showing the sprint energy pool
 /atom/movable/screen/stamina_bolt
 	name = "stamina"
-	icon = 'icons/mob/hud/bastion_screen_gen.dmi'
+	icon = 'icons/mob/hud/needs.dmi'
 	icon_state = "stamina_full"
 
 /atom/movable/screen/stamina_bolt/proc/update_state(energy_fraction, exhausted)
@@ -28,7 +28,7 @@
 /// Vertical bar showing how hydrated the mob is, next to a bottle of water
 /atom/movable/screen/thirst
 	name = "thirst"
-	icon = 'icons/mob/hud/bastion_screen_gen.dmi'
+	icon = 'icons/mob/hud/needs.dmi'
 	icon_state = "hungerbar"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	var/image/drink_image
@@ -70,7 +70,7 @@
 		remove_filter("thirst_outline")
 
 /atom/movable/screen/thirst_bar
-	icon = 'icons/mob/hud/bastion_screen_gen.dmi'
+	icon = 'icons/mob/hud/needs.dmi'
 	icon_state = "hungerbar_bar"
 	vis_flags = VIS_INHERIT_ID | VIS_INHERIT_PLANE
 	var/static/icon/bar_mask

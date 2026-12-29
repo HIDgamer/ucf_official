@@ -1,4 +1,4 @@
-/// Older kitchen items that count as a Bastion ingredient when crafting
+/// Older kitchen items that count as a galley ingredient when crafting
 GLOBAL_LIST_INIT(crafting_aliases, list(
 	/obj/item/trash/snack_bowl = list(/obj/item/reagent_container/food/drinks/bowl),
 	/obj/item/food/egg = list(/obj/item/reagent_container/food/snacks/egg),
@@ -50,94 +50,94 @@ GLOBAL_LIST_INIT(crafting_aliases, list(
 	return FALSE
 
 /// Condiment containers that keep their own label
-/obj/item/reagent_container/food/condiment/bastion
+/obj/item/reagent_container/food/condiment/galley
 	icon = 'icons/obj/food/containers.dmi'
 	icon_state = "condi_empty"
 	var/fill_reagent
 	var/fill_amount = 50
 
-/obj/item/reagent_container/food/condiment/bastion/Initialize()
+/obj/item/reagent_container/food/condiment/galley/Initialize()
 	. = ..()
 	if(fill_reagent)
 		reagents.add_reagent(fill_reagent, fill_amount)
 
-/obj/item/reagent_container/food/condiment/bastion/on_reagent_change()
+/obj/item/reagent_container/food/condiment/galley/on_reagent_change()
 	return
 
-/obj/item/reagent_container/food/condiment/bastion/flour
+/obj/item/reagent_container/food/condiment/galley/flour
 	name = "flour bag"
 	desc = "A bag of flour, the start of most baking."
 	icon_state = "flour"
 	fill_reagent = "flour"
 
-/obj/item/reagent_container/food/condiment/bastion/cornmeal
+/obj/item/reagent_container/food/condiment/galley/cornmeal
 	name = "cornmeal"
 	desc = "Coarsely ground dried corn."
 	icon_state = "cornmeal"
 	fill_reagent = "cornmeal"
 
-/obj/item/reagent_container/food/condiment/bastion/honey
+/obj/item/reagent_container/food/condiment/galley/honey
 	name = "honey jar"
 	desc = "Sweet, golden honey."
 	icon_state = "honey"
 	fill_reagent = "honey"
 
-/obj/item/reagent_container/food/condiment/bastion/peanut_butter
+/obj/item/reagent_container/food/condiment/galley/peanut_butter
 	name = "peanut butter"
 	desc = "A jar of creamy peanut butter."
 	icon_state = "peanutbutter"
 	fill_reagent = "peanut_butter"
 
-/obj/item/reagent_container/food/condiment/bastion/mayonnaise
+/obj/item/reagent_container/food/condiment/galley/mayonnaise
 	name = "mayonnaise"
 	desc = "A jar of mayonnaise."
 	icon_state = "mayonnaise"
 	fill_reagent = "mayonnaise"
 
-/obj/item/reagent_container/food/condiment/bastion/vinegar
+/obj/item/reagent_container/food/condiment/galley/vinegar
 	name = "vinegar"
 	desc = "A bottle of sharp vinegar."
 	icon_state = "vinegar"
 	fill_reagent = "vinegar"
 
-/obj/item/reagent_container/food/condiment/bastion/bbq_sauce
+/obj/item/reagent_container/food/condiment/galley/bbq_sauce
 	name = "BBQ sauce"
 	desc = "Smoky barbecue sauce."
 	icon_state = "bbqsauce"
 	fill_reagent = "bbqsauce"
 
-/obj/item/reagent_container/food/condiment/bastion/cherry_jelly
+/obj/item/reagent_container/food/condiment/galley/cherry_jelly
 	name = "cherry jelly"
 	desc = "A jar of cherry jelly."
 	icon_state = "cherryjelly"
 	fill_reagent = "cherryjelly"
 
-/obj/item/reagent_container/food/condiment/bastion/vanilla
+/obj/item/reagent_container/food/condiment/galley/vanilla
 	name = "vanilla extract"
 	desc = "A small bottle of vanilla extract."
 	icon_state = "generic_condiment"
 	fill_reagent = "vanilla"
 	fill_amount = 30
 
-/obj/item/reagent_container/food/condiment/bastion/rice
+/obj/item/reagent_container/food/condiment/galley/rice
 	name = "rice bag"
 	desc = "A bag of uncooked rice."
 	icon_state = "rice"
 	fill_reagent = "rice"
 
-/obj/item/reagent_container/food/condiment/bastion/cooking_oil
+/obj/item/reagent_container/food/condiment/galley/cooking_oil
 	name = "cooking oil"
 	desc = "A bottle of oil for the pan and the fryer."
 	icon_state = "cooking_oil"
 	fill_reagent = "cornoil"
 
-/obj/item/reagent_container/food/condiment/bastion/soy_sauce
+/obj/item/reagent_container/food/condiment/galley/soy_sauce
 	name = "soy sauce"
 	desc = "A salty soy-based flavoring."
 	icon_state = "soysauce"
 	fill_reagent = "soysauce"
 
-/obj/item/reagent_container/food/condiment/bastion/ketchup
+/obj/item/reagent_container/food/condiment/galley/ketchup
 	name = "ketchup"
 	desc = "You feel more American already."
 	icon_state = "ketchup"

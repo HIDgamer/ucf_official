@@ -1,4 +1,4 @@
-/obj/item/reagent_container/food/drinks/bastion/bottle/curacao
+/obj/item/reagent_container/food/drinks/galley/bottle/curacao
 	name = "Beekhof Blauw Curaçao"
 	desc = "Still produced on the island of Curaçao, after all these years."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -8,7 +8,7 @@
 		"curacao" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/applejack
+/obj/item/reagent_container/food/drinks/galley/bottle/applejack
 	name = "Buckin' Bronco's Applejack"
 	desc = "Kicks like a horse, tastes like an apple!"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -18,7 +18,7 @@
 		"applejack" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/wine_voltaic
+/obj/item/reagent_container/food/drinks/galley/bottle/wine_voltaic
 	name = "Voltaic Yellow Wine"
 	desc = "Electrically infused wine! Recharges etherials, safe for consumption."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -28,7 +28,7 @@
 		"wine_voltaic" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/tequila
+/obj/item/reagent_container/food/drinks/galley/bottle/tequila
 	name = "Caccavo guaranteed quality tequila"
 	desc = "Made from premium petroleum distillates, pure thalidomide and other fine quality ingredients!"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -38,7 +38,7 @@
 		"tequila" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/rum
+/obj/item/reagent_container/food/drinks/galley/bottle/rum
 	name = "Captain Pete's Cuban spiced rum"
 	desc = "This isn't just rum, oh no. It's practically GRIFF in a bottle."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -48,7 +48,7 @@
 		"rum" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/cognac
+/obj/item/reagent_container/food/drinks/galley/bottle/cognac
 	name = "Chateau de Baton premium cognac"
 	desc = "A sweet and strongly alchoholic drink, made after numerous distillations and years of maturing. You might as well not scream 'SHITCURITY' this time."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -58,7 +58,7 @@
 		"cognac" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/wine
+/obj/item/reagent_container/food/drinks/galley/bottle/wine
 	name = "Doublebeard's bearded special wine"
 	desc = "A faint aura of unease and asspainery surrounds the bottle."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -68,7 +68,7 @@
 		"wine" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/absinthe
+/obj/item/reagent_container/food/drinks/galley/bottle/absinthe
 	name = "extra-strong absinthe"
 	desc = "A strong alcoholic drink brewed and distributed by"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -78,7 +78,7 @@
 		"absinthe" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/vermouth
+/obj/item/reagent_container/food/drinks/galley/bottle/vermouth
 	name = "Goldeneye vermouth"
 	desc = "Sweet, sweet dryness~"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -88,7 +88,7 @@
 		"vermouth" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/gin
+/obj/item/reagent_container/food/drinks/galley/bottle/gin
 	name = "Griffeater gin"
 	desc = "A bottle of high quality gin, produced in the New London Space Station."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -98,7 +98,7 @@
 		"gin" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/grenadine
+/obj/item/reagent_container/food/drinks/galley/bottle/grenadine
 	name = "Jester Grenadine"
 	desc = "Contains 0% real cherries!"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -108,7 +108,7 @@
 		"grenadine" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/hcider
+/obj/item/reagent_container/food/drinks/galley/bottle/hcider
 	name = "Jian Hard Cider"
 	desc = "Apple juice for adults."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -118,7 +118,7 @@
 		"hcider" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/amaretto
+/obj/item/reagent_container/food/drinks/galley/bottle/amaretto
 	name = "Luini Amaretto"
 	desc = "A gentle and syrup like drink, tastes of almonds and apricots"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -128,7 +128,7 @@
 		"amaretto" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/ale
+/obj/item/reagent_container/food/drinks/galley/bottle/ale
 	name = "Magm-Ale"
 	desc = "A true dorf's drink of choice."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -138,7 +138,7 @@
 		"ale" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/grappa
+/obj/item/reagent_container/food/drinks/galley/bottle/grappa
 	name = "Phillipes well-aged Grappa"
 	desc = "Bottle of Grappa."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -148,7 +148,7 @@
 		"grappa" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/navy_rum
+/obj/item/reagent_container/food/drinks/galley/bottle/navy_rum
 	name = "Pride of the Union Navy-Strength Rum"
 	desc = "Ironically named, given it's made in Bermuda."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -158,7 +158,7 @@
 		"navy_rum" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/maltliquor
+/obj/item/reagent_container/food/drinks/galley/bottle/maltliquor
 	name = "\improper Rabid Bear malt liquor"
 	desc = "A 40 full of malt liquor. Kicks stronger than, well, a rabid bear."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -168,7 +168,7 @@
 		"maltliquor" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/kahlua
+/obj/item/reagent_container/food/drinks/galley/bottle/kahlua
 	name = "Robert Robust's coffee liqueur"
 	desc = "A widely known, Mexican coffee-flavoured liqueur. In production since 1936, HONK."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -178,7 +178,7 @@
 		"kahlua" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/sake
+/obj/item/reagent_container/food/drinks/galley/bottle/sake
 	name = "Ryo's traditional sake"
 	desc = "Sweet as can be, and burns like fire going down."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -188,7 +188,7 @@
 		"sake" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/beer
+/obj/item/reagent_container/food/drinks/galley/bottle/beer
 	name = "space beer"
 	desc = "Beer. In space."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -198,7 +198,7 @@
 		"beer" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/vodka
+/obj/item/reagent_container/food/drinks/galley/bottle/vodka
 	name = "Tunguska triple distilled"
 	desc = "Aah, vodka. Prime choice of drink AND fuel by Russians worldwide."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -208,7 +208,7 @@
 		"vodka" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/whiskey
+/obj/item/reagent_container/food/drinks/galley/bottle/whiskey
 	name = "Uncle Git's special reserve"
 	desc = "A premium single-malt whiskey, gently matured inside the tunnels of a nuclear shelter. TUNNEL WHISKEY RULES."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -218,7 +218,7 @@
 		"whiskey" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/coconut_rum
+/obj/item/reagent_container/food/drinks/galley/bottle/coconut_rum
 	name = "Breezy Shoals Coconut Rum"
 	desc = "Live the breezy life with Breezy Shoals, made with only the *finest Caribbean rum."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -228,7 +228,7 @@
 		"coconut_rum" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/yuyake
+/obj/item/reagent_container/food/drinks/galley/bottle/yuyake
 	name = "Moonlabor Yūyake"
 	desc = "The distilled essence of disco and flared pants, captured like lightning in a bottle."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -238,7 +238,7 @@
 		"yuyake" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/shochu
+/obj/item/reagent_container/food/drinks/galley/bottle/shochu
 	name = "Shu-Kouba Straight Shochu"
 	desc = "A boozier form of shochu designed for mixing. Comes straight from Mars' Dusty City itself, Shu-Kouba."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -248,7 +248,7 @@
 		"shochu" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/aperitivo
+/obj/item/reagent_container/food/drinks/galley/bottle/aperitivo
 	name = "Camillo Aperitivo Rosso"
 	desc = "The bottle that led to the creation of the modern Camillo Group beverage conglomerate. Despite what you might expect, there's a good chance that whoever makes your favorite liquor is at least in part owned by Camillo."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -258,7 +258,7 @@
 		"aperitivo" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/maraschino
+/obj/item/reagent_container/food/drinks/galley/bottle/maraschino
 	name = "Dalmazia Originale Maraschino Liqueur"
 	desc = "A small note on the back of the bottle instructs all customers who complain about a lack of cherry flavor to direct their concerns to what appears to be a defunct phone number."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -268,7 +268,7 @@
 		"maraschino" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/beer
+/obj/item/reagent_container/food/drinks/galley/can/beer
 	name = "space beer"
 	desc = "Canned beer. In space."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -278,7 +278,7 @@
 		"beer" = 40,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/beer/rice
+/obj/item/reagent_container/food/drinks/galley/can/beer/rice
 	name = "rice beer"
 	desc = "A light, rice-based lagered beer popular on Mars. Considered a hate crime against Bavarians under the Reinheitsgebot Act of 1516."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -288,14 +288,14 @@
 		"rice_beer" = 40,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/ice
+/obj/item/reagent_container/food/drinks/galley/ice
 	name = "ice cup"
 	desc = "Careful, cold ice, do not chew."
 	icon = 'icons/obj/drinks/drinks.dmi'
 	icon_state = "icecup"
 	volume = 50
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/juice/limejuice
+/obj/item/reagent_container/food/drinks/galley/bottle/juice/limejuice
 	name = "lime juice"
 	desc = "Sweet-sour goodness."
 	icon = 'icons/obj/drinks/boxes.dmi'
@@ -305,7 +305,7 @@
 		"limejuice" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/juice/menthol
+/obj/item/reagent_container/food/drinks/galley/bottle/juice/menthol
 	name = "menthol"
 	desc = "Tastes naturally minty, and imparts a very mild numbing sensation."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -315,7 +315,7 @@
 		"mintextract" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/juice/cream
+/obj/item/reagent_container/food/drinks/galley/bottle/juice/cream
 	name = "milk cream"
 	desc = "It's cream. Made from milk. What else did you think you'd find in there?"
 	icon = 'icons/obj/drinks/boxes.dmi'
@@ -325,7 +325,7 @@
 		"cream" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/juice/orangejuice
+/obj/item/reagent_container/food/drinks/galley/bottle/juice/orangejuice
 	name = "orange juice"
 	desc = "Full of vitamins and deliciousness!"
 	icon = 'icons/obj/drinks/boxes.dmi'
@@ -335,7 +335,7 @@
 		"orangejuice" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/juice/tomatojuice
+/obj/item/reagent_container/food/drinks/galley/bottle/juice/tomatojuice
 	name = "tomato juice"
 	desc = "Well, at least it LOOKS like tomato juice. You can't tell with all that redness."
 	icon = 'icons/obj/drinks/boxes.dmi'
@@ -345,7 +345,7 @@
 		"tomatojuice" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/sodawater
+/obj/item/reagent_container/food/drinks/galley/can/sodawater
 	name = "soda water"
 	desc = "A can of soda water. Why not make a scotch and soda?"
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -355,7 +355,7 @@
 		"sodawater" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/sol_dry
+/obj/item/reagent_container/food/drinks/galley/can/sol_dry
 	name = "Sol Dry"
 	desc = "Maybe this will help your tummy feel better. Maybe not."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -365,7 +365,7 @@
 		"sol_dry" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/cola
+/obj/item/reagent_container/food/drinks/galley/can/cola
 	name = "Space Cola"
 	desc = "Cola. in space."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -375,7 +375,7 @@
 		"cola" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/tonic
+/obj/item/reagent_container/food/drinks/galley/can/tonic
 	name = "T-Borg's tonic water"
 	desc = "Quinine tastes funny, but at least it'll keep that Space Malaria away."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -385,7 +385,7 @@
 		"tonic" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/hakka_mate
+/obj/item/reagent_container/food/drinks/galley/bottle/hakka_mate
 	name = "Hakka-Mate"
 	desc = "Hakka-Mate: it's an acquired taste."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -395,7 +395,7 @@
 		"hakka_mate" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/melon_soda
+/obj/item/reagent_container/food/drinks/galley/can/melon_soda
 	name = "Kansumi Melon Soda"
 	desc = "Japan's favourite melon soda, now available in can form!"
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -405,42 +405,42 @@
 		"melon_soda" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/glass
+/obj/item/reagent_container/food/drinks/galley/glass
 	name = "drinking glass"
 	desc = "Your standard drinking glass."
 	icon = 'icons/obj/drinks/drinks.dmi'
 	icon_state = "glass_empty"
 	volume = 50
 
-/obj/item/reagent_container/food/drinks/bastion/shotglass
+/obj/item/reagent_container/food/drinks/galley/shotglass
 	name = "shot glass"
 	desc = "A shot glass - the universal symbol for bad decisions."
 	icon = 'icons/obj/drinks/shot_glasses.dmi'
 	icon_state = "shotglass"
 	volume = 15
 
-/obj/item/reagent_container/food/drinks/bastion/flask
+/obj/item/reagent_container/food/drinks/galley/flask
 	name = "flask"
 	desc = "Every good spaceman knows it's a good idea to bring along a couple of pints of whiskey wherever they go."
 	icon = 'icons/obj/drinks/bottles.dmi'
 	icon_state = "flask"
 	volume = 60
 
-/obj/item/reagent_container/food/drinks/bastion/bottle
+/obj/item/reagent_container/food/drinks/galley/bottle
 	name = "glass bottle"
 	desc = "This blank bottle is unyieldingly anonymous, offering no clues to its contents."
 	icon = 'icons/obj/drinks/bottles.dmi'
 	icon_state = "glassbottle"
 	volume = 100
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/small
+/obj/item/reagent_container/food/drinks/galley/bottle/small
 	name = "small glass bottle"
 	desc = "This blank bottle is unyieldingly anonymous, offering no clues to its contents."
 	icon = 'icons/obj/drinks/bottles.dmi'
 	icon_state = "glassbottlesmall"
 	volume = 50
 
-/obj/item/reagent_container/food/drinks/bastion/mug/tea
+/obj/item/reagent_container/food/drinks/galley/mug/tea
 	name = "Duke Purple tea"
 	desc = "An insult to Duke Purple is an insult to the Space Queen! Any proper gentleman will fight you, if you sully this tea."
 	icon = 'icons/obj/drinks/coffee.dmi'
@@ -450,7 +450,7 @@
 		"tea" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/fernet
+/obj/item/reagent_container/food/drinks/galley/bottle/fernet
 	name = "Fernet Bronca"
 	desc = "A bottle of pure Fernet Bronca, produced in Cordoba Space Station"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -460,7 +460,7 @@
 		"fernet" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/herbal_liqueur
+/obj/item/reagent_container/food/drinks/galley/bottle/herbal_liqueur
 	name = "Bellarmine D.O.P Herbal Liqueur"
 	desc = "An almost millenia old herbal liqueur made from a secret recipe passed down over generations of monks. It's not great to know that the herbs and spices used in this are a better-kept secret than the codes to Nanotrasen's nuclear arsenal."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -470,7 +470,7 @@
 		"herbal_liqueur" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/champagne
+/obj/item/reagent_container/food/drinks/galley/bottle/champagne
 	name = "Eau d' Dandy Brut Champagne"
 	desc = "Finely sourced from only the most pretentious French vineyards."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -480,7 +480,7 @@
 		"champagne" = 100,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/trappist
+/obj/item/reagent_container/food/drinks/galley/bottle/trappist
 	name = "Mont de Requin Trappistes Bleu"
 	desc = "Brewed in space-Belgium. Fancy!"
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -490,7 +490,7 @@
 		"trappist" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/bitters
+/obj/item/reagent_container/food/drinks/galley/bottle/bitters
 	name = "Andromeda Bitters"
 	desc = "An aromatic addition to any drink. Made in New Trinidad, now and forever."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -500,7 +500,7 @@
 		"bitters" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/space_mountain_wind
+/obj/item/reagent_container/food/drinks/galley/can/space_mountain_wind
 	name = "Space Mountain Wind"
 	desc = "Blows right through you like a space wind."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -510,7 +510,7 @@
 		"spacemountainwind" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/dr_gibb
+/obj/item/reagent_container/food/drinks/galley/can/dr_gibb
 	name = "Dr. Gibb"
 	desc = "A delicious mixture of 42 different flavors."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -520,7 +520,7 @@
 		"dr_gibb" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/starkist
+/obj/item/reagent_container/food/drinks/galley/can/starkist
 	name = "Star-kist"
 	desc = "The taste of a star in liquid form. And, a bit of tuna...?"
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -531,7 +531,7 @@
 		"orangejuice" = 15,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/space_up
+/obj/item/reagent_container/food/drinks/galley/can/space_up
 	name = "Space-Up!"
 	desc = "Tastes like a hull breach in your mouth."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -541,7 +541,7 @@
 		"space_up" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/pwr_game
+/obj/item/reagent_container/food/drinks/galley/can/pwr_game
 	name = "Pwr Game"
 	desc = "The only drink with the PWR that true gamers crave. When a gamer talks about gamerfuel, this is what they're literally referring to."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -551,7 +551,7 @@
 		"pwr_game" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/lemon_lime
+/obj/item/reagent_container/food/drinks/galley/can/lemon_lime
 	name = "orange soda"
 	desc = "You wanted ORANGE. It gave you Lemon Lime."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -561,7 +561,7 @@
 		"lemon_lime" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/waterbottle
+/obj/item/reagent_container/food/drinks/galley/waterbottle
 	name = "bottle of water"
 	desc = "A bottle of water filled at an old Earth bottling facility."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -572,7 +572,7 @@
 		"fluorine" = 0.5,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/mushi_kombucha
+/obj/item/reagent_container/food/drinks/galley/bottle/mushi_kombucha
 	name = "Solzara Brewing Company Mushi Kombucha"
 	desc = "Best drunk over ice to savour the mushroomy flavour."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -582,7 +582,7 @@
 		"mushi_kombucha" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/volt_energy
+/obj/item/reagent_container/food/drinks/galley/can/volt_energy
 	name = "24-Volt Energy"
 	desc = "Recharge, with 24-Volt Energy!"
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -592,7 +592,7 @@
 		"volt_energy" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/thirteenloko
+/obj/item/reagent_container/food/drinks/galley/can/thirteenloko
 	name = "Thirteen Loko"
 	desc = "The CMO has advised crew members that consumption of Thirteen Loko may result in seizures, blindness, drunkenness, or even death. Please Drink Responsibly."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -602,7 +602,7 @@
 		"thirteenloko" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/shamblers
+/obj/item/reagent_container/food/drinks/galley/can/shamblers
 	name = "Shambler's juice"
 	desc = "~Shake me up some of that Shambler's Juice!~"
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -612,7 +612,7 @@
 		"shamblers" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/wellcheers
+/obj/item/reagent_container/food/drinks/galley/can/wellcheers
 	name = "Wellcheers Juice"
 	desc = "A strange purple drink, smelling of saltwater. Somewhere in the distance, you hear seagulls."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -622,7 +622,7 @@
 		"wellcheers" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/glass/filled/nuka_cola
+/obj/item/reagent_container/food/drinks/galley/glass/filled/nuka_cola
 	name = "Nuka Cola"
 	desc = "Your standard drinking glass."
 	icon = 'icons/obj/drinks/drinks.dmi'
@@ -632,14 +632,14 @@
 		"nuka_cola" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/glass/filled/sunset_sarsaparilla
+/obj/item/reagent_container/food/drinks/galley/glass/filled/sunset_sarsaparilla
 	name = "drinking glass"
 	desc = "Your standard drinking glass."
 	icon = 'icons/obj/drinks/drinks.dmi'
 	icon_state = "glass_empty"
 	volume = 50
 
-/obj/item/reagent_container/food/drinks/bastion/can/air
+/obj/item/reagent_container/food/drinks/galley/can/air
 	name = "canned air"
 	desc = "There is no air shortage. Do not drink."
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -650,7 +650,7 @@
 		"oxygen" = 6,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/monkey_energy
+/obj/item/reagent_container/food/drinks/galley/can/monkey_energy
 	name = "Monkey Energy"
 	desc = "Unleash the ape!"
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -660,7 +660,7 @@
 		"monkey_energy" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/can/grey_bull
+/obj/item/reagent_container/food/drinks/galley/can/grey_bull
 	name = "Grey Bull"
 	desc = "Grey Bull, it gives you gloves!"
 	icon = 'icons/obj/drinks/soda.dmi'
@@ -670,7 +670,7 @@
 		"grey_bull" = 20,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/bottle/rootbeer
+/obj/item/reagent_container/food/drinks/galley/bottle/rootbeer
 	name = "Two-Time root beer"
 	desc = "A popular, old-fashioned brand of root beer, known for its extremely sugary formula. Might make you want a nap afterwards."
 	icon = 'icons/obj/drinks/bottles.dmi'
@@ -680,7 +680,7 @@
 		"rootbeer" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/dry_ramen
+/obj/item/reagent_container/food/drinks/galley/dry_ramen
 	name = "cup ramen"
 	desc = "Just add 5ml of water, self heats! A taste that reminds you of your school years. Now new with salty flavour!"
 	icon = 'icons/obj/drinks/drinks.dmi'
@@ -691,7 +691,7 @@
 		"sodiumchloride" = 3,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/coffee
+/obj/item/reagent_container/food/drinks/galley/coffee
 	name = "robust coffee"
 	desc = "Careful, the beverage you're about to enjoy is extremely hot."
 	icon = 'icons/obj/drinks/coffee.dmi'
@@ -701,7 +701,7 @@
 		"coffee" = 30,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/mug/coco
+/obj/item/reagent_container/food/drinks/galley/mug/coco
 	name = "Dutch hot coco"
 	desc = "Made in Space South America."
 	icon = 'icons/obj/drinks/coffee.dmi'
@@ -712,7 +712,7 @@
 		"sugar" = 5,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/mug/britcup/bogril
+/obj/item/reagent_container/food/drinks/galley/mug/britcup/bogril
 	name = "Bogril"
 	desc = "A piping hot meaty drink, reminiscent of broth."
 	icon = 'icons/obj/drinks/coffee.dmi'
@@ -731,14 +731,14 @@
 	name = "glass"
 	volume = 50
 
-/obj/item/reagent_container/food/drinks/bastion/ice/prison
+/obj/item/reagent_container/food/drinks/galley/ice/prison
 	name = "dirty ice cup"
 	desc = "Either Nanotrasen's water supply is contaminated, or this machine actually vends lemon, chocolate, and cherry snow cones."
 	icon = 'icons/obj/drinks/drinks.dmi'
 	icon_state = "icecup"
 	volume = 50
 
-/obj/item/reagent_container/food/drinks/bastion/glass/filled/soda
+/obj/item/reagent_container/food/drinks/galley/glass/filled/soda
 	name = "Soda Water"
 	desc = "Your standard drinking glass."
 	icon = 'icons/obj/drinks/drinks.dmi'
@@ -748,7 +748,7 @@
 		"sodawater" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/glass/filled/cola
+/obj/item/reagent_container/food/drinks/galley/glass/filled/cola
 	name = "Space Cola"
 	desc = "Your standard drinking glass."
 	icon = 'icons/obj/drinks/drinks.dmi'
@@ -758,7 +758,7 @@
 		"cola" = 50,
 	)
 
-/obj/item/reagent_container/food/drinks/bastion/glass/filled/space_bola
+/obj/item/reagent_container/food/drinks/galley/glass/filled/space_bola
 	name = "Space Bola"
 	desc = "Your standard drinking glass."
 	icon = 'icons/obj/drinks/drinks.dmi'

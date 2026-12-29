@@ -104,7 +104,7 @@ GLOBAL_LIST_INIT(cookbook_basics, list(
 	for(var/input_type in inputs)
 		recipes |= inputs[input_type]
 	var/list/body = list("<h1 id='processor'>Food Processor</h1>Put the food in, then use the processor to run it.<ul>")
-	for(var/datum/bastion_processor_recipe/recipe as anything in recipes)
+	for(var/datum/galley_processor_recipe/recipe as anything in recipes)
 		if(!recipe.output)
 			continue
 		var/amount = max(1, recipe.food_multiplier)

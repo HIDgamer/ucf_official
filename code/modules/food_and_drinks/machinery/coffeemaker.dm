@@ -43,7 +43,7 @@
 	has_lid = FALSE
 
 /// Packets for the coffee
-/obj/item/reagent_container/food/condiment/bastion/sugar_packet
+/obj/item/reagent_container/food/condiment/galley/sugar_packet
 	name = "sugar packet"
 	desc = "Contains 5u of sugar."
 	icon_state = "generic_condiment"
@@ -52,7 +52,7 @@
 	volume = 5
 	w_class = SIZE_TINY
 
-/obj/item/reagent_container/food/condiment/bastion/creamer_packet
+/obj/item/reagent_container/food/condiment/galley/creamer_packet
 	name = "creamer packet"
 	desc = "Contains 5u of creamer."
 	icon_state = "generic_condiment"
@@ -61,7 +61,7 @@
 	volume = 5
 	w_class = SIZE_TINY
 
-/obj/item/reagent_container/food/condiment/bastion/sweetener_packet
+/obj/item/reagent_container/food/condiment/galley/sweetener_packet
 	name = "sweetener packet"
 	desc = "Contains 5u of sweetener."
 	icon_state = "generic_condiment"
@@ -193,13 +193,13 @@
 			user.put_in_hands(new /obj/item/reagent_container/food/drinks/coffeecup(get_turf(src)))
 		if("sugar")
 			sugar_packs--
-			user.put_in_hands(new /obj/item/reagent_container/food/condiment/bastion/sugar_packet(get_turf(src)))
+			user.put_in_hands(new /obj/item/reagent_container/food/condiment/galley/sugar_packet(get_turf(src)))
 		if("sweetener")
 			sweetener_packs--
-			user.put_in_hands(new /obj/item/reagent_container/food/condiment/bastion/sweetener_packet(get_turf(src)))
+			user.put_in_hands(new /obj/item/reagent_container/food/condiment/galley/sweetener_packet(get_turf(src)))
 		if("creamer")
 			creamer_packs--
-			user.put_in_hands(new /obj/item/reagent_container/food/condiment/bastion/creamer_packet(get_turf(src)))
+			user.put_in_hands(new /obj/item/reagent_container/food/condiment/galley/creamer_packet(get_turf(src)))
 
 /obj/structure/machinery/coffeemaker/proc/can_brew(mob/user)
 	if(!cartridge)

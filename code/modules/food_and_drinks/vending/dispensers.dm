@@ -1,5 +1,5 @@
-/// Bastion's bar dispensers, same machines with the Bastion sprites and drinks lists
-/obj/structure/machinery/chem_dispenser/soda/bastion
+/// Galley bar dispensers, the same machines with their own sprites and drinks lists
+/obj/structure/machinery/chem_dispenser/soda/galley
 	name = "soda dispenser"
 	desc = "Contains a large reservoir of soft drinks."
 	icon = 'icons/obj/medical/chemical.dmi'
@@ -37,7 +37,7 @@
 		"mindbreaker",
 	)
 
-/obj/structure/machinery/chem_dispenser/soda/bastion/beer
+/obj/structure/machinery/chem_dispenser/soda/galley/beer
 	name = "booze dispenser"
 	desc = "Contains a large reservoir of the good stuff."
 	icon_state = "booze_dispenser"

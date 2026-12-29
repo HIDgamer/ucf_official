@@ -1,4 +1,4 @@
-/// Bastion food, a data driven layer over the classic snack code
+/// Food, a data driven layer over the classic snack code
 /obj/item/food
 	parent_type = /obj/item/reagent_container/food/snacks
 	name = "food"
@@ -7,8 +7,8 @@
 	icon_state = null
 	w_class = SIZE_SMALL
 	item_icons = list(
-		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/items/bastion_food_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/items/bastion_food_righthand.dmi',
+		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/items/galley_food_lefthand.dmi',
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/items/galley_food_righthand.dmi',
 	)
 	/// Reagent ids and amounts this food starts with
 	var/list/food_reagents
@@ -106,7 +106,7 @@
 		if(TOOL_KNIFE)
 			return tool.sharp == IS_SHARP_ITEM_ACCURATE || tool.sharp == IS_SHARP_ITEM_BIG || istype(tool, /obj/item/tool/kitchen/pizzacutter)
 		if(TOOL_ROLLINGPIN)
-			return istype(tool, /obj/item/tool/kitchen/rollingpin) || istype(tool, /obj/item/bastion_kitchen/rollingpin)
+			return istype(tool, /obj/item/tool/kitchen/rollingpin) || istype(tool, /obj/item/galley_kitchen/rollingpin)
 		if(TOOL_SAW)
 			return istype(tool, /obj/item/tool/surgery/circular_saw)
 		if(TOOL_SCALPEL)

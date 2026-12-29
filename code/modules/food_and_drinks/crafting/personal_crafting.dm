@@ -325,7 +325,7 @@
 		if(basic[1])
 			insert_item(basic[1])
 	for(var/input_type in get_food_processor_inputs())
-		var/datum/bastion_processor_recipe/recipe = get_food_processor_inputs()[input_type]
+		var/datum/galley_processor_recipe/recipe = get_food_processor_inputs()[input_type]
 		if(recipe.output)
 			insert_item(recipe.output)
 	return ..()

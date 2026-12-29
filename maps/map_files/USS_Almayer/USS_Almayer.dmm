@@ -984,6 +984,21 @@
 /obj/structure/sign/banners/united_americas_flag,
 /turf/closed/wall/almayer,
 /area/almayer/squads/req)
+"acD" = (
+/obj/structure/machinery/vending/wardrobe/engineering,
+/turf/open/floor/almayer/orange/west,
+/area/almayer/engineering/upper_engineering/port)
+"acE" = (
+/obj/structure/pipes/standard/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/machinery/vending/wardrobe/research,
+/turf/open/floor/almayer/sterile_green_side,
+/area/almayer/medical/medical_science)
+"acF" = (
+/obj/structure/machinery/vending/wardrobe/security,
+/turf/open/floor/almayer,
+/area/almayer/shipboard/brig/general_equipment)
 "acI" = (
 /obj/structure/desertdam/decals/road_edge{
 	pixel_x = -12
@@ -10159,6 +10174,7 @@
 	dir = 8;
 	icon_state = "pipe-y"
 	},
+/obj/structure/machinery/vending/wardrobe/requisitions,
 /turf/open/floor/almayer/plating_striped/northeast,
 /area/almayer/squads/req)
 "bmD" = (
@@ -10371,7 +10387,7 @@
 	pixel_y = 10
 	},
 /obj/item/clothing/mask/cigarette,
-/obj/item/bastion_kitchen/knife/butcher,
+/obj/item/galley_kitchen/knife/butcher,
 /turf/open/floor/prison/kitchen,
 /area/almayer/living/briefing)
 "bop" = (
@@ -40682,7 +40698,7 @@
 /obj/effect/decal/warning_stripes{
 	icon_state = "cargo"
 	},
-/obj/structure/machinery/bastion_processor,
+/obj/structure/machinery/galley_processor,
 /turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
 "lJG" = (
@@ -46451,7 +46467,7 @@
 	dir = 8
 	},
 /obj/structure/surface/table/reinforced/prison,
-/obj/structure/machinery/bastion_microwave,
+/obj/structure/machinery/galley_microwave,
 /turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
 "nVm" = (
@@ -46899,6 +46915,7 @@
 	dir = 8;
 	name = "ship-grade camera"
 	},
+/obj/structure/machinery/vending/wardrobe/civilian,
 /turf/open/floor/almayer/dark_sterile,
 /area/almayer/engineering/laundry)
 "odN" = (
@@ -59826,8 +59843,8 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
-/obj/item/bastion_kitchen/rollingpin,
-/obj/item/bastion_kitchen/rollingpin{
+/obj/item/galley_kitchen/rollingpin,
+/obj/item/galley_kitchen/rollingpin{
 	pixel_x = -3;
 	pixel_y = 7
 	},
@@ -66796,6 +66813,7 @@
 /obj/structure/pipes/standard/simple/hidden/supply{
 	dir = 4
 	},
+/obj/structure/machinery/vending/wardrobe/medical,
 /turf/open/floor/almayer/sterile_green_side,
 /area/almayer/medical/hydroponics)
 "vDd" = (
@@ -68429,6 +68447,7 @@
 /obj/structure/machinery/light{
 	dir = 8
 	},
+/obj/structure/machinery/vending/wardrobe/mess,
 /turf/open/floor/almayer,
 /area/almayer/living/briefing)
 "wgO" = (
@@ -73767,7 +73786,7 @@
 	dir = 4
 	},
 /obj/structure/surface/table/reinforced/prison,
-/obj/structure/machinery/bastion_grinder,
+/obj/structure/machinery/galley_grinder,
 /turf/open/floor/almayer/plate,
 /area/almayer/living/briefing)
 "ylh" = (
@@ -86414,7 +86433,7 @@ cQv
 xLl
 bEv
 kde
-ajj
+acF
 tuk
 cQv
 kYU
@@ -104095,7 +104114,7 @@ xXr
 vOy
 niL
 kXw
-pxo
+acE
 sqf
 rSW
 dYl
@@ -123181,7 +123200,7 @@ knU
 oOZ
 doX
 jWh
-xXa
+acD
 xXa
 xXa
 xXa

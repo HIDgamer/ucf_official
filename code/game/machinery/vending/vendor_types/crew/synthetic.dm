@@ -429,7 +429,7 @@ GLOBAL_LIST_INIT(cm_vending_clothing_synth_snowflake, list(
 /obj/structure/machinery/cm_vending/clothing/synth/snowflake/get_listed_products(mob/user)
 	var/static/list/all_products
 	if(!all_products)
-		all_products = GLOB.cm_vending_clothing_synth_snowflake + GLOB.cm_vending_clothing_bastion_synth
+		all_products = GLOB.cm_vending_clothing_synth_snowflake + GLOB.cm_vending_clothing_synth_wardrobe
 	return all_products
 
 

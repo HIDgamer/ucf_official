@@ -1,7 +1,7 @@
 GLOBAL_LIST_EMPTY(food_processor_inputs)
 
 /// What a food processor turns one thing into
-/datum/bastion_processor_recipe
+/datum/galley_processor_recipe
 	var/input
 	var/list/blacklist
 	var/output
@@ -11,8 +11,8 @@ GLOBAL_LIST_EMPTY(food_processor_inputs)
 /proc/get_food_processor_inputs()
 	if(length(GLOB.food_processor_inputs))
 		return GLOB.food_processor_inputs
-	for(var/path in subtypesof(/datum/bastion_processor_recipe))
-		var/datum/bastion_processor_recipe/recipe = new path
+	for(var/path in subtypesof(/datum/galley_processor_recipe))
+		var/datum/galley_processor_recipe/recipe = new path
 		if(!recipe.input)
 			qdel(recipe)
 			continue
@@ -24,7 +24,7 @@ GLOBAL_LIST_EMPTY(food_processor_inputs)
 	return GLOB.food_processor_inputs
 
 /// A food processor, whole food goes in and the processed food comes out
-/obj/structure/machinery/bastion_processor
+/obj/structure/machinery/galley_processor
 	name = "food processor"
 	desc = "An industrial grinder used to process meat and other foods. Keep hands clear of intake area while operating."
 	icon = 'icons/obj/kitchen.dmi'
@@ -39,12 +39,12 @@ GLOBAL_LIST_EMPTY(food_processor_inputs)
 	var/max_items = 10
 	var/list/processor_contents = list()
 
-/obj/structure/machinery/bastion_processor/get_examine_text(mob/user)
+/obj/structure/machinery/galley_processor/get_examine_text(mob/user)
 	. = ..()
 	if(length(processor_contents))
 		. += SPAN_NOTICE("It holds [english_list(processor_contents)].")
 
-/obj/structure/machinery/bastion_processor/attackby(obj/item/item, mob/user)
+/obj/structure/machinery/galley_processor/attackby(obj/item/item, mob/user)
 	if(HAS_TRAIT(item, TRAIT_TOOL_WRENCH))
 		return ..()
 	if(processing)
@@ -61,7 +61,7 @@ GLOBAL_LIST_EMPTY(food_processor_inputs)
 		user.visible_message(SPAN_NOTICE("[user] puts \the [item] into \the [src]."), SPAN_NOTICE("You put \the [item] into \the [src]."))
 	return TRUE
 
-/obj/structure/machinery/bastion_processor/attack_hand(mob/user)
+/obj/structure/machinery/galley_processor/attack_hand(mob/user)
 	if(processing || user.is_mob_incapacitated() || !Adjacent(user))
 		return
 	var/list/options = list()
@@ -82,24 +82,24 @@ GLOBAL_LIST_EMPTY(food_processor_inputs)
 		processor_contents -= choice
 		user.put_in_hands(choice)
 
-/obj/structure/machinery/bastion_processor/proc/start_processing_food(mob/user)
+/obj/structure/machinery/galley_processor/proc/start_processing_food(mob/user)
 	processing = TRUE
 	icon_state = "processor1"
 	playsound(src, 'sound/machines/blender.ogg', 50, 1)
 	var/total_time = 0
 	for(var/obj/item/item as anything in processor_contents)
-		var/datum/bastion_processor_recipe/recipe = get_food_processor_inputs()[item.type]
+		var/datum/galley_processor_recipe/recipe = get_food_processor_inputs()[item.type]
 		if(recipe)
 			total_time = max(total_time, recipe.time)
 	addtimer(CALLBACK(src, PROC_REF(finish_processing)), max(total_time, 10))
 
-/obj/structure/machinery/bastion_processor/proc/finish_processing()
+/obj/structure/machinery/galley_processor/proc/finish_processing()
 	processing = FALSE
 	icon_state = "processor"
 	if(QDELETED(src))
 		return
 	for(var/obj/item/item as anything in processor_contents.Copy())
-		var/datum/bastion_processor_recipe/recipe = get_food_processor_inputs()[item.type]
+		var/datum/galley_processor_recipe/recipe = get_food_processor_inputs()[item.type]
 		processor_contents -= item
 		if(recipe?.output)
 			var/amount = max(1, recipe.food_multiplier)
@@ -111,7 +111,7 @@ GLOBAL_LIST_EMPTY(food_processor_inputs)
 	visible_message(SPAN_NOTICE("\The [src] finishes processing."))
 	playsound(src, 'sound/machines/ding.ogg', 25, 1)
 
-/obj/structure/machinery/bastion_processor/Destroy()
+/obj/structure/machinery/galley_processor/Destroy()
 	for(var/obj/item/item as anything in processor_contents)
 		item.forceMove(get_turf(src))
 	processor_contents.Cut()
@@ -142,7 +142,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 ))
 
 /// The all in one grinder, grinds and juices food into a beaker
-/obj/structure/machinery/bastion_grinder
+/obj/structure/machinery/galley_grinder
 	name = "\improper All-In-One Grinder"
 	desc = "From BlenderTech. Will It Blend? Let's test it out!"
 	icon = 'icons/obj/kitchen.dmi'
@@ -158,23 +158,23 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 	var/limit = 10
 	var/list/holding_items = list()
 
-/obj/structure/machinery/bastion_grinder/Initialize()
+/obj/structure/machinery/galley_grinder/Initialize()
 	. = ..()
 	beaker = new /obj/item/reagent_container/glass/beaker/large(src)
 	update_icon()
 
-/obj/structure/machinery/bastion_grinder/Destroy()
+/obj/structure/machinery/galley_grinder/Destroy()
 	QDEL_NULL(beaker)
 	for(var/obj/item/item as anything in holding_items)
 		item.forceMove(get_turf(src))
 	holding_items.Cut()
 	return ..()
 
-/obj/structure/machinery/bastion_grinder/update_icon()
+/obj/structure/machinery/galley_grinder/update_icon()
 	icon_state = "juicer[beaker ? 1 : 0]"
 
 /// What an item turns into when ground, as an assoc list of reagent ids and amounts
-/obj/structure/machinery/bastion_grinder/proc/get_grind_results(obj/item/item)
+/obj/structure/machinery/galley_grinder/proc/get_grind_results(obj/item/item)
 	var/list/results = list()
 	var/known = GLOB.blender_grind_results[item.type]
 	if(known)
@@ -185,7 +185,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 			results[reagent_id] = food_item.grind_results[reagent_id] || 5
 	return results
 
-/obj/structure/machinery/bastion_grinder/proc/get_juice_results(obj/item/item)
+/obj/structure/machinery/galley_grinder/proc/get_juice_results(obj/item/item)
 	var/list/results = list()
 	var/known = GLOB.blender_juice_results[item.type]
 	if(known)
@@ -196,7 +196,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 			results[reagent_id] = food_item.juice_results[reagent_id] || 5
 	return results
 
-/obj/structure/machinery/bastion_grinder/attackby(obj/item/item, mob/user)
+/obj/structure/machinery/galley_grinder/attackby(obj/item/item, mob/user)
 	if(HAS_TRAIT(item, TRAIT_TOOL_WRENCH))
 		return ..()
 	if(operating)
@@ -222,7 +222,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		to_chat(user, SPAN_NOTICE("You add \the [item] to \the [src]."))
 	return TRUE
 
-/obj/structure/machinery/bastion_grinder/attack_hand(mob/user)
+/obj/structure/machinery/galley_grinder/attack_hand(mob/user)
 	if(operating || user.is_mob_incapacitated() || !Adjacent(user))
 		return
 	var/list/options = list()
@@ -248,7 +248,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		if("mix")
 			mix()
 
-/obj/structure/machinery/bastion_grinder/proc/eject(mob/user)
+/obj/structure/machinery/galley_grinder/proc/eject(mob/user)
 	for(var/obj/item/item as anything in holding_items)
 		item.forceMove(get_turf(src))
 	holding_items.Cut()
@@ -257,15 +257,15 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		beaker = null
 	update_icon()
 
-/obj/structure/machinery/bastion_grinder/proc/operate_for(time, juicing = FALSE)
+/obj/structure/machinery/galley_grinder/proc/operate_for(time, juicing = FALSE)
 	operating = TRUE
 	playsound(src, juicing ? 'sound/machines/juicer.ogg' : 'sound/machines/blender.ogg', 50, 1)
 	addtimer(CALLBACK(src, PROC_REF(stop_operating)), time)
 
-/obj/structure/machinery/bastion_grinder/proc/stop_operating()
+/obj/structure/machinery/galley_grinder/proc/stop_operating()
 	operating = FALSE
 
-/obj/structure/machinery/bastion_grinder/proc/grind()
+/obj/structure/machinery/galley_grinder/proc/grind()
 	if(!beaker || beaker.reagents.total_volume >= beaker.reagents.maximum_volume)
 		return
 	operate_for(6 SECONDS)
@@ -282,7 +282,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		holding_items -= item
 		qdel(item)
 
-/obj/structure/machinery/bastion_grinder/proc/juice()
+/obj/structure/machinery/galley_grinder/proc/juice()
 	if(!beaker || beaker.reagents.total_volume >= beaker.reagents.maximum_volume)
 		return
 	operate_for(5 SECONDS, TRUE)
@@ -297,13 +297,13 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		holding_items -= item
 		qdel(item)
 
-/obj/structure/machinery/bastion_grinder/proc/mix()
+/obj/structure/machinery/galley_grinder/proc/mix()
 	if(!beaker)
 		return
 	operate_for(5 SECONDS, TRUE)
 	addtimer(CALLBACK(src, PROC_REF(mix_complete)), 5 SECONDS)
 
-/obj/structure/machinery/bastion_grinder/proc/mix_complete()
+/obj/structure/machinery/galley_grinder/proc/mix_complete()
 	if(QDELETED(src) || !beaker?.reagents.total_volume)
 		return
 	var/butter_amount = floor(beaker.reagents.get_reagent_amount("milk") / 25)
@@ -317,7 +317,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		beaker.reagents.add_reagent("mayonnaise", egg_amount)
 
 /// A microwave, food goes in and comes out heated or ruined
-/obj/structure/machinery/bastion_microwave
+/obj/structure/machinery/galley_microwave
 	name = "microwave oven"
 	desc = "Cooks and boils things. Not for putting metal in."
 	icon = 'icons/obj/machines/microwave.dmi'
@@ -333,17 +333,17 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 	var/max_items = 8
 	var/list/microwave_contents = list()
 
-/obj/structure/machinery/bastion_microwave/Initialize()
+/obj/structure/machinery/galley_microwave/Initialize()
 	. = ..()
 	update_icon()
 
-/obj/structure/machinery/bastion_microwave/Destroy()
+/obj/structure/machinery/galley_microwave/Destroy()
 	for(var/obj/item/item as anything in microwave_contents)
 		item.forceMove(get_turf(src))
 	microwave_contents.Cut()
 	return ..()
 
-/obj/structure/machinery/bastion_microwave/update_icon()
+/obj/structure/machinery/galley_microwave/update_icon()
 	icon_state = open ? "back_open" : (operating ? "back_on" : "back_off")
 	overlays.Cut()
 	if(!open)
@@ -352,12 +352,12 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 	if(!open)
 		overlays += image(icon, src, "door_handle")
 
-/obj/structure/machinery/bastion_microwave/get_examine_text(mob/user)
+/obj/structure/machinery/galley_microwave/get_examine_text(mob/user)
 	. = ..()
 	if(open && length(microwave_contents))
 		. += SPAN_NOTICE("It holds [english_list(microwave_contents)].")
 
-/obj/structure/machinery/bastion_microwave/attackby(obj/item/item, mob/user)
+/obj/structure/machinery/galley_microwave/attackby(obj/item/item, mob/user)
 	if(HAS_TRAIT(item, TRAIT_TOOL_WRENCH))
 		return ..()
 	if(operating)
@@ -377,7 +377,7 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		to_chat(user, SPAN_NOTICE("You put \the [item] in \the [src]."))
 	return TRUE
 
-/obj/structure/machinery/bastion_microwave/attack_hand(mob/user)
+/obj/structure/machinery/galley_microwave/attack_hand(mob/user)
 	if(operating || user.is_mob_incapacitated() || !Adjacent(user))
 		return
 	var/list/options = list()
@@ -401,13 +401,13 @@ GLOBAL_LIST_INIT(blender_grind_results, list(
 		microwave_contents -= choice
 		user.put_in_hands(choice)
 
-/obj/structure/machinery/bastion_microwave/proc/cook()
+/obj/structure/machinery/galley_microwave/proc/cook()
 	operating = TRUE
 	update_icon()
 	playsound(src, 'sound/machines/click.ogg', 25, 1)
 	addtimer(CALLBACK(src, PROC_REF(finish_cooking)), 10 SECONDS)
 
-/obj/structure/machinery/bastion_microwave/proc/finish_cooking()
+/obj/structure/machinery/galley_microwave/proc/finish_cooking()
 	operating = FALSE
 	if(QDELETED(src))
 		return
