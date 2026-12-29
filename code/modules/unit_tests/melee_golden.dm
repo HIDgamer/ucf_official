@@ -90,9 +90,11 @@
 		vest.armor_melee = armor
 		vest.flags_armor_protection = BODY_FLAG_CHEST
 		target.wear_suit = vest
+	var/obj/limb/chest = target.get_limb("chest")
+	// a hit can strike an organ by chance and halve what the limb takes, which the fixed values leave out
+	chest.internal_organs = null
 	var/obj/item/weapon = make_weapon(force, damtype, sharp, edge)
 	weapon.attack(target, attacker)
-	var/obj/limb/chest = target.get_limb("chest")
 	record("[name] brute", chest.brute_dam)
 	record("[name] burn", chest.burn_dam)
 
