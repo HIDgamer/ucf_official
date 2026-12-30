@@ -594,6 +594,8 @@
 	qdel(leader_panel)
 	leader_panel = null
 	TEST_ASSERT(!QDELETED(own) && !own.panel_ref, "The panel took the leader's own hive console with it")
+	// The hive never gave out this place, so it has none to take back when the drone is deleted
+	leader.hive_pos = NORMAL_XENO
 
 /// Squad templates are made of equipment presets that exist, spawn whole under one leader from the NPC command panel, and the panel does not trust what it is sent
 /datum/unit_test/human_ai_squad_templates

@@ -563,7 +563,7 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 
 	var/delay_left = (last_fired + fire_delay + additional_fire_group_delay) - world.time
 	if(fire_delay_group && delay_left > 0)
-		LAZYSET(user.fire_delay_next_fire, src, world.time + delay_left)
+		LAZYSET(user.fire_delay_next_fire, WEAKREF(src), world.time + delay_left)
 
 	if(slot in list(WEAR_L_HAND, WEAR_R_HAND))
 		dim_rail_light(FALSE)
@@ -610,7 +610,7 @@ As sniper rifles have both and weapon mods can change them as well. ..() deals w
 
 	var/delay_left = (last_fired + fire_delay + additional_fire_group_delay) - world.time
 	if(fire_delay_group && delay_left > 0)
-		LAZYSET(user.fire_delay_next_fire, src, world.time + delay_left)
+		LAZYSET(user.fire_delay_next_fire, WEAKREF(src), world.time + delay_left)
 
 	for(var/obj/item/attachable/stock/smg/collapsible/brace/current_stock in contents) //SMG armbrace folds to stop it getting stuck on people
 		if(current_stock.stock_activated)
@@ -1362,7 +1362,7 @@ and you're good to go.
 		last_fired = world.time
 		var/delay_left = (last_fired + fire_delay + additional_fire_group_delay) - world.time
 		if(fire_delay_group && delay_left > 0)
-			LAZYSET(user.fire_delay_next_fire, src, world.time + delay_left)
+			LAZYSET(user.fire_delay_next_fire, WEAKREF(src), world.time + delay_left)
 	SEND_SIGNAL(user, COMSIG_MOB_FIRED_GUN, src)
 
 	shots_fired++
@@ -1665,7 +1665,7 @@ and you're good to go.
 			last_fired = world.time
 			var/delay_left = (last_fired + fire_delay + additional_fire_group_delay) - world.time
 			if(fire_delay_group && delay_left > 0)
-				LAZYSET(user.fire_delay_next_fire, src, world.time + delay_left)
+				LAZYSET(user.fire_delay_next_fire, WEAKREF(src), world.time + delay_left)
 
 		SEND_SIGNAL(user, COMSIG_MOB_FIRED_GUN, src)
 
@@ -1797,7 +1797,11 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 
 		if(fire_delay_group)
 			for(var/group in fire_delay_group)
-				for(var/obj/item/weapon/gun/cycled_gun in user.fire_delay_next_fire)
+				for(var/datum/weakref/cycled_ref as anything in user.fire_delay_next_fire)
+					var/obj/item/weapon/gun/cycled_gun = cycled_ref?.resolve()
+					if(!cycled_gun)
+						user.fire_delay_next_fire -= cycled_ref
+						continue
 					if(cycled_gun == src)
 						continue
 
@@ -1805,8 +1809,8 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 						if(group != cycled_gun_group)
 							continue
 
-						if(user.fire_delay_next_fire[cycled_gun] < world.time)
-							user.fire_delay_next_fire -= cycled_gun
+						if(user.fire_delay_next_fire[cycled_ref] < world.time)
+							user.fire_delay_next_fire -= cycled_ref
 							continue
 
 						return

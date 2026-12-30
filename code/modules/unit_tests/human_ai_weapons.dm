@@ -4,6 +4,12 @@
 	human.skills.set_skill(SKILL_SPEC_WEAPONS, SKILL_SPEC_ALL)
 	human.skills.set_skill(SKILL_FIREARMS, SKILL_FIREARMS_EXPERT)
 
+/// Deletes the bullets in flight. The ones in chambers belong to their guns, which would keep a deleted one
+/proc/human_ai_test_clear_bullets()
+	for(var/obj/projectile/bullet in world)
+		if(isturf(bullet.loc))
+			qdel(bullet)
+
 /// A magazine, rocket, tank or handful that reloads the gun, made inside the pack
 /proc/human_ai_test_spare_ammo(obj/item/weapon/gun/sample, obj/item/storage/pack)
 	var/datum/human_ai_gun_appraisal/appraisal = get_human_ai_gun_appraisal(sample)
@@ -98,8 +104,7 @@
 		qdel(brain)
 		qdel(human)
 		qdel(gun)
-		for(var/obj/projectile/bullet in world)
-			qdel(bullet)
+		human_ai_test_clear_bullets()
 	TEST_NOTICE(src, "[fired] of [count] guns fired for the brain")
 	TEST_ASSERT(fired >= count * 0.6, "Only [fired] of [count] guns fired")
 	TEST_ASSERT(!length(problems), "[length(problems)] guns threw:\n[problems.Join("\n")]")
@@ -173,8 +178,7 @@
 				problems += "[label]: the refilled gun would not fire, rounds [rounds_before]"
 	qdel(brain)
 	qdel(sample)
-	for(var/obj/projectile/bullet in world)
-		qdel(bullet)
+	human_ai_test_clear_bullets()
 
 /datum/unit_test/human_ai_weapon_handling/Run()
 	var/datum/human_ai_arena/yard = new(list(
@@ -264,8 +268,7 @@
 	detach_human_ai(shooter)
 	qdel(shooter)
 	qdel(dummy)
-	for(var/obj/projectile/bullet in world)
-		qdel(bullet)
+	human_ai_test_clear_bullets()
 
 /datum/unit_test/human_ai_gun_duels/Run()
 	var/datum/human_ai_arena/yard = new(list(

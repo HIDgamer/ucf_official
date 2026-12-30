@@ -284,7 +284,7 @@
 	// the shared scan ran (it's cached for up to AI_HIVE_SCAN_CACHE_INTERVAL), which used to
 	// decrement whichever bucket src is in RIGHT NOW even when the scan itself counted src in a
 	// different one (or not at all yet).
-	var/my_bucket = status["buckets"] ? status["buckets"][src] : null
+	var/my_bucket = status["buckets"] ? status["buckets"][REF(src)] : null
 	if(my_bucket)
 		status[my_bucket] = max(status[my_bucket] - 1, 0)
 	return status

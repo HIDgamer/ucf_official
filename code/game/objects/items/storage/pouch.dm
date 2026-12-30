@@ -1577,6 +1577,7 @@
 	if(!slung)
 		slung = I
 		slung.AddElement(/datum/element/drop_retrieval/pouch_sling, src)
+		RegisterSignal(slung, COMSIG_PARENT_QDELETING, PROC_REF(slung_deleted))
 		if(!prevent_warning)
 			to_chat(user, SPAN_NOTICE("You attach the sling to [I]."))
 	..()
@@ -1591,8 +1592,17 @@
 /obj/item/storage/pouch/sling/proc/unsling()
 	if(!slung)
 		return
+	UnregisterSignal(slung, COMSIG_PARENT_QDELETING)
 	slung.RemoveElement(/datum/element/drop_retrieval/pouch_sling, src)
 	slung = null
+
+/obj/item/storage/pouch/sling/proc/slung_deleted(datum/source)
+	SIGNAL_HANDLER
+	unsling()
+
+/obj/item/storage/pouch/sling/Destroy()
+	unsling()
+	return ..()
 
 /obj/item/storage/pouch/sling/proc/sling_return(mob/living/carbon/human/user)
 	if(!slung || !slung.loc)

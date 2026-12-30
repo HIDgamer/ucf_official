@@ -350,12 +350,9 @@ SUBSYSTEM_DEF(radio)
 	var/f_text = num2text(old_frequency)
 	var/datum/radio_frequency/frequency = frequencies[f_text]
 
+	// The frequency stays when its last listener leaves, radios keep their own reference to it and there are only a few
 	if(frequency)
 		frequency.remove_listener(device)
-
-		if(!length(frequency.devices))
-			qdel(frequency)
-			frequencies -= f_text
 
 	return 1
 

@@ -2317,7 +2317,7 @@ GLOBAL_VAR_INIT(ai_target_candidate_pool_time, 0)
 
 	// True focus-fire - prefer the hive's shared high-priority lead over independently picking our
 	// own nearest candidate below, so a cluster of marines collapses onto one target at a time.
-	var/atom/movable/shared_focus = pilot.hive?.focus_target
+	var/atom/movable/shared_focus = pilot.hive?.focus_target?.resolve()
 	if(shared_focus && shared_focus != movement_giveup_target && world.time - pilot.hive.focus_target_time <= AI_FOCUS_TARGET_WINDOW && is_valid_target(shared_focus) && get_dist(pilot, shared_focus) <= scaled_attack_distance)
 		acquire_target(shared_focus, "focus")
 		return
@@ -2530,7 +2530,7 @@ GLOBAL_VAR_INIT(ai_target_candidate_pool_time, 0)
 	last_seen_turf = seen_turf
 	if(!seen_turf)
 		return
-	last_seen_history += list(list("turf" = seen_turf, "time" = world.time, "target" = seen_target))
+	last_seen_history += list(list("turf" = seen_turf, "time" = world.time, "target" = WEAKREF(seen_target)))
 	if(length(last_seen_history) > AI_XENO_MEMORY_HISTORY_CAP)
 		last_seen_history.Cut(1, 2)
 
@@ -2571,7 +2571,7 @@ GLOBAL_VAR_INIT(ai_target_candidate_pool_time, 0)
 		return
 	if(get_target_priority(target) < AI_FOCUS_TARGET_MIN_PRIORITY)
 		return
-	pilot.hive.focus_target = target
+	pilot.hive.focus_target = WEAKREF(target)
 	pilot.hive.focus_target_time = world.time
 
 /**

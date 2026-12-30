@@ -13,7 +13,7 @@
 	var/list/mob/living/carbon/xenomorph/cached_ai_roster = list()
 	/// world.time cached_ai_roster was last rebuilt.
 	var/cached_ai_roster_time = 0
-	/// Per-target pack-assault scan cache backing get_cached_pack_assault_status() - assoc target -> list("inbound"=,"in_range"=,"engaged"=,"time"=). See that proc's doc comment.
+	/// Per-target pack-assault scan cache backing get_cached_pack_assault_status() - assoc weakref to target -> list("inbound"=,"in_range"=,"engaged"=,"time"=). See that proc's doc comment.
 	var/list/cached_pack_assault_status = list()
 	var/egg_planting_range = 15
 	var/slashing_allowed = XENO_SLASH_ALLOWED //This initial var allows the queen to turn on or off slashing. Slashing off means harm intent does much less damage.
@@ -77,7 +77,7 @@
 	/// world.time frontier_turf was last set/reinforced - purely observational (hive status roster); unlike an alert, banked territory doesn't go stale on its own.
 	var/frontier_turf_time = 0
 	/// True hive-wide focus-fire: the most recent notably-high-priority target any same-hive AI xeno has personally acquired (see acquire_target()'s broadcast_focus_target() call) - other idle/scanning xenos prefer this over independently picking their own nearest candidate (process_target()), so a cluster of marines draws the hive onto one of them at a time instead of one xeno each. Left stale/pointing at a dead or QDELETED target is harmless - process_target() validates it before ever acquiring it.
-	var/atom/movable/focus_target
+	var/datum/weakref/focus_target
 	/// world.time focus_target was last set, so a long-dead lead goes stale (AI_FOCUS_TARGET_WINDOW) instead of the hive fixating on a fight that's long over.
 	var/focus_target_time = 0
 	/// Whoever's actively hitting the Queen/King right now, set by check_retaliation() the instant she/he takes a real hit - lets an engaged daughter fighting something else entirely notice via check_nearby_threats() and break off to defend her/him, not just idle daughters via respond_to_queen_escort().
@@ -345,7 +345,10 @@
 	return cached_ai_roster
 
 /datum/hive_status/proc/get_cached_pack_assault_status(atom/movable/target) as /list
-	var/list/cached_entry = cached_pack_assault_status[target]
+	var/datum/weakref/target_ref = WEAKREF(target)
+	if(!target_ref)
+		return list("inbound" = 0, "in_range" = 0, "engaged" = 0, "buckets" = list(), "time" = world.time)
+	var/list/cached_entry = cached_pack_assault_status[target_ref]
 	if(cached_entry && world.time < cached_entry["time"] + AI_HIVE_SCAN_CACHE_INTERVAL)
 		return cached_entry
 
@@ -365,17 +368,17 @@
 			continue
 		if(ally_controller.ai_state == AI_STATE_ATTACKING)
 			engaged++
-			buckets[ally_controller] = "engaged"
+			buckets[REF(ally_controller)] = "engaged"
 		else if(ally_controller.ai_state == AI_STATE_APPROACHING)
 			if(get_dist(ally, target) <= AI_XENO_STAGE_RANGE)
 				in_range++
-				buckets[ally_controller] = "in_range"
+				buckets[REF(ally_controller)] = "in_range"
 			else
 				inbound++
-				buckets[ally_controller] = "inbound"
+				buckets[REF(ally_controller)] = "inbound"
 
 	var/list/result = list("inbound" = inbound, "in_range" = in_range, "engaged" = engaged, "buckets" = buckets, "time" = world.time)
-	cached_pack_assault_status[target] = result
+	cached_pack_assault_status[target_ref] = result
 	// Opportunistic prune of stale per-target entries (dead/lost targets) - piggybacks on an
 	// already-happening cache write instead of a dedicated cleanup pass, and only triggers once
 	// the table's actually grown enough for it to matter.

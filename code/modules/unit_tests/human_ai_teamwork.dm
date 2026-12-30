@@ -871,7 +871,10 @@
 	TEST_ASSERT(guard.prisoners_delivered >= 1, "The delivery was not counted")
 	TEST_ASSERT_EQUAL(guard.error_total, 0, "The officer's brain threw errors")
 	detach_human_ai(officer)
-	qdel(cells)
+	// Areas are never deleted in play and the world keeps them listed, so hand the turfs back
+	var/area/test_area = get_area(run_loc_floor_bottom_left)
+	for(var/turf/cell_turf in cells)
+		test_area.contents += cell_turf
 
 /datum/unit_test/human_ai_prisoner_escort/proc/let_go(datum/human_ai_brain/guard)
 	return !guard.body.pulling && guard.prisoners_delivered >= 1

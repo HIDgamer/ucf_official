@@ -49,16 +49,18 @@
 
 /datum/element/drop_retrieval/pouch_sling
 	compatible_types = list(/obj/item/device, /obj/item/tool)
-	var/obj/item/storage/pouch/sling/container
+	/// The sling, as a weakref because the element outlives it
+	var/datum/weakref/container_ref
 
 /datum/element/drop_retrieval/pouch_sling/Attach(datum/target, obj/item/storage/pouch/sling/new_container)
 	. = ..()
 	if(.)
 		return
-	container = new_container
+	container_ref = WEAKREF(new_container)
 
 /datum/element/drop_retrieval/pouch_sling/dropped(obj/item/I, mob/user)
-	container.handle_retrieval(user)
+	var/obj/item/storage/pouch/sling/container = container_ref?.resolve()
+	container?.handle_retrieval(user)
 
 /datum/element/drop_retrieval/mister
 	compatible_types = list(/obj/item/reagent_container/spray/mister)

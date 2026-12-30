@@ -583,7 +583,7 @@
 	if(obj_reagents)
 		tied_reagents = obj_reagents
 
-	target_clicked = target
+	target_clicked = get_turf(target)
 
 	if(istype(cause_data))
 		weapon_cause_data = cause_data

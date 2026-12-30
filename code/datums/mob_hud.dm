@@ -87,6 +87,9 @@ GLOBAL_LIST_INIT_TYPED(huds, /datum/mob_hud, alist(
 
 /// "Enroll" a target into the HUD. (let others see the HUD on target)
 /datum/mob_hud/proc/add_to_hud(mob/target)
+	// Deleting a mob moves its gear off it, which can ask for the HUD again after it was taken off
+	if(QDELETED(target))
+		return
 	hudmobs |= target
 	for(var/mob/user in hudusers)
 		add_to_single_hud(user, target)

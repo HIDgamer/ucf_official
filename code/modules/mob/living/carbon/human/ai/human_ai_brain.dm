@@ -433,6 +433,10 @@
 
 /datum/human_ai_brain/Destroy()
 	SShuman_ai.unregister(src)
+	// A recorded line keeps a name for who said it, not the brain
+	for(var/list/entry as anything in SShuman_ai.talk_log)
+		if(entry[2] == src)
+			entry[2] = "deleted [REF(src)]"
 	// The claims on patients are kept in a global list that would hold the brain for ever
 	for(var/key in GLOB.human_ai_patient_claims)
 		var/list/claim = GLOB.human_ai_patient_claims[key]
