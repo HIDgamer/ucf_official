@@ -43,6 +43,8 @@ GLOBAL_VAR_INIT(focused_test, focused_test())
 
 	//internal shit
 	var/focus = FALSE
+	/// Set on a human AI test that reads the loaded map, so that it also runs in the jobs that skip the rest of them
+	var/needs_every_map = FALSE
 	var/succeeded = TRUE
 	var/list/allocated
 	var/list/fail_reasons
@@ -233,6 +235,9 @@ GLOBAL_VAR_INIT(focused_test, focused_test())
 			continue
 		if(initial(test_to_run.focus))
 			focused_tests += test_to_run
+			continue
+		// The human AI tests take most of a run and give the same answers on any map, so CI has a single job run them
+		if(world.params["skip-ai-suite"] && !initial(test_to_run.needs_every_map) && findtext("[test_to_run]", "/datum/unit_test/human_ai_") == 1)
 			continue
 		tests_to_run += test_to_run
 	if(length(focused_tests) || any_focus)

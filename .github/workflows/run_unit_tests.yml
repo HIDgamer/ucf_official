@@ -43,6 +43,9 @@ jobs:
           source $HOME/BYOND/byond/bin/byondsetup
           tools/build/build.sh --ci dm -DCIBUILDING -DANSICOLORS -Werror
       - name: Run Tests
+        env:
+          # The human AI tests run in one job only, the runtime map on the pinned BYOND version
+          RUN_AI_SUITE: ${{ inputs.map == 'runtime' && !inputs.major }}
         run: |
           source $HOME/BYOND/byond/bin/byondsetup
           bash tools/ci/run_server.sh ${{ inputs.map }}

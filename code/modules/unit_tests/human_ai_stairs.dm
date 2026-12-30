@@ -169,6 +169,7 @@
 /// On a map that has real ladders between its levels, units climb the first few of them to the far side and reach a goal beside the ladder they come out at
 /datum/unit_test/human_ai_ladders_real
 	var/mob/living/carbon/human/walker
+	needs_every_map = TRUE
 
 /datum/unit_test/human_ai_ladders_real/proc/at_goal(turf/goal)
 	return walker.z == goal.z && get_dist(walker, goal) <= 3
