@@ -46,6 +46,9 @@
 		setDir(pick(NORTH, EAST, SOUTH, WEST))
 		sleep(2)
 
+	// Deleted while it was still sparking, so there is nothing left to blow up
+	if(QDELETED(src))
+		return
 	if(ammo.current_rounds != 0)
 		var/datum/reagent/napalm/blue/R = new()
 		new /obj/flamer_fire(loc, create_cause_data("sentry explosion", owner_mob), R, 2)
@@ -127,6 +130,9 @@
 		setDir(pick(NORTH, EAST, SOUTH, WEST))
 		sleep(2)
 
+	// Deleted while it was still sparking, so there is nothing left to blow up
+	if(QDELETED(src))
+		return
 	if(ammo.current_rounds != 0)
 		var/datum/reagent/napalm/sticky/sticky_napalm = new()
 		new /obj/flamer_fire(loc, create_cause_data("sentry explosion", owner_mob), sticky_napalm, 2)
@@ -158,6 +164,9 @@
 		setDir(pick(NORTH, EAST, SOUTH, WEST))
 		sleep(2)
 
+	// Deleted while it was still sparking, so there is nothing left to blow up
+	if(QDELETED(src))
+		return
 	if(ammo.current_rounds != 0)
 		var/datum/reagent/napalm/gel/gel_napalm = new()
 		new /obj/flamer_fire(loc, create_cause_data("sentry explosion", owner_mob), gel_napalm, 2)

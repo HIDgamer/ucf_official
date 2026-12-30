@@ -290,6 +290,9 @@ GLOBAL_LIST_EMPTY(sentry_turret_list)
 	if(world.time-last_fired >= 30 SECONDS) //if we haven't fired for a while, beep first
 		playsound(loc, 'sound/machines/twobeep.ogg', 50, 1)
 		sleep(3)
+		// Destroyed or out of targets during the beep
+		if(QDELETED(src) || QDELETED(A) || !ammo)
+			return
 
 	if(ammo && ammo.current_rounds <= 0)
 		to_chat(usr, SPAN_WARNING("[name] does not have any ammo."))

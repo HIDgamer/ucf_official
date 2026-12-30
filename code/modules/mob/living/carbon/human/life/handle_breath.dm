@@ -27,6 +27,8 @@
 		//No breath from internal atmosphere so get breath from location
 		if(!air_info)
 			var/turf/T = get_turf(loc)
+			if(!T) // Inside something that has been moved out of the world
+				return
 			air_info = T.return_air()
 
 			//Handle filtering

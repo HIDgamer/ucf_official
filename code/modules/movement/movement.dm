@@ -15,7 +15,8 @@
  */
 /atom/proc/BlockedPassDirs(atom/movable/mover, target_dir)
 	var/reverse_dir = REVERSE_DIR(dir)
-	var/flags_can_pass = pass_flags.flags_can_pass_all|flags_can_pass_all_temp|pass_flags.flags_can_pass_front|flags_can_pass_front_temp
+	// Turfs on a z level created mid-round are never initialized, so they have no pass_flags
+	var/flags_can_pass = pass_flags?.flags_can_pass_all|flags_can_pass_all_temp|pass_flags?.flags_can_pass_front|flags_can_pass_front_temp
 
 	if(!mover || !mover.pass_flags)
 		return NO_BLOCKED_MOVEMENT
@@ -43,7 +44,7 @@
  * If the object is completely solid, returns all directions
  */
 /atom/proc/BlockedExitDirs(atom/movable/mover, target_dir)
-	var/flags_can_pass = pass_flags.flags_can_pass_all|flags_can_pass_all_temp|pass_flags.flags_can_pass_behind|flags_can_pass_behind_temp
+	var/flags_can_pass = pass_flags?.flags_can_pass_all|flags_can_pass_all_temp|pass_flags?.flags_can_pass_behind|flags_can_pass_behind_temp
 
 	if(!mover || !mover.pass_flags)
 		return NO_BLOCKED_MOVEMENT
