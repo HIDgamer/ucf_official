@@ -277,7 +277,7 @@
 	if(!.)
 		return
 
-	if(user.client.view > 7)
+	if(user.client?.view > 7) // AI controlled humans wear these with no client
 		to_chat(user, SPAN_WARNING("You cannot use [src] while using optics."))
 		return FALSE
 

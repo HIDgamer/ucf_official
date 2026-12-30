@@ -137,6 +137,8 @@
 
 		// the M92 New() proc sleeps off into the background 1 second after it's called, so the nades aren't actually in at this point in execution
 		spawn(5)
+			if(QDELETED(launcher))
+				return
 			// hefa only no stinky nades
 			for(var/obj/item/explosive/grenade/G in launcher.cylinder)
 				qdel(G)

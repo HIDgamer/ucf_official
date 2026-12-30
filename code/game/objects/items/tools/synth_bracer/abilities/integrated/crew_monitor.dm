@@ -17,8 +17,10 @@
 	radar.faction = synth_bracer.faction
 
 /datum/action/human_action/synth_bracer/crew_monitor/remove_from(user)
-	radar.holder = src
-	radar.faction = "UNSET"
+	// The bracer takes its actions back when it is deleted, which can be after this one already was
+	if(radar)
+		radar.holder = src
+		radar.faction = "UNSET"
 	return ..()
 
 /datum/action/human_action/synth_bracer/crew_monitor/Destroy()

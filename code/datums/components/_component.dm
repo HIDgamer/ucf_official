@@ -323,7 +323,10 @@
 		var/datum/C = I
 		if(!C.signal_enabled)
 			continue
-		var/proctype = C.signal_procs[src][sigtype]
+		// An earlier handler of this same signal may have made this one stop listening
+		var/proctype = C.signal_procs?[src]?[sigtype]
+		if(!proctype)
+			continue
 		. |= CallAsync(C, proctype, arguments)
 
 // The type arg is casted so initial works, you shouldn't be passing a real instance into this

@@ -52,10 +52,31 @@
 		qdel(scientist)
 		TEST_ASSERT(!length(scientist.contents), "A deleted scientist kept [length(scientist.contents)] things")
 
+/// A handler may make a later listener of the same signal stop listening, the ones after it still have to hear it
+/datum/unit_test/signal_removed_during_send
+
+/datum/unit_test/signal_removed_during_send/Run()
+	var/datum/signal_cleanup_probe/source = new
+	var/datum/signal_cleanup_probe/first = new
+	var/datum/signal_cleanup_probe/silenced = new
+	var/datum/signal_cleanup_probe/last = new
+	for(var/datum/signal_cleanup_probe/listener in list(first, silenced, last))
+		listener.RegisterSignal(source, COMSIG_SIGNAL_CLEANUP_PROBE, TYPE_PROC_REF(/datum/signal_cleanup_probe, on_probe))
+	first.to_silence = silenced
+	SEND_SIGNAL(source, COMSIG_SIGNAL_CLEANUP_PROBE)
+	TEST_ASSERT_EQUAL(first.heard, 1, "The first listener did not hear the signal")
+	TEST_ASSERT_EQUAL(silenced.heard, 0, "A listener that had stopped listening was still called")
+	TEST_ASSERT_EQUAL(last.heard, 1, "The listener after the removed one did not hear the signal")
+	first.to_silence = null
+	qdel(source)
+
 /datum/signal_cleanup_probe
+	var/datum/signal_cleanup_probe/to_silence
+	var/heard = 0
 
 /datum/signal_cleanup_probe/proc/on_probe(datum/source)
 	SIGNAL_HANDLER
-	return
+	heard++
+	to_silence?.UnregisterSignal(source, COMSIG_SIGNAL_CLEANUP_PROBE)
 
 #undef COMSIG_SIGNAL_CLEANUP_PROBE
