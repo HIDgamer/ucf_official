@@ -34,7 +34,13 @@
 			RegisterSignal(human_target.shoes, COMSIG_ITEM_UNEQUIPPED, PROC_REF(on_shoes_removed), override = TRUE) // it might be better to remember bloodied shoes to a component or a variable to the shoe itself
 
 	if(dry_time)
-		addtimer(CALLBACK(src, PROC_REF(clear_blood), target), dry_time)
+		// A weakref, so the timer does not keep a deleted mob in memory until the blood dries
+		addtimer(CALLBACK(src, PROC_REF(dry_feet), WEAKREF(target)), dry_time)
+
+/datum/element/bloody_feet/proc/dry_feet(datum/weakref/target_ref)
+	var/datum/target = target_ref?.resolve()
+	if(target)
+		Detach(target)
 
 /datum/element/bloody_feet/Detach(datum/target, force)
 	UnregisterSignal(target, list(

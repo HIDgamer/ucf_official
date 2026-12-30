@@ -104,6 +104,7 @@ GLOBAL_LIST_INIT_TYPED(underwear_f, /datum/sprite_accessory/underwear, setup_und
 	name = "Briefs Classic"
 	icon_state = "briefs_c"
 	gender = MALE
+	camo_conforming = TRUE
 
 /datum/sprite_accessory/underwear/boxers_f
 	name = "Boxers"
