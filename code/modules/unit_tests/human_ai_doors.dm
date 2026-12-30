@@ -90,7 +90,7 @@
 
 	var/mob/living/carbon/human/friend = allocate(/mob/living/carbon/human, locate(block.origin_x + 9, block.origin_y + 2, block.z))
 	friend.faction = FACTION_MARINE
-	gate.last_opener = friend
+	gate.last_opener = WEAKREF(friend)
 	gate.open(TRUE)
 	sleep(3 SECONDS)
 	TEST_ASSERT(rigged(), "The trap went off for a friend")
@@ -98,7 +98,7 @@
 	sleep(3 SECONDS)
 	var/mob/living/carbon/human/raider = allocate(/mob/living/carbon/human, locate(block.origin_x + 13, block.origin_y + 2, block.z))
 	raider.faction = FACTION_CLF
-	gate.last_opener = raider
+	gate.last_opener = WEAKREF(raider)
 	gate.open(TRUE)
 	sleep(3 SECONDS)
 	TEST_ASSERT(!rigged(), "The trap did not go off for a stranger")

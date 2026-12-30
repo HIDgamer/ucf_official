@@ -34,6 +34,24 @@
 	TEST_ASSERT(SStracking.leaders[tracked_group] != second, "A deleted queen was still tracked as the hive's leader")
 	TEST_ASSERT_EQUAL(SStracking.leaders[tracked_group], hive.living_xeno_queen, "The tracker did not go back to the living queen")
 
+	// Lists that went on naming a mob after it was deleted
+	var/mob/living/carbon/human/viewer = allocate(/mob/living/carbon/human)
+	var/datum/mob_hud/hud = GLOB.huds[MOB_HUD_MEDICAL_OBSERVER]
+	hud.add_hud_to(viewer, viewer)
+	GLOB.ai_target_candidate_pool += viewer
+	qdel(viewer)
+	TEST_ASSERT(!(viewer in hud.hudusers), "A HUD kept a deleted mob as a viewer")
+	TEST_ASSERT(!(viewer in GLOB.ai_target_candidate_pool), "The AI target list kept a deleted mob")
+
+	// The research kit handed out a deployed tarp, which took the wearer's clothes and dropped them back after they were deleted.
+	// A one in four roll, so enough scientists to meet it
+	for(var/roll in 1 to 20)
+		var/mob/living/carbon/human/scientist = allocate(/mob/living/carbon/human)
+		arm_equipment(scientist, /datum/equipment_preset/survivor/scientist, TRUE, FALSE)
+		TEST_ASSERT(scientist.w_uniform?.loc == scientist, "A scientist's uniform is not on them, it is in [scientist.w_uniform?.loc]")
+		qdel(scientist)
+		TEST_ASSERT(!length(scientist.contents), "A deleted scientist kept [length(scientist.contents)] things")
+
 /datum/signal_cleanup_probe
 
 /datum/signal_cleanup_probe/proc/on_probe(datum/source)

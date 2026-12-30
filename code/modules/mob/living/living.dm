@@ -23,6 +23,8 @@
 
 /mob/living/Destroy()
 	GLOB.living_mob_list -= src
+	// Only rebuilt when an AI next looks for a target, which can be never
+	GLOB.ai_target_candidate_pool -= src
 	cleanup_status_effects()
 	pipes_shown = null
 

@@ -18,7 +18,8 @@
 
 	var/secondsElectrified = 0
 	/// Who last tried the door, told to the traps rigged to it
-	var/mob/last_opener
+	/// Weak, because the door only forgets it when it finishes opening, which it may never do
+	var/datum/weakref/last_opener
 	var/visible = TRUE
 	var/panel_open = FALSE
 	var/operating = DOOR_OPERATING_IDLE
@@ -120,7 +121,7 @@
 	if(operating)
 		return
 	add_fingerprint(user)
-	last_opener = user
+	last_opener = WEAKREF(user)
 	if(!requiresID())
 		user = null
 	if(density)
@@ -138,7 +139,7 @@
 
 /obj/structure/machinery/door/proc/try_to_activate_door(mob/user)
 	add_fingerprint(user)
-	last_opener = user
+	last_opener = WEAKREF(user)
 	if(operating)
 		return
 	if(!Adjacent(user) || !requiresID())
@@ -249,7 +250,7 @@
 	SSxeno_pathfinding?.push_delta(get_turf(src)) // Keeps the xeno AI's native walkability grid in sync with door state - doors are objs, so ChangeTurf()'s own hook never sees them.
 
 	operating = DOOR_OPERATING_IDLE
-	SEND_SIGNAL(src, COMSIG_DOOR_OPENED, last_opener)
+	SEND_SIGNAL(src, COMSIG_DOOR_OPENED, last_opener?.resolve())
 	last_opener = null
 	if(autoclose)
 		addtimer(CALLBACK(src, PROC_REF(autoclose)), normalspeed ? 15 SECONDS + openspeed : 5 DECISECONDS, TIMER_UNIQUE|TIMER_OVERRIDE|TIMER_NO_HASH_WAIT)

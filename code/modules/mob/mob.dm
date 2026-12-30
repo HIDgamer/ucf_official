@@ -26,6 +26,11 @@
 
 	. = ..()
 
+	// Glasses, headsets and species give HUDs that nothing takes back when the wearer is deleted. After the gear is gone
+	for(var/hud_key in GLOB.huds)
+		var/datum/mob_hud/hud = GLOB.huds[hud_key]
+		hud.hudusers -= src
+
 	clear_fullscreens()
 	QDEL_NULL(mob_panel)
 	QDEL_NULL(mob_language_menu)
