@@ -124,7 +124,10 @@
 	shooter.setDir(EAST)
 	var/obj/item/weapon/gun/rifle/m41a/rifle = new(shooter)
 	shooter.put_in_hands(rifle)
+	// A gun still being drawn refuses to be wielded, and one handed shots land too rarely to compare
+	rifle.pull_time = 0
 	rifle.wield(shooter)
+	TEST_ASSERT(rifle.flags_item & WIELDED, "The shooter did not get both hands on the rifle")
 	rifle.set_gun_user(shooter)
 	var/mob/living/carbon/human/target = new(cover_turf)
 	target.faction = FACTION_MARINE
