@@ -576,6 +576,14 @@
 				break
 		hive.set_living_xeno_queen(next_queen) // either null or a queen
 
+	// Initialize points the hive's tracker at every new queen, also one who never becomes its living queen
+	for(var/tracked_group in SStracking.leaders.Copy())
+		if(SStracking.leaders[tracked_group] != src)
+			continue
+		SStracking.delete_leader(tracked_group)
+		if(hive?.living_xeno_queen && tracked_group == "hive_[hive.hivenumber]")
+			SStracking.set_leader(tracked_group, hive.living_xeno_queen)
+
 	return ..()
 
 /mob/living/carbon/xenomorph/queen/Life(delta_time)

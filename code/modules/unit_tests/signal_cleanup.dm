@@ -25,6 +25,15 @@
 	var/datum/element/blood_trail/trail = SSdcs.GetElement(list(/datum/element/blood_trail, "#FF0000"))
 	TEST_ASSERT(!(body in trail.entered_bloody_turf), "An element held on to a deleted mob")
 
+	// A new queen takes over her hive's tracker, and has to let go of it when she is deleted
+	var/mob/living/carbon/xenomorph/queen/first = allocate(/mob/living/carbon/xenomorph/queen)
+	var/mob/living/carbon/xenomorph/queen/second = allocate(/mob/living/carbon/xenomorph/queen)
+	var/datum/hive_status/hive = first.hive
+	var/tracked_group = "hive_[hive.hivenumber]"
+	qdel(second)
+	TEST_ASSERT(SStracking.leaders[tracked_group] != second, "A deleted queen was still tracked as the hive's leader")
+	TEST_ASSERT_EQUAL(SStracking.leaders[tracked_group], hive.living_xeno_queen, "The tracker did not go back to the living queen")
+
 /datum/signal_cleanup_probe
 
 /datum/signal_cleanup_probe/proc/on_probe(datum/source)
