@@ -47,6 +47,8 @@
 /datum/species/synthetic/synth_k9/handle_post_spawn(mob/living/carbon/human/spawned_k9)
 	. = ..()
 	radar = new /datum/radar/scenttracker(spawned_k9, faction)
+	// The species datum is shared and outlives every K9, so it has to drop the tracker along with its K9
+	RegisterSignal(spawned_k9, COMSIG_PARENT_QDELETING, PROC_REF(forget_radar))
 	//Near-instant climbing - a K9 is far more nimble over obstacles than a human. COMSIG_LIVING_CLIMB_STRUCTURE
 	//is a generic /mob/living signal (see code/game/objects/structures.dm do_climb()), no animal mob type needed.
 	RegisterSignal(spawned_k9, COMSIG_LIVING_CLIMB_STRUCTURE, PROC_REF(handle_climbing))
@@ -57,7 +59,7 @@
 	give_action(spawned_k9, /datum/action/k9_emote_panel)
 
 /datum/species/synthetic/synth_k9/post_species_loss(mob/living/carbon/human/H)
-	UnregisterSignal(H, list(COMSIG_LIVING_CLIMB_STRUCTURE, COMSIG_LIVING_SET_BODY_POSITION))
+	UnregisterSignal(H, list(COMSIG_LIVING_CLIMB_STRUCTURE, COMSIG_LIVING_SET_BODY_POSITION, COMSIG_PARENT_QDELETING))
 	remove_action(H, /datum/action/human_action/activable/k9_lunge)
 	remove_action(H, /datum/action/k9_emote_panel)
 	. = ..()
@@ -166,6 +168,11 @@
 			COOLDOWN_START(src, panel_emote_cooldown, 2.5 SECONDS)
 			usr.emote(initial(path.key))
 			return TRUE
+
+/datum/species/synthetic/synth_k9/proc/forget_radar(mob/living/carbon/human/source)
+	SIGNAL_HANDLER
+	if(radar?.holder == source)
+		QDEL_NULL(radar)
 
 /datum/species/synthetic/synth_k9/proc/handle_climbing(mob/living/user, list/climbdata)
 	SIGNAL_HANDLER

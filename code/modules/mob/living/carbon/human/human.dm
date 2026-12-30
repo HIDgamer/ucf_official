@@ -1133,7 +1133,7 @@
 		return
 
 	for(var/obj/item/W in embedded_items)
-		var/obj/limb/organ = W.embedded_organ
+		var/obj/limb/organ = W.embedded_organ?.resolve()
 		// Check if shrapnel
 		if(istype(W, /obj/item/large_shrapnel))
 			var/obj/item/large_shrapnel/embedded = W

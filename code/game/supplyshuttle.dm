@@ -1295,7 +1295,7 @@ GLOBAL_DATUM_INIT(supply_controller, /datum/controller/supply, new())
 
 /datum/controller/supply/proc/play_sound_handler(sound_to_play, timer)
 	/// For code readability.
-	addtimer(CALLBACK(GLOBAL_PROC, /proc/playsound, get_rand_sound_tile(), sound_to_play, 25, FALSE), timer)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), get_rand_sound_tile(), sound_to_play, 25, FALSE), timer)
 
 /datum/controller/supply/proc/black_market_investigation()
 	black_market_heat = -1

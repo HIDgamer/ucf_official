@@ -76,6 +76,7 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 				if(!QDELETED(to_kill))
 					qdel(to_kill)
 
+	flush_hear_cache(spawn_at)
 	GLOB.running_create_and_destroy = FALSE
 	//Hell code, we're bound to have ended the round somehow so let's stop if from ending while we work
 	SSticker.delay_end = TRUE

@@ -210,8 +210,9 @@
 			if(!candidate.density && get_dist(candidate, upper_turf) >= 3 && human_ai_route_exists(upper_turf, candidate))
 				goal = candidate
 				break
+		// Some maps shut a ladder's far side behind blast doors or walls, which leaves nowhere to send a unit
 		if(!start || !goal)
-			report += "the ladder at [lower_turf.x],[lower_turf.y],[lower_turf.z] has no floor to start from or to finish on"
+			log_world("LADDERS_REAL: skipped the ladder at [lower_turf.x],[lower_turf.y],[lower_turf.z], there is [start ? "a" : "no"] floor to start from and [goal ? "a" : "no"] floor to finish on")
 			continue
 		// A ladder that only saves a walk proves nothing
 		if(start.z == goal.z && human_ai_route_exists(start, goal))

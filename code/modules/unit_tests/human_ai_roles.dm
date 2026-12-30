@@ -40,6 +40,9 @@
 	var/obj/limb/broken = subject.get_limb("l_leg")
 	return !doctor.limb_needs_bandage(arm) && !doctor.limb_needs_salve(burnt) && (broken.status & LIMB_SPLINTED)
 
+/datum/unit_test/human_ai_medic/proc/packs_put_away(mob/living/carbon/human/medic)
+	return !istype(medic.get_active_hand(), /obj/item/stack/medical) && !istype(medic.get_inactive_hand(), /obj/item/stack/medical)
+
 /datum/unit_test/human_ai_medic/proc/dragged_to_cover(turf/threat)
 	return doctor.cover_against(get_turf(subject), threat) >= HAI_COVER_MIN_SCORE && doctor.dragged >= 1
 
@@ -72,7 +75,7 @@
 	TEST_ASSERT_EQUAL(doctor.error_total, 0, "The medic's brain threw errors")
 	sleep(3 SECONDS)
 	TEST_ASSERT(!doctor.is_acting(), "The medic is still busy after the last treatment")
-	TEST_ASSERT(!istype(medic.get_active_hand(), /obj/item/stack/medical) && !istype(medic.get_inactive_hand(), /obj/item/stack/medical), "The medic kept a pack in hand")
+	TEST_ASSERT(ai_wait(CALLBACK(src, PROC_REF(packs_put_away), medic), 10), "The medic kept a pack in hand")
 	qdel(enemy)
 
 	var/datum/human_ai_arena/field = new(list(

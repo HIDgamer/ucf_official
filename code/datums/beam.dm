@@ -159,7 +159,7 @@
 	var/rand_laser_power = rand(EYE_PROTECTION_FLAVOR, strength)
 	if(rand_laser_power > laser_protection)
 		//ouch!
-		INVOKE_ASYNC(moving_human, /mob/proc/emote, "pain")
+		INVOKE_ASYNC(moving_human, TYPE_PROC_REF(/mob, emote), "pain")
 		visible_message(SPAN_DANGER("[moving_human] screams out in pain as \the [src] moves across their eyes!"), SPAN_NOTICE("Aurgh!!! \The [src] moves across your unprotected eyes for a split-second!"))
 	else
 		if(HAS_TRAIT(moving_human, TRAIT_BIMEX))

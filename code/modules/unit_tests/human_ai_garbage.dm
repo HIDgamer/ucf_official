@@ -117,6 +117,8 @@
 	qdel(console)
 	console = null
 
+	// The shortened collector judges whatever the fight deleted within seconds, and nobody speaks during the wait to let go of it
+	flush_hear_cache(run_loc_floor_bottom_left)
 	SSgarbage.next_fire = 1
 	sleep(SSgarbage.collection_timeout[GC_QUEUE_CHECK] + 6 SECONDS)
 	SSgarbage.next_fire = 1

@@ -192,13 +192,13 @@
 
 	var/list/removed_limbs = list()
 	for(var/obj/item/shard/S in embedded_human.embedded_items)
-		var/obj/limb/organ = S.embedded_organ
+		var/obj/limb/organ = S.embedded_organ?.resolve()
 
-		if(!(organ.display_name in removed_limbs))
+		if(organ && !(organ.display_name in removed_limbs))
 			removed_limbs += organ.display_name
 
 		S.forceMove(embedded_human.loc)
-		organ.implants -= S
+		organ?.implants -= S
 		embedded_human.embedded_items -= S
 		organ = null
 		for(var/i in 1 to S.count-1)

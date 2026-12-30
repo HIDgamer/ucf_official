@@ -159,9 +159,9 @@
 
 	GLOB.giant_lizards_alive++
 	change_real_name(src, "[name] ([rand(1, 999)])")
-	pounce_callbacks[/mob] = DYNAMIC(/mob/living/simple_animal/hostile/retaliate/giant_lizard/proc/pounced_mob_wrapper)
-	pounce_callbacks[/turf] = DYNAMIC(/mob/living/simple_animal/hostile/retaliate/giant_lizard/proc/pounced_turf_wrapper)
-	pounce_callbacks[/obj] = DYNAMIC(/mob/living/simple_animal/hostile/retaliate/giant_lizard/proc/pounced_obj_wrapper)
+	pounce_callbacks[/mob] = DYNAMIC(TYPE_PROC_REF(/mob/living/simple_animal/hostile/retaliate/giant_lizard, pounced_mob_wrapper))
+	pounce_callbacks[/turf] = DYNAMIC(TYPE_PROC_REF(/mob/living/simple_animal/hostile/retaliate/giant_lizard, pounced_turf_wrapper))
+	pounce_callbacks[/obj] = DYNAMIC(TYPE_PROC_REF(/mob/living/simple_animal/hostile/retaliate/giant_lizard, pounced_obj_wrapper))
 
 /mob/living/simple_animal/hostile/retaliate/giant_lizard/initialize_pass_flags(datum/pass_flags_container/pass_flags_container)
 	..()

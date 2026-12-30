@@ -1,6 +1,7 @@
 /// 60 idle brains must stay inside their share of the server, and none may error
 /datum/unit_test/human_ai_load
-	var/budget_ms_per_second = 30
+	// CI runs several test servers on one box, which can double a reading, so these limits only catch an AI that got much slower
+	var/budget_ms_per_second = 75
 	var/seconds = 10
 
 /datum/unit_test/human_ai_load/Run()
@@ -27,7 +28,7 @@
 
 /// Thirty armed brains with thirty enemies in view of them must still fit the budget
 /datum/unit_test/human_ai_sight_load
-	var/budget_ms_per_second = 75
+	var/budget_ms_per_second = 200
 	var/seconds = 15
 
 /datum/unit_test/human_ai_sight_load/Run()

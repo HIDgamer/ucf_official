@@ -339,7 +339,10 @@
 	var/waited = 0
 	while(waited++ < 80 && pistol.current_mag.current_rounds >= rounds_before)
 		sleep(2.5)
-	sleep(2 SECONDS)
+	// Now and then every early shot misses, so it is given a while to land one
+	waited = 0
+	while(waited++ < 32 && !hurt(dummy))
+		sleep(2.5)
 	TEST_ASSERT(brain.weapon_switches >= 1, "The brain never changed weapon, intent [brain.intent], rifle state [brain.weapon_state(rifle)], target [brain.get_target()], other [brain.find_other_gun(rifle)], errors [brain.error_total], log [brain.decision_log.Join(" | ")]")
 	TEST_ASSERT(pistol.current_mag.current_rounds < rounds_before, "The pistol was never fired")
 	TEST_ASSERT(dummy.health < dummy.maxHealth, "The pistol shots never hurt the dummy, health [dummy.health] of [dummy.maxHealth] and was [start_health] of [start_max] to begin with")

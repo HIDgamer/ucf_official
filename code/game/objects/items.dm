@@ -19,7 +19,8 @@
 	var/force = 0
 	var/damtype = BRUTE
 	var/embeddable = TRUE //FALSE if unembeddable
-	var/embedded_organ = null
+	/// Weakref to the limb this is stuck in, pulling it out does not always clear this
+	var/datum/weakref/embedded_organ = null
 	var/attack_speed = 11  //+3, Adds up to 10.  Added an extra 4 removed from /mob/proc/do_click()
 	///Used in attackby() to say how something was attacked "[x] has been [z.attack_verb] by [y] with [z]"
 	var/list/attack_verb

@@ -1239,7 +1239,7 @@ treat_grafted var tells it to apply to grafted but unsalved wounds, for burn kit
 	start_processing()
 
 	if(is_sharp(W) || istype(W, /obj/item/shard/shrapnel))
-		W.embedded_organ = src
+		W.embedded_organ = WEAKREF(src)
 		owner.embedded_items += W
 		if(is_sharp(W)) // Only add the verb if its not a shrapnel
 			add_verb(owner, /mob/proc/yank_out_object)

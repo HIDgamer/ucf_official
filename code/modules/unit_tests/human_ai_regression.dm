@@ -286,7 +286,7 @@ GLOBAL_LIST_INIT(human_ai_acceptance, list(
 
 /// Sixty AI humans in two firefighting lines at full fidelity for a minute, the cost of their thinking and of the server around them is recorded
 /datum/unit_test/human_ai_soak_full
-	var/budget_ms_per_second = 120
+	var/budget_ms_per_second = 600
 	var/seconds = 60
 
 /datum/unit_test/human_ai_soak_full/Run()

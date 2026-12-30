@@ -83,7 +83,7 @@
 
 				var/list/directions = gibdirections[i]
 				if(length(directions))
-					INVOKE_ASYNC(gib, /obj/effect/decal/cleanable/blood/gibs/proc/streak, directions)
+					INVOKE_ASYNC(gib, TYPE_PROC_REF(/obj/effect/decal/cleanable/blood/gibs, streak), directions)
 
 
 /obj/effect/spawner/gibspawner/generic

@@ -231,9 +231,9 @@
 	. = ..()
 	initialize_pounce_pass_flags()
 	pounce_callbacks = list()
-	pounce_callbacks[/mob] = DYNAMIC(/mob/living/carbon/xenomorph/proc/pounced_mob_wrapper)
-	pounce_callbacks[/obj] = DYNAMIC(/mob/living/carbon/xenomorph/proc/pounced_obj_wrapper)
-	pounce_callbacks[/turf] = DYNAMIC(/mob/living/carbon/xenomorph/proc/pounced_turf_wrapper)
+	pounce_callbacks[/mob] = DYNAMIC(TYPE_PROC_REF(/mob/living/carbon/xenomorph, pounced_mob_wrapper))
+	pounce_callbacks[/obj] = DYNAMIC(TYPE_PROC_REF(/mob/living/carbon/xenomorph, pounced_obj_wrapper))
+	pounce_callbacks[/turf] = DYNAMIC(TYPE_PROC_REF(/mob/living/carbon/xenomorph, pounced_turf_wrapper))
 
 /datum/action/xeno_action/activable/pounce/proc/initialize_pounce_pass_flags()
 	pounce_pass_flags = PASS_OVER_THROW_MOB

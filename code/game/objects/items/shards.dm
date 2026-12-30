@@ -200,7 +200,7 @@
 	var/mob/living/carbon/human/H = embedded_mob
 	if(H.species.flags & NO_SHRAPNEL)
 		return
-	var/obj/limb/organ = embedded_organ
+	var/obj/limb/organ = embedded_organ?.resolve()
 	if(istype(organ))
 		organ.take_damage(damage_on_move, 0, 0, no_limb_loss = TRUE)
 		embedded_mob.pain.apply_pain(damage_on_move)
@@ -232,7 +232,7 @@
 	var/mob/living/carbon/human/H = embedded_mob
 	if(H.species.flags & NO_SHRAPNEL)
 		return
-	var/obj/limb/organ = embedded_organ
+	var/obj/limb/organ = embedded_organ?.resolve()
 	if(istype(organ) && damage_on_move)
 		organ.take_damage(damage_on_move * count, 0, 0, no_limb_loss = TRUE)
 		embedded_mob.pain.apply_pain(damage_on_move * count)

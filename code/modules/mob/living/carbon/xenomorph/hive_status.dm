@@ -470,6 +470,9 @@
 	if(!xeno || !istype(xeno))
 		return
 
+	// The roster is only rebuilt when something asks for it, so it would hold on to a deleted xeno
+	cached_ai_roster -= xeno
+
 	// Make sure the xeno was in the hive in the first place
 	if(!(xeno in totalXenos))
 		return
@@ -795,6 +798,14 @@
 		)
 
 	return xenos
+
+/// Lets the hive build a new core again, some time after it lost one
+/datum/hive_status/proc/finish_core_cooldown()
+	if(!hivecore_cooldown) // Something else ended it early
+		log_admin("Hivecore cooldown reset proc aborted due to hivecore cooldown var being set to false before the cooldown has finished!")
+		return
+	hivecore_cooldown = FALSE
+	xeno_message(SPAN_XENOANNOUNCE("The weeds have recovered! A new hive core can be built!"), 3, hivenumber)
 
 /datum/hive_status/proc/set_hive_location(obj/effect/alien/resin/special/pylon/core/C)
 	if(!C || C == hive_location)

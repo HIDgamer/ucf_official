@@ -22,6 +22,9 @@
 
 /datum/radar/Destroy(force, ...)
 	SStgui.close_uis(src)
+	holder = null
+	selected = null
+	objects = null
 	return . = ..()
 
 /datum/radar/ui_state(mob/user)

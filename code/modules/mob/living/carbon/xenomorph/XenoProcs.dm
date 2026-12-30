@@ -568,6 +568,8 @@
 		TC = new(tackle_min + tackle_min_offset, tackle_max + tackle_max_offset, tackle_chance*tackle_mult)
 		LAZYSET(tackle_counter, M, TC)
 		RegisterSignal(M, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(tackle_handle_lying_changed))
+		// The count is keyed by the mob, which would be held on to if it were deleted while counted
+		RegisterSignal(M, COMSIG_PARENT_QDELETING, PROC_REF(forget_tackle_target))
 
 	if (TC.tackle_reset_id)
 		deltimer(TC.tackle_reset_id)
@@ -591,12 +593,16 @@
 
 	reset_tackle(M)
 
+/mob/living/carbon/xenomorph/proc/forget_tackle_target(mob/source)
+	SIGNAL_HANDLER
+	reset_tackle(source)
+
 /mob/living/carbon/xenomorph/proc/reset_tackle(mob/M)
 	var/datum/tackle_counter/TC = LAZYACCESS(tackle_counter, M)
 	if (TC)
 		qdel(TC)
 		LAZYREMOVE(tackle_counter, M)
-		UnregisterSignal(M, COMSIG_LIVING_SET_BODY_POSITION)
+		UnregisterSignal(M, list(COMSIG_LIVING_SET_BODY_POSITION, COMSIG_PARENT_QDELETING))
 
 
 /mob/living/carbon/xenomorph/burn_skin(burn_amount)

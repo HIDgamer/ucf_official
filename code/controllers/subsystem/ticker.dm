@@ -113,7 +113,7 @@ SUBSYSTEM_DEF(ticker)
 				flash_clients()
 				addtimer(CALLBACK(
 					SSvote,
-					/datum/controller/subsystem/vote/proc/initiate_vote,
+					TYPE_PROC_REF(/datum/controller/subsystem/vote, initiate_vote),
 					"gamemode",
 					"SERVER",
 					CALLBACK(src, PROC_REF(handle_map_reboot)),
@@ -163,7 +163,7 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/proc/handle_map_reboot()
 	addtimer(CALLBACK(
 		SSvote,
-		/datum/controller/subsystem/vote/proc/initiate_vote,
+		TYPE_PROC_REF(/datum/controller/subsystem/vote, initiate_vote),
 		"groundmap",
 		"SERVER",
 		CALLBACK(src, PROC_REF(Reboot)),

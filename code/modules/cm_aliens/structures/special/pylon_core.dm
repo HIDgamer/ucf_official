@@ -412,7 +412,8 @@
 			. = ..()
 			return
 		linked_hive.hivecore_cooldown = TRUE
-		INVOKE_ASYNC(src, PROC_REF(cooldownFinish),linked_hive) // start cooldown
+		// The hive runs the cooldown, a proc left sleeping on the core would keep it from being collected
+		addtimer(CALLBACK(linked_hive, TYPE_PROC_REF(/datum/hive_status, finish_core_cooldown)), HIVECORE_COOLDOWN)
 		if(hardcore)
 			xeno_message(SPAN_XENOANNOUNCE("We can no longer gain new sisters or another Queen. Additionally, we are unable to heal if our Queen is dead"), 2, linked_hive.hivenumber)
 			linked_hive.hardcore = TRUE
@@ -438,16 +439,6 @@
 		last_attempt = world.time // update the spam check
 		return XENO_NO_DELAY_ACTION
 	qdel(src)
-
-/obj/effect/alien/resin/special/pylon/core/proc/cooldownFinish(datum/hive_status/linked_hive)
-	sleep(HIVECORE_COOLDOWN)
-	if(linked_hive.hivecore_cooldown) // check if its true so we don't double set it.
-		linked_hive.hivecore_cooldown = FALSE
-		xeno_message(SPAN_XENOANNOUNCE("The weeds have recovered! A new hive core can be built!"), 3, linked_hive.hivenumber)
-	else
-		log_admin("Hivecore cooldown reset proc aborted due to hivecore cooldown var being set to false before the cooldown has finished!")
-		// Tell admins that this condition is reached so they know what has happened if it fails somehow
-		return
 
 #undef PYLON_REPAIR_TIME
 #undef PYLON_WEEDS_REGROWTH_TIME

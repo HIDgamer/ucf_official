@@ -35,7 +35,8 @@ HELP TO PROC TYPEPATH SHORTCUTS (Purely based on the path in the code)
 	Proc defined on a parent of a some type:
 		TYPE_PROC_REF(/some/type, some_proc_here)
 
-	If you can't do the above or want to be sure, use the full path (/type/of/thing/proc/procname)
+	Never name the proc by its full path (/type/of/thing/proc/procname) in anything that will be passed arguments:
+	BYOND never releases the datums passed to a proc called that way, so every one of them leaks.
 */
 
 /datum/callback

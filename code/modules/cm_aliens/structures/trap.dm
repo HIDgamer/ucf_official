@@ -34,7 +34,7 @@
 
 	var/obj/effect/alien/weeds/node/weed = locate() in loc
 	if(weed)
-		weed.RegisterSignal(src, COMSIG_PARENT_PREQDELETED, /obj/effect/alien/weeds/node/proc/trap_destroyed)
+		weed.RegisterSignal(src, COMSIG_PARENT_PREQDELETED, TYPE_PROC_REF(/obj/effect/alien/weeds/node, trap_destroyed))
 		weed.overlay_node = FALSE
 		weed.overlays.Cut()
 

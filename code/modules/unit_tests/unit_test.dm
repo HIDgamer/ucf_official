@@ -75,7 +75,16 @@ GLOBAL_VAR_INIT(focused_test, focused_test())
 			if (istype(content, /obj/effect/landmark))
 				continue
 			qdel(content)
+	flush_hear_cache(run_loc_floor_bottom_left)
 	return ..()
+
+/**
+ * BYOND keeps everything the last hear() returned alive until somebody calls it again. Test mobs are often deleted right after one of them spoke and, when
+ * nobody speaks afterwards, show up as hard deletes. Listening on an empty tile lets go of them.
+ */
+/proc/flush_hear_cache(turf/quiet_spot)
+	for(var/atom/heard in hear(0, quiet_spot))
+		return
 
 /datum/unit_test/proc/Run()
 	TEST_FAIL("Run() called parent or not implemented")

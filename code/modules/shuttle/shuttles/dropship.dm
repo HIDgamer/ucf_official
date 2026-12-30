@@ -402,7 +402,11 @@
 	link_landing_lights()
 	link_warning_beacons()
 
-/obj/docking_port/stationary/marine_dropship/Destroy()
+/obj/docking_port/stationary/marine_dropship/Destroy(force)
+	// Flight consoles keep their own lists of places to land, and would hold on to this one
+	if(force)
+		for(var/obj/structure/machinery/computer/shuttle/dropship/flight/console as anything in GLOB.dropship_flight_consoles)
+			console.compatible_landing_zones -= src
 	. = ..()
 	for(var/obj/structure/machinery/landinglight/light in landing_lights)
 		light.linked_port = null

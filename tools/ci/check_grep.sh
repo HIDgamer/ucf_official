@@ -218,6 +218,13 @@ if $grep '\.proc/' $code_x_515 ; then
     echo -e "${RED}ERROR: Outdated proc reference use detected in code, please use proc reference helpers.${NC}"
     st=1
 fi;
+# BYOND never releases the datums passed to a proc that was named by its full path
+part "full proc paths that get arguments"
+if $grep '(CALLBACK|INVOKE_ASYNC)\(.*, */[A-Za-z_0-9/]+/(proc|verb)/[A-Za-z_0-9]+ *,|(DYNAMIC|RegisterSignal)\(.*/[A-Za-z_0-9/]+/(proc|verb)/[A-Za-z_0-9]+' $code_files; then
+    echo
+    echo -e "${RED}ERROR: Name the proc with TYPE_PROC_REF or GLOBAL_PROC_REF, passing arguments to a full proc path leaks them.${NC}"
+    st=1
+fi;
 
 section "516 HREF Syntax"
 part "href syntax"

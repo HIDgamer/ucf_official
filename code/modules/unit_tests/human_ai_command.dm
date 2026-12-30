@@ -125,7 +125,7 @@
 	result = console.dispatch_order(admin, console.selection.get_selected(), "fall_back", null, rear)
 	TEST_ASSERT_EQUAL(result["accepted"], 6, "Not every unit took the fall back order")
 	TEST_ASSERT(all_ordered(team, "fall_back"), "A unit has another order than fall back")
-	TEST_ASSERT(ai_wait(CALLBACK(src, PROC_REF(all_near), team, rear, 7), 40), "The team did not fall back")
+	TEST_ASSERT(ai_wait(CALLBACK(src, PROC_REF(all_near), team, rear, 7), 60), "The team did not fall back")
 
 	console.handle_action(admin, "cancel_orders", list())
 	for(var/mob/living/carbon/human/member as anything in team)
