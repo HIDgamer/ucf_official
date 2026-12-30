@@ -42,6 +42,9 @@
 
 /// Finds the singleton for the element type given and attaches it to src
 /datum/proc/_AddElement(list/arguments)
+	// The signal that would detach it cannot be registered on a deleted datum, so whatever the element noted about it would be kept for good
+	if(QDELETED(src))
+		return
 	var/datum/element/ele = SSdcs.GetElement(arguments)
 	arguments[1] = src
 	if(ele.Attach(arglist(arguments)) == ELEMENT_INCOMPATIBLE)

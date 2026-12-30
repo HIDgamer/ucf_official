@@ -18,6 +18,13 @@
 	qdel(can)
 	TEST_ASSERT_EQUAL(length(can.signal_procs), 0, "A deleted soda can kept a signal on itself")
 
+	// An element added during deletion is never detached, and some of them keep a list of what they are on
+	var/mob/living/carbon/human/body = allocate(/mob/living/carbon/human)
+	qdel(body)
+	body.AddElement(/datum/element/blood_trail, "#FF0000")
+	var/datum/element/blood_trail/trail = SSdcs.GetElement(list(/datum/element/blood_trail, "#FF0000"))
+	TEST_ASSERT(!(body in trail.entered_bloody_turf), "An element held on to a deleted mob")
+
 /datum/signal_cleanup_probe
 
 /datum/signal_cleanup_probe/proc/on_probe(datum/source)
